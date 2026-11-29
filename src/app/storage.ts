@@ -3,6 +3,9 @@ import type { GameState } from '../engine/types';
 
 const LAST_NAME_KEY = 'life-engine:last-name:v1';
 const ACHIEVEMENT_KEY = 'life-engine:achievements:v1';
+const ACHIEVEMENT_CLAIM_KEY = 'life-engine:achievement-claims:v1';
+const TALENT_POINTS_KEY = 'life-engine:talent-points:v1';
+const TALENT_ACTIVE_KEY = 'life-engine:active-talents:v1';
 
 export function loadSaveRaw(): string | null {
   try {
@@ -89,4 +92,64 @@ export function mergeAchievements(state: GameState): GameState {
   if (saved.length === 0) return state;
   const merged = [...new Set([...(state.achievements ?? []), ...saved])];
   return { ...state, achievements: merged };
+}
+
+/* ------------------------------------------------------------------ */
+/* 天赋点与天赋激活                                                     */
+/* ------------------------------------------------------------------ */
+
+export function loadClaimedRewards(): string[] {
+  try {
+    const raw = localStorage.getItem(ACHIEVEMENT_CLAIM_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveClaimedRewards(ids: string[]): void {
+  try {
+    localStorage.setItem(ACHIEVEMENT_CLAIM_KEY, JSON.stringify([...new Set(ids)]));
+  } catch {
+    /* ignore */
+  }
+}
+
+export function loadTalentPoints(): number {
+  try {
+    const raw = localStorage.getItem(TALENT_POINTS_KEY);
+    const value = Number(raw ?? 0);
+    return Number.isFinite(value) && value > 0 ? Math.floor(value) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function saveTalentPoints(points: number): void {
+  try {
+    localStorage.setItem(TALENT_POINTS_KEY, String(Math.max(0, Math.floor(points))));
+  } catch {
+    /* ignore */
+  }
+}
+
+export function loadActiveTalents(): string[] {
+  try {
+    const raw = localStorage.getItem(TALENT_ACTIVE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveActiveTalents(ids: string[]): void {
+  try {
+    localStorage.setItem(TALENT_ACTIVE_KEY, JSON.stringify([...new Set(ids)]));
+  } catch {
+    /* ignore */
+  }
 }

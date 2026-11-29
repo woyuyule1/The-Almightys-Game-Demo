@@ -1,5 +1,6 @@
 import type {
   AchievementDef,
+  TalentDef,
   BondTemplate,
   ContentPack,
   DebuffTemplate,
@@ -14,6 +15,7 @@ import {
   type Issue,
   type RawContentFile,
   validateAchievements,
+  validateTalents,
   lintAuthoredContent,
   validateBondTemplates,
   validateDebuffTemplates,
@@ -37,6 +39,7 @@ export type ContentFileKind =
   | 'rules'
   | 'names'
   | 'achievements'
+  | 'talents'
   | 'unknown';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -59,6 +62,7 @@ export function classifyContentFile(data: unknown): ContentFileKind {
         'rules',
         'names',
         'achievements',
+        'talents',
       ].includes(
         explicit,
       )
@@ -73,6 +77,7 @@ export function classifyContentFile(data: unknown): ContentFileKind {
   if (Array.isArray(data.debuffs)) return 'debuffs';
   if (Array.isArray(data.endings)) return 'endings';
   if (Array.isArray(data.achievements)) return 'achievements';
+  if (Array.isArray(data.talents)) return 'talents';
   if (data.cheatCards !== undefined || data.rewindCards !== undefined) return 'difficulty';
   if (data.healthPolicy !== undefined) return 'rules';
   if (data.surnames !== undefined) return 'names';
@@ -114,6 +119,8 @@ export function buildContentPack(files: RawContentFile[], opts: { strictAuthorsh
   let market: ContentPack['market'];
   let names: NamePools | undefined;
   const achievements: AchievementDef[] = [];
+  const talents: TalentDef[] = [];
+  let difficultyPresets: DifficultyConfig[] | undefined;
 
   // 先收集 endings，便于后续校验 triggerEnding 指向
   for (const file of files) {
@@ -196,7 +203,11 @@ export function buildContentPack(files: RawContentFile[], opts: { strictAuthorsh
       }
       case 'difficulty': {
         issues.push(...validateDifficulty(file.data, file.path));
-        if (isRecord(file.data)) difficulty = file.data as unknown as DifficultyConfig;
+        if (isRecord(file.data)) {
+          difficulty = file.data as unknown as DifficultyConfig;
+          const presets = (file.data as { presets?: DifficultyConfig[] }).presets;
+          if (Array.isArray(presets) && presets.length > 0) difficultyPresets = presets;
+        }
         break;
       }
       case 'rules': {
@@ -225,6 +236,12 @@ export function buildContentPack(files: RawContentFile[], opts: { strictAuthorsh
         if (Array.isArray(list)) achievements.push(...list);
         break;
       }
+      case 'talents': {
+        issues.push(...validateTalents(file.data, file.path));
+        const list = (file.data as { talents?: TalentDef[] }).talents;
+        if (Array.isArray(list)) talents.push(...list);
+        break;
+      }
       case 'names': {
         issues.push(...validateNamePools(file.data, file.path));
         if (isRecord(file.data)) names = file.data as unknown as NamePools;
@@ -250,10 +267,12 @@ export function buildContentPack(files: RawContentFile[], opts: { strictAuthorsh
     debuffs,
     endings: endings ?? EMPTY_ENDINGS,
     difficulty: difficulty ?? DEFAULT_DIFFICULTY,
+    difficulties: difficultyPresets,
     healthPolicy,
     market,
     names,
     achievements: achievements.length > 0 ? achievements : undefined,
+    talents: talents.length > 0 ? talents : undefined,
   };
 
   // 跨文件校验：彩蛋的替身事件必须存在

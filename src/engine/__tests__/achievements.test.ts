@@ -51,7 +51,7 @@ describe('49. 成就系统', () => {
 
   it('达成癫狂结局解锁「不可名状」', () => {
     const state = at();
-    state.ending = { id: 'delirium', kind: 'scripted', title: '癫狂', text: '', missing: false, age: 20, worldLineId: 0 };
+    state.ending = { id: 'delirium', kind: 'scripted', type: 'failure', title: '癫狂', text: '', missing: false, age: 20, worldLineId: 0 };
     const unlocked = checkAchievements(state, pack);
     expect(unlocked.map((def) => def.id)).toContain('ach.unnamable');
   });
@@ -88,7 +88,7 @@ describe('49. 成就系统', () => {
 
   it('解锁后视图里能看到真名和描述', () => {
     const state = at();
-    state.ending = { id: 'delirium', kind: 'scripted', title: '', text: '', missing: false, age: 20, worldLineId: 0 };
+    state.ending = { id: 'delirium', kind: 'scripted', type: 'failure', title: '', text: '', missing: false, age: 20, worldLineId: 0 };
     checkAchievements(state, pack);
     const view = getView(state, pack);
     const item = view.achievements.items.find((entry) => entry.id === 'ach.unnamable');

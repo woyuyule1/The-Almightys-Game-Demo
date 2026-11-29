@@ -323,9 +323,11 @@ export function setEnding(
 ): EndingState {
   const { text, missing } = findEndingText(config, endingId, state);
   const title = config.endings?.find((item) => item.id === endingId)?.title ?? '';
+  const endingType = config.endings?.find((item) => item.id === endingId)?.type ?? 'neutral';
   const ending: EndingState = {
     id: endingId,
     kind,
+    type: endingType,
     title,
     text,
     missing,

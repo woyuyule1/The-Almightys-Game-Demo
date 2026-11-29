@@ -533,6 +533,33 @@ export function validateDifficulty(raw: unknown, path: string): Issue[] {
       issues.push(issue('error', `${path}.${key}`, 'difficulty.field', `${key} 必须是非负数字`));
     }
   }
+  if (raw.presets !== undefined) {
+    if (!Array.isArray(raw.presets) || raw.presets.length === 0) {
+      issues.push(issue('error', `${path}.presets`, 'difficulty.presets', 'presets 必须是非空数组'));
+    } else {
+      raw.presets.forEach((preset, index) => {
+        const p = `${path}.presets[${index}]`;
+        if (!isRecord(preset)) {
+          issues.push(issue('error', p, 'difficulty.presetShape', '难度档位必须是对象'));
+          return;
+        }
+        if (typeof preset.id !== 'string' || preset.id === '') {
+          issues.push(issue('error', `${p}.id`, 'difficulty.presetId', '难度档位缺少 id'));
+        }
+        if (typeof preset.label !== 'string' || preset.label === '') {
+          issues.push(issue('error', `${p}.label`, 'difficulty.presetLabel', '难度档位缺少 label'));
+        }
+        for (const key of ['cheatCards', 'rewindCards'] as const) {
+          if (!isNumber(preset[key]) || (preset[key] as number) < 0) {
+            issues.push(issue('error', `${p}.${key}`, 'difficulty.field', `${key} 必须是非负数字`));
+          }
+        }
+        if (preset.talentMultiplier !== undefined && (!isNumber(preset.talentMultiplier) || (preset.talentMultiplier as number) < 0)) {
+          issues.push(issue('error', `${p}.talentMultiplier`, 'difficulty.multiplier', 'talentMultiplier 必须是非负数字'));
+        }
+      });
+    }
+  }
   return issues;
 }
 
@@ -710,6 +737,89 @@ export function validateAchievements(raw: unknown, path: string): Issue[] {
       issues.push(issue('error', `${p}.condition`, 'achievement.condition', '成就缺少解锁条件'));
     } else {
       entry.condition.forEach((cond, i) => issues.push(...validateCondition(cond, `${p}.condition[${i}]`)));
+    }
+  });
+  return issues;
+}
+
+const TALENT_EFFECT_TYPES = [
+  'initStat',
+  'initSpiritSight',
+  'initCoins',
+  'initLuck',
+  'initCard',
+  'initHealth',
+  'initMaxHealth',
+  'initItem',
+  'ageStat',
+  'ageItem',
+  'slotBonus',
+];
+
+export function validateTalents(raw: unknown, path: string): Issue[] {
+  const issues: Issue[] = [];
+  if (!isRecord(raw) || !Array.isArray(raw.talents)) {
+    return [issue('error', path, 'talents.list', '天赋文件缺少 talents 数组')];
+  }
+  const ids = new Set<string>();
+  raw.talents.forEach((entry, index) => {
+    const p = `${path}.talents[${index}]`;
+    if (!isRecord(entry)) {
+      issues.push(issue('error', p, 'talent.shape', '天赋必须是对象'));
+      return;
+    }
+    const id = entry.id;
+    if (typeof id !== 'string' || id.trim() === '') {
+      issues.push(issue('error', `${p}.id`, 'talent.id', '天赋缺少 id'));
+    } else if (ids.has(id)) {
+      issues.push(issue('error', `${p}.id`, 'talent.idDuplicate', `天赋 id 重复: ${id}`));
+    } else {
+      ids.add(id);
+    }
+    if (typeof entry.name !== 'string' || entry.name.trim() === '') {
+      issues.push(issue('error', `${p}.name`, 'talent.name', '天赋缺少名字'));
+    }
+    if (!ACHIEVEMENT_QUALITIES.includes(String(entry.quality))) {
+      issues.push(
+        issue('error', `${p}.quality`, 'talent.quality', '品质只能是 crazy / rare / epic / legendary'),
+      );
+    }
+    if (typeof entry.description !== 'string') {
+      issues.push(issue('error', `${p}.description`, 'talent.description', '天赋缺少描述'));
+    }
+    if (!isNumber(entry.cost)) {
+      issues.push(issue('error', `${p}.cost`, 'talent.cost', '天赋缺少 cost（可以是负数）'));
+    }
+    if (!Array.isArray(entry.effects) || entry.effects.length === 0) {
+      issues.push(issue('error', `${p}.effects`, 'talent.effects', '天赋缺少效果'));
+    } else {
+      entry.effects.forEach((effect, i) => {
+        const ep = `${p}.effects[${i}]`;
+        if (!isRecord(effect)) {
+          issues.push(issue('error', ep, 'talent.effectShape', '效果必须是对象'));
+          return;
+        }
+        if (!TALENT_EFFECT_TYPES.includes(String(effect.type))) {
+          issues.push(issue('error', ep, 'talent.effectType', `未知天赋效果: ${String(effect.type)}`));
+          return;
+        }
+        if ((effect.type === 'initStat' || effect.type === 'ageStat') && !isStatKey(String(effect.key))) {
+          issues.push(
+            issue(
+              'error',
+              `${ep}.key`,
+              'talent.statKey',
+              `六维 key 无效：「${String(effect.key)}」，可用的是 iq / eq / fq / stamina / charm / anxiety`,
+            ),
+          );
+        }
+        if ((effect.type === 'initItem' || effect.type === 'ageItem') && typeof effect.itemId !== 'string') {
+          issues.push(issue('error', `${ep}.itemId`, 'talent.itemId', '天赋效果缺少 itemId'));
+        }
+        if ((effect.type === 'ageStat' || effect.type === 'ageItem') && !isNumber(effect.age)) {
+          issues.push(issue('error', `${ep}.age`, 'talent.age', '年龄型天赋效果缺少 age'));
+        }
+      });
     }
   });
   return issues;

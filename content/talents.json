@@ -1,0 +1,331 @@
+{
+  "kind": "talents",
+  "talents": [
+    {
+      "id": "talent.smart",
+      "name": "聪颖过人",
+      "quality": "rare",
+      "description": "开局智商 +5",
+      "cost": 20,
+      "effects": [
+        {
+          "type": "initStat",
+          "key": "iq",
+          "delta": 5
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.sensible",
+      "name": "感性人格",
+      "quality": "rare",
+      "description": "开局情商 +5",
+      "cost": 20,
+      "effects": [
+        {
+          "type": "initStat",
+          "key": "eq",
+          "delta": 5
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.power",
+      "name": "力大无穷",
+      "quality": "rare",
+      "description": "开局体能 +5",
+      "cost": 20,
+      "effects": [
+        {
+          "type": "initStat",
+          "key": "stamina",
+          "delta": 5
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.beauty",
+      "name": "人见人爱",
+      "quality": "rare",
+      "description": "开局魅力 +5",
+      "cost": 20,
+      "effects": [
+        {
+          "type": "initStat",
+          "key": "charm",
+          "delta": 5
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.peace",
+      "name": "无忧无虑",
+      "quality": "rare",
+      "description": "开局焦虑 -10",
+      "cost": 20,
+      "effects": [
+        {
+          "type": "initStat",
+          "key": "anxiety",
+          "delta": -10
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.fool",
+      "name": "不学无术",
+      "quality": "crazy",
+      "description": "开局智商 -5。激活时返还 10 天赋点",
+      "cost": -10,
+      "effects": [
+        {
+          "type": "initStat",
+          "key": "iq",
+          "delta": -5
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.taciturn",
+      "name": "寡言少语",
+      "quality": "crazy",
+      "description": "开局情商 -5。激活时返还 10 天赋点",
+      "cost": -10,
+      "effects": [
+        {
+          "type": "initStat",
+          "key": "eq",
+          "delta": -5
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.bones",
+      "name": "骨质疏松",
+      "quality": "crazy",
+      "description": "开局体能 -5。激活时返还 10 天赋点",
+      "cost": -10,
+      "effects": [
+        {
+          "type": "initStat",
+          "key": "stamina",
+          "delta": -5
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.curse",
+      "name": "诅咒之子",
+      "quality": "crazy",
+      "description": "开局魅力 -5。激活时返还 10 天赋点",
+      "cost": -10,
+      "effects": [
+        {
+          "type": "initStat",
+          "key": "charm",
+          "delta": -5
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.anxious",
+      "name": "患得患失",
+      "quality": "crazy",
+      "description": "开局焦虑+ 10。激活时返还 10 天赋点",
+      "cost": -10,
+      "effects": [
+        {
+          "type": "initStat",
+          "key": "anxiety",
+          "delta": 10
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.fair",
+      "name": "老实人",
+      "quality": "crazy",
+      "description": "开局作弊卡 -1，激活时返还 50 天赋点",
+      "cost": -50,
+      "effects": [
+        {
+          "type": "initCard",
+          "card": "cheat",
+          "delta": -1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.abandon",
+      "name": "神弃者",
+      "quality": "crazy",
+      "description": "开局回溯卡 -1，激活时返还 50 天赋点",
+      "cost": -50,
+      "effects": [
+        {
+          "type": "initCard",
+          "card": "rewind",
+          "delta": -1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.poor",
+      "name": "莫欺少年穷",
+      "quality": "epic",
+      "description": "18 岁那年的选择结算后，额外获得财商 +5",
+      "cost": 100,
+      "effects": [
+        {
+          "type": "ageStat",
+          "age": 18,
+          "key": "fq",
+          "delta": 5
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.slots",
+      "name": "奇人异士",
+      "quality": "legendary",
+      "description": "可同时激活的天赋上限 +3（它自己也占一格）",
+      "cost": 200,
+      "effects": [
+        {
+          "type": "slotBonus",
+          "delta": 3
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.charm",
+      "name": "天生媚体",
+      "quality": "legendary",
+      "description": "开局魅力+25，自带道具《如何让富婆爱上我》",
+      "cost": 500,
+      "effects": [
+        {
+          "type": "initStat",
+          "key": "charm",
+          "delta": 25
+        },
+        {
+          "type": "initItem",
+          "itemId": "rich_love",
+          "count": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.hacker",
+      "name": "封弊者",
+      "quality": "epic",
+      "description": "开局作弊卡 +1",
+      "cost": 100,
+      "effects": [
+        {
+          "type": "initCard",
+          "card": "cheat",
+          "delta": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.favor",
+      "name": "神眷者",
+      "quality": "epic",
+      "description": "开局回溯卡 +1",
+      "cost": 100,
+      "effects": [
+        {
+          "type": "initCard",
+          "card": "rewind",
+          "delta": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.clover",
+      "name": "四叶草",
+      "quality": "rare",
+      "description": "开局幸运 +5",
+      "cost": 20,
+      "effects": [
+        {
+          "type": "initLuck",
+          "delta": 5
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.reborn",
+      "name": "转世灵童",
+      "quality": "epic",
+      "description": "开局灵视 +10",
+      "cost": 100,
+      "effects": [
+        {
+          "type": "initSpiritSight",
+          "delta": 10
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    }
+  ]
+}

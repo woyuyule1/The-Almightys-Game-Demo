@@ -6,7 +6,8 @@ import { toggleBondActive } from '../engine/bondActions';
 import { buyItem, sellItem, unlockMysteryItem, upgradeItem, useItem } from '../engine/itemActions';
 import { readSaveSummary } from '../engine/save';
 import { contentHealthPolicy } from '../engine/state';
-import type { GameState, PlayerIdentity } from '../engine/types';
+import type { DifficultyConfig, GameState, PlayerIdentity } from '../engine/types';
+import { DEFAULT_DIFFICULTY } from '../engine/state';
 import { resolveBackAction, type Screen } from './backAction';
 import { ResultSheet } from './components/ResultSheet';
 import type { GameTab } from './components/TabBar';
@@ -15,11 +16,22 @@ import { MainMenu } from './screens/MainMenu';
 import { NameEntry } from './screens/NameEntry';
 import { RulesScreen } from './screens/RulesScreen';
 import { newlyUnlocked } from './achievementToasts';
+import { endingTalentPoints } from './settlement';
+import { TalentScreen } from './screens/TalentScreen';
+import { activateTalent, deactivateTalent, resetTalents, talentList, talentSlotsOf } from './talents';
+import { achievementReward } from '../engine/achievements';
 import { AchievementsScreen } from './screens/AchievementsScreen';
 import { qualityLabel } from './components/achievementQuality';
 import { achievementPanel } from '../engine/achievements';
 import {
+  clearSave,
   loadAchievements,
+  loadActiveTalents,
+  loadClaimedRewards,
+  loadTalentPoints,
+  saveActiveTalents,
+  saveClaimedRewards,
+  saveTalentPoints,
   loadLastName,
   loadSaveRaw,
   mergeAchievements,
@@ -46,6 +58,20 @@ export default function App() {
   const [tutorial, setTutorial] = useState(false);
   // 成就解锁提示：{key, name, quality}
   const [toasts, setToasts] = useState<{ key: number; name: string; quality: AchievementQuality }[]>([]);
+  // 天赋：累计点数 / 已激活 / 已领取的成就奖励
+  const [talentPoints, setTalentPoints] = useState<number>(() => loadTalentPoints());
+  const [activeTalents, setActiveTalents] = useState<string[]>(() => loadActiveTalents());
+  const [claimedRewards, setClaimedRewards] = useState<string[]>(() => loadClaimedRewards());
+  const [talentMessage, setTalentMessage] = useState<string | null>(null);
+  // 开局难度：默认「凡人」，没有 presets 时退回内容里的默认档
+  const difficulties = useMemo<DifficultyConfig[]>(
+    () => (pack.difficulties?.length ? pack.difficulties : [pack.difficulty ?? DEFAULT_DIFFICULTY]),
+    [pack],
+  );
+  const [difficultyId, setDifficultyId] = useState<string>(() => {
+    const presets = pack.difficulties ?? [];
+    return (presets.find((item) => item.id === 'normal') ?? presets[0])?.id ?? 'default';
+  });
 
   const saveSummary = useMemo(() => readSaveSummary(saveRaw), [saveRaw]);
   const lastName = useMemo(() => loadLastName(), []);
@@ -93,8 +119,9 @@ export default function App() {
     saveLastName({ surname: player.surname, givenName: player.givenName });
     const next = startGame(pack, {
       player,
-      difficulty: pack.difficulty,
+      difficulty: difficulties.find((item) => item.id === difficultyId) ?? difficulties[0],
       seed: (Date.now() ^ (player.fullName.length << 16)) >>> 0 || 1,
+      talents: activeTalents,
     });
     setTutorial(false);
     commit(mergeAchievements(next), true);
@@ -213,12 +240,85 @@ export default function App() {
   };
 
   const handleSaveExit = () => {
+    const ending = state?.ending;
+    if (ending && !tutorial) {
+      // 结算：天赋点 += 年龄 × 结局倍率，然后这一局就结束了（存档清掉，避免重复结算）
+      const gained = endingTalentPoints(
+        state!.age,
+        ending.type,
+        state!.difficulty?.talentMultiplier ?? 1,
+      );
+      const nextPoints = talentPoints + gained;
+      setTalentPoints(nextPoints);
+      saveTalentPoints(nextPoints);
+      clearSave();
+      setSaveRaw(null);
+      setState(null);
+      setTutorial(false);
+      setScreen('menu');
+      return;
+    }
     if (state && !tutorial) {
       writeSave(state);
       setSaveRaw(loadSaveRaw());
     }
     setTutorial(false);
     setScreen('menu');
+  };
+
+  const claimReward = (id: string) => {
+    if (claimedRewards.includes(id)) return;
+    const def = (pack.achievements ?? []).find((item) => item.id === id);
+    if (!def) return;
+    const gained = achievementReward(def);
+    const nextPoints = talentPoints + gained;
+    const nextClaimed = [...claimedRewards, id];
+    setTalentPoints(nextPoints);
+    saveTalentPoints(nextPoints);
+    setClaimedRewards(nextClaimed);
+    saveClaimedRewards(nextClaimed);
+  };
+
+  const claimAllRewards = () => {
+    const panel = achievementPanel(state?.achievements ?? loadAchievements(), pack, claimedRewards);
+    const pending = panel.items.filter((item) => item.unlocked && !item.claimed);
+    if (pending.length === 0) return;
+    const gained = pending.reduce((sum, item) => sum + item.reward, 0);
+    const nextPoints = talentPoints + gained;
+    const nextClaimed = [...claimedRewards, ...pending.map((item) => item.id)];
+    setTalentPoints(nextPoints);
+    saveTalentPoints(nextPoints);
+    setClaimedRewards(nextClaimed);
+    saveClaimedRewards(nextClaimed);
+  };
+
+  const handleToggleTalent = (id: string) => {
+    const current = { points: talentPoints, active: activeTalents };
+    const result = activeTalents.includes(id)
+      ? deactivateTalent(id, current, pack)
+      : activateTalent(id, current, pack);
+    if (!result.ok) {
+      setTalentMessage(result.message ?? '操作失败');
+      return;
+    }
+    setTalentPoints(result.points);
+    saveTalentPoints(result.points);
+    setActiveTalents(result.active);
+    saveActiveTalents(result.active);
+    setTalentMessage(null);
+  };
+
+  const handleResetTalents = () => {
+    const result = resetTalents({ points: talentPoints, active: activeTalents }, pack);
+    if (!result.ok) {
+      setTalentMessage(result.message ?? '操作失败');
+      return;
+    }
+    setTalentPoints(result.points);
+    saveTalentPoints(result.points);
+    setActiveTalents(result.active);
+    saveActiveTalents(result.active);
+    setTalentMessage(null);
   };
 
   /**
@@ -306,13 +406,37 @@ export default function App() {
           onNewGame={() => setScreen('naming')}
           onRules={() => setScreen('rules')}
           onAchievements={() => setScreen('achievements')}
+          onTalents={() => {
+            setTalentMessage(null);
+            setScreen('talents');
+          }}
           onExit={handleExit}
         />
       ) : null}
 
       {screen === 'achievements' ? (
         <AchievementsScreen
-          {...achievementPanel(state?.achievements ?? loadAchievements(), pack)}
+          {...achievementPanel(state?.achievements ?? loadAchievements(), pack, claimedRewards)}
+          claimable={
+            achievementPanel(state?.achievements ?? loadAchievements(), pack, claimedRewards).items.filter(
+              (item) => item.unlocked && !item.claimed,
+            ).length
+          }
+          onClaim={claimReward}
+          onClaimAll={claimAllRewards}
+          onBack={() => setScreen('menu')}
+        />
+      ) : null}
+
+      {screen === 'talents' ? (
+        <TalentScreen
+          points={talentPoints}
+          slots={talentSlotsOf(activeTalents, pack)}
+          usedSlots={activeTalents.length}
+          items={talentList({ points: talentPoints, active: activeTalents }, pack)}
+          message={talentMessage}
+          onToggle={handleToggleTalent}
+          onReset={handleResetTalents}
           onBack={() => setScreen('menu')}
         />
       ) : null}
@@ -324,6 +448,9 @@ export default function App() {
       {screen === 'naming' ? (
         <NameEntry
           pools={pack.names}
+          difficulties={difficulties}
+          difficultyId={difficultyId}
+          onDifficultyChange={setDifficultyId}
           initial={lastName}
           onBack={() => setScreen('menu')}
           onStart={handleStart}

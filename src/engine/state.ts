@@ -81,10 +81,13 @@ export function createInitialState(params: {
     spiritSightBase: 0,
     assets,
     godCards: {
-      cheat: Math.max(0, Math.floor(difficulty.cheatCards ?? 0)),
-      rewind: Math.max(0, Math.floor(difficulty.rewindCards ?? 0)),
+      cheat: Math.floor(difficulty.cheatCards ?? 0),
+      rewind: Math.floor(difficulty.rewindCards ?? 0),
     },
-    godCardsDisabled: false,
+    godCardsDisabled: Boolean(difficulty.disableGodCards),
+    godCardsDisabledReason: difficulty.disableGodCards
+      ? `${difficulty.label ?? '本难度'}：全程禁用神权卡`
+      : undefined,
     debtYears: 0,
     achievements: [],
     worldLineId: 0,
@@ -120,7 +123,10 @@ export const SPIRIT_PER_REWIND = 5;
 export function syncSpiritFromBase(state: GameState): void {
   const base = typeof state.spiritSightBase === 'number' ? state.spiritSightBase : state.spiritSight;
   state.spiritSight = clampSpirit(base + SPIRIT_PER_REWIND * state.rewindCount);
-  if (state.spiritSight >= SPIRIT_DISABLE_THRESHOLD) state.godCardsDisabled = true;
+  if (state.spiritSight >= SPIRIT_DISABLE_THRESHOLD) {
+    state.godCardsDisabled = true;
+    state.godCardsDisabledReason = '灵视已满，神权卡被永久禁用';
+  }
 }
 
 /** 只改「基数」的灵视增减（回溯奖励由 syncSpiritSight 统一算） */
@@ -156,7 +162,9 @@ export function readTarget(state: GameState, target: ValueTarget): number {
     return state.assets[key] ?? 0;
   }
   if (target.startsWith('market:')) {
-    return state.market?.[target.slice(7)] ?? 0;
+    // 没有行情记录 = 玩家还没持有过，返回 NaN 让所有比较都判否
+    // （否则「价格 <= 0.2」这种条件会在开局就成立）
+    return state.market?.[target.slice(7)] ?? Number.NaN;
   }
   switch (target) {
     case 'luck':

@@ -31,8 +31,27 @@ export function checkAchievements(state: GameState, content: ContentPack): Achie
   return unlocked;
 }
 
+/** 品质对应的默认基础分 */
+const QUALITY_BASE_SCORE: Record<string, number> = {
+  rare: 10,
+  epic: 20,
+  crazy: 25,
+  legendary: 50,
+};
+
+/** 一个成就能领多少天赋点：基础分 × 难度倍率 */
+export function achievementReward(def: AchievementDef): number {
+  const base = def.baseScore ?? QUALITY_BASE_SCORE[def.quality] ?? 10;
+  const multiplier = def.difficultyMultiplier ?? 1;
+  return Math.round(base * multiplier);
+}
+
 /** 成就列表视图：全部成就都返回，未解锁的不带名字和描述 */
-export function achievementPanel(stateOrIds: GameState | string[], content: ContentPack) {
+export function achievementPanel(
+  stateOrIds: GameState | string[],
+  content: ContentPack,
+  claimed: string[] = [],
+) {
   const defs = content.achievements ?? [];
   const have = Array.isArray(stateOrIds) ? stateOrIds : unlockedAchievements(stateOrIds);
   return {
@@ -46,6 +65,8 @@ export function achievementPanel(stateOrIds: GameState | string[], content: Cont
         unlocked,
         name: unlocked ? def.name : '？？？',
         description: unlocked ? def.description : '？？？',
+        reward: achievementReward(def),
+        claimed: claimed.includes(def.id),
       };
     }),
   };

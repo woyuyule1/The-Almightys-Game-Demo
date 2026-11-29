@@ -291,6 +291,24 @@
 - 条件目标除了既有那些，额外支持 `bond:<id>`、`ending:<id>`、`event:<id>`。
 - 成就页总数 = 定义条数；未解锁的名字和描述都是 `？？？`。
 
+## 天赋（`talents.json`）
+
+```json
+{ "kind": "talents", "talents": [
+  { "id": "talent.smart", "name": "聪颖过人", "quality": "rare",
+    "description": "开局智商 +5", "cost": 20,
+    "effects": [{ "type": "initStat", "key": "iq", "delta": 5 }] }
+]}
+```
+
+- `cost` 可以是负数：负数表示**激活反而给点**（骨质疏松 -10），取消时要把点扣回去，扣不回来就不许取消。
+- 效果类型：`initStat` / `initSpiritSight` / `initCoins` / `initLuck` / `initCard` / `initHealth` / `initMaxHealth` / `initItem`（开局生效），`ageStat` / `ageItem`（到某年龄结算后生效），`slotBonus`（激活位 +N）。
+- 天赋只影响「新的游戏」的开局，写进 `state.talents` 快照，不改动进行中的存档。
+
+## 成就奖励
+
+`baseScore`（缺省按品质：稀有10 / 史诗20 / 疯狂25 / 传说50）× `difficultyMultiplier`（缺省 1）= 可领取的天赋点。
+
 ## 羁绊
 
 | id              | 名字               | 效果                                       | 获取                      |

@@ -143,8 +143,12 @@ export function ResultSheet({
           </button>
           {advanceReason ? <div className="small-reason">{advanceReason}</div> : null}
 
-          <button className="btn btn-ghost" onClick={onSaveExit}>
-            {view.worldLineId < 0 ? '退出试玩' : '保存并返回主菜单'}
+          <button className={`btn ${view.ending && view.worldLineId >= 0 ? 'btn-primary' : 'btn-ghost'}`} onClick={onSaveExit}>
+            {view.worldLineId < 0
+              ? '退出试玩'
+              : view.ending
+                ? '结算并返回主页面'
+                : '保存并返回主菜单'}
           </button>
         </div>
       </div>

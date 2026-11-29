@@ -238,13 +238,15 @@ export interface EventInstance {
 /* 结局配置                                                            */
 /* ------------------------------------------------------------------ */
 
+export type EndingType = 'failure' | 'neutral' | 'success';
+
 export interface EndingDef {
   id: string;
   /** 结算页显示的结局标题（作者待填，空着就只显示「结局」） */
   title?: string;
   /** 结局文案（允许空字符串表示未配置） */
   text: string;
-  type?: 'failure' | 'neutral' | 'success';
+  type?: EndingType;
   _meta?: Record<string, unknown>;
 }
 
@@ -276,6 +278,8 @@ export interface EndingConfig {
 export interface EndingState {
   id: string;
   kind: EndingTriggerKind;
+  /** 结局类型：success / failure / neutral（决定结算得分倍率） */
+  type: EndingType;
   /** 结局标题（作者待填；为空时结算页只显示「结局」） */
   title: string;
   text: string;
@@ -294,6 +298,18 @@ export interface DifficultyConfig {
   cheatCards: number;
   rewindCards: number;
   id?: string;
+  /** 显示名（轻松 / 凡人 / 困难 / 天谴之人） */
+  label?: string;
+  /** 一句话说明 */
+  desc?: string;
+  /** 结算天赋点时再乘一次的倍率，缺省 1；0 表示这个难度不结算天赋点 */
+  talentMultiplier?: number;
+  /** 全局禁用神权卡（作弊 / 回溯）的使用权 */
+  disableGodCards?: boolean;
+  /** 神权卡数量允许为负（天赋里减卡时不会被夹到 0） */
+  allowNegativeCards?: boolean;
+  /** 选中时显示的提示 */
+  hint?: string;
   _meta?: Record<string, unknown>;
 }
 
@@ -703,10 +719,14 @@ export interface GameState {
   assets: AssetsState;
   godCards: GodCards;
   godCardsDisabled: boolean;
+  /** 禁用神权卡的原因（难度写死，或灵视满 100） */
+  godCardsDisabledReason?: string;
   /** 连续负债年数 */
   debtYears: number;
   /** 已解锁的成就 id（跨存档继承，第一次解锁时写入） */
   achievements: string[];
+  /** 这一局带着的天赋 id（开局快照，改天赋不影响进行中的存档） */
+  talents?: string[];
   /** 当前世界线 */
   worldLineId: number;
   rewindCount: number;
@@ -760,6 +780,35 @@ export interface AchievementDef {
   description: string;
   /** 条件全部满足即解锁（只在「第一次」时写入） */
   condition: Condition[];
+  /** 奖励基础分，缺省按品质（稀有10 / 史诗20 / 疯狂25 / 传说50） */
+  baseScore?: number;
+  /** 难度倍率，缺省 1 */
+  difficultyMultiplier?: number;
+  _meta?: Record<string, unknown>;
+}
+
+/** 天赋效果：开局直接加的，或某个年龄结算后才给的 */
+export type TalentEffect =
+  | { type: 'initStat'; key: StatKey; delta: number }
+  | { type: 'initSpiritSight'; delta: number }
+  | { type: 'initCoins'; delta: number }
+  | { type: 'initLuck'; delta: number }
+  | { type: 'initCard'; card: 'cheat' | 'rewind'; delta: number }
+  | { type: 'initHealth'; delta: number }
+  | { type: 'initMaxHealth'; delta: number }
+  | { type: 'initItem'; itemId: string; count: number }
+  | { type: 'ageStat'; age: number; key: StatKey; delta: number }
+  | { type: 'ageItem'; age: number; itemId: string; count: number }
+  | { type: 'slotBonus'; delta: number };
+
+export interface TalentDef {
+  id: string;
+  name: string;
+  quality: AchievementQuality;
+  description: string;
+  /** 消耗天赋点，可以是负数（负数＝激活反而给点） */
+  cost: number;
+  effects: TalentEffect[];
   _meta?: Record<string, unknown>;
 }
 
@@ -769,6 +818,10 @@ export interface AchievementView {
   quality: AchievementQuality;
   description: string;
   unlocked: boolean;
+  /** 可领取的天赋点（基础分 × 难度倍率） */
+  reward: number;
+  /** 是否已经领过 */
+  claimed: boolean;
 }
 
 export interface AchievementPanel {
@@ -793,6 +846,10 @@ export interface ContentPack {
   names?: NamePools;
   /** 成就定义 */
   achievements?: AchievementDef[];
+  /** 天赋定义 */
+  talents?: TalentDef[];
+  /** 可选难度档位（第一条是默认） */
+  difficulties?: DifficultyConfig[];
   /** 内容版本标记（仅用于提示，不参与判定） */
   contentVersion?: string;
 }

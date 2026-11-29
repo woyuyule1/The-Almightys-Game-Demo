@@ -59,7 +59,13 @@
       ],
       "successText": "封面上印着几个烫金大字，边角已经磨白了。他递给你的时候笑了一下：「书是好书，就是我还没学会。」",
       "previewText": "金币 -20，获得 《如何让富婆爱上我》；这东西真能有用吗",
-      "allowFailure": false
+      "allowFailure": false,
+      "disabledWhen": {
+        "target": "item:rich_love",
+        "op": ">=",
+        "value": 1,
+        "reason": "你手上已经有一本了"
+      }
     },
     {
       "id": "C",

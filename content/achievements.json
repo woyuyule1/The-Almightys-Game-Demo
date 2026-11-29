@@ -35,10 +35,45 @@
       }
     },
     {
+      "id": "ach.universtiy",
+      "name": "学历贬值",
+      "quality": "rare",
+      "description": "你成为了普通的本科生",
+      "difficultyMultiplier": 2,
+      "condition": [
+        {
+          "target": "event:common.university.age23",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "ach.erased",
+      "name": "失败总是贯穿人生始终",
+      "quality": "epic",
+      "description": "偷偷告诉你，通过判定的条件是六维均不小于100",
+      "difficultyMultiplier": 2,
+      "condition": [
+        {
+          "target": "ending:erased",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
       "id": "ach.wings",
       "name": "你们都是我的翅膀",
       "quality": "epic",
       "description": "小孩子才做选择，我全都要",
+      "difficultyMultiplier": 2,
       "condition": [
         {
           "target": "bond:bond.xiaoqing",
@@ -77,7 +112,8 @@
       "id": "ach.Deicide",
       "name": "有话好好说",
       "quality": "epic",
-      "description": "你确定要这么做吗？我的朋友，上帝一直是个好上帝，真的",
+      "description": "唏，可以和解吗？",
+      "difficultyMultiplier": 4,
       "condition": [
         {
           "target": "item:god_killer",
@@ -89,12 +125,29 @@
         "authoredBy": "user"
       }
     },
-
+    {
+      "id": "ach.masters",
+      "name": "硕士！",
+      "quality": "epic",
+      "description": "你成为了尊贵的硕士生",
+      "difficultyMultiplier": 4,
+      "condition": [
+        {
+          "target": "event:common.university.age26",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
     {
       "id": "ach.doctor",
       "name": "博士！",
       "quality": "legendary",
       "description": "你成为了尊贵的博士生",
+      "difficultyMultiplier": 6,
       "condition": [
         {
           "target": "event:common.university.age31",
@@ -111,6 +164,7 @@
       "name": "千千万万次遇见",
       "quality": "legendary",
       "description": "你遍历了一千四百万种未来的时间线，这是唯一一条可以让小青活下来的",
+      "baseScore": 520,
       "condition": [
         {
           "target": "event:worldline99.beggar.age8",
@@ -144,6 +198,7 @@
       "name": "不可名状",
       "quality": "crazy",
       "description": "你看清了不该看清的东西，然后你的世界碎掉了。",
+      "difficultyMultiplier": 6,
       "condition": [
         {
           "target": "ending:delirium",
@@ -170,6 +225,52 @@
       ],
       "_meta": {
         "authoredBy": "user"
+      }
+    },
+    {
+      "id": "ach.unlucky",
+      "name": "倒霉蛋",
+      "quality": "crazy",
+      "description": "能不能把钱还我，我不玩了",
+      "difficultyMultiplier": 2,
+      "condition": [
+        {
+          "target": "item:bitcoin",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "target": "market:bitcoin",
+          "op": "<=",
+          "value": 0.2
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "行情阈值 + 手里至少还有一枚比特币（卖光后行情继续走，但不算数）。"
+      }
+    },
+    {
+      "id": "ach.stockgod",
+      "name": "股神",
+      "quality": "legendary",
+      "description": "最开始只是一金币一枚的小玩意，你留了很多年。当年笑你的人都散了，你还在盯着那个数字，算这次要不要卖。",
+      "difficultyMultiplier": 4,
+      "condition": [
+        {
+          "target": "item:bitcoin",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "target": "market:bitcoin",
+          "op": ">=",
+          "value": 2000
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "行情阈值 + 手里至少还有一枚比特币（卖光后行情继续走，但不算数）。"
       }
     }
   ]

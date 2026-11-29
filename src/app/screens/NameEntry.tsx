@@ -8,16 +8,22 @@ import {
   validateGivenName,
   validateSurname,
 } from "../../engine/names";
-import type { NamePools, PlayerIdentity } from "../../engine/types";
+import type { DifficultyConfig, NamePools, PlayerIdentity } from "../../engine/types";
 
 export function NameEntry({
   pools,
   initial,
+  difficulties,
+  difficultyId,
+  onDifficultyChange,
   onBack,
   onStart,
 }: {
   pools?: NamePools;
   initial?: { surname: string; givenName: string } | null;
+  difficulties: DifficultyConfig[];
+  difficultyId: string;
+  onDifficultyChange: (id: string) => void;
   onBack: () => void;
   onStart: (player: PlayerIdentity) => void;
 }) {
@@ -51,6 +57,8 @@ export function NameEntry({
   const givenError = validateGivenName(givenName);
   const ready = !surnameError && !givenError;
   const preview = `${surname}${givenName}`;
+  const current = difficulties.find((item) => item.id === difficultyId) ?? difficulties[0];
+  const hint = current?.hint ?? '';
 
   const handleRandom = () => {
     const player = randomPlayer(pools);
@@ -146,6 +154,30 @@ export function NameEntry({
           {ready ? "开始人生" : "填写后开始"}
         </button>
         <div className="name-taken">{taken ? "该名称已被占用" : ""}</div>
+      </div>
+
+      <div className="diff-block">
+        <div className="diff-title">难度</div>
+        <div className="diff-list">
+          {difficulties.map((item) => {
+            const active = item.id === difficultyId;
+            return (
+              <button
+                key={item.id}
+                className={`diff-card${active ? ' active' : ''}`}
+                onClick={() => onDifficultyChange(item.id ?? '')}
+              >
+                <span className="diff-name">{item.label ?? item.id}</span>
+                <span className="diff-desc">{item.desc ?? ''}</span>
+                <span className="diff-meta">
+                  作弊卡 {item.cheatCards} · 回溯卡 {item.rewindCards}
+                  {item.talentMultiplier !== undefined ? ` · 天赋点 ×${item.talentMultiplier}` : ''}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        {hint ? <div className="diff-hint">{hint}</div> : null}
       </div>
     </>
   );

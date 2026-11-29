@@ -6,6 +6,7 @@ export function MainMenu({
   onNewGame,
   onRules,
   onAchievements,
+  onTalents,
   onExit,
 }: {
   save: SaveSummary | null;
@@ -13,6 +14,7 @@ export function MainMenu({
   onNewGame: () => void;
   onRules: () => void;
   onAchievements: () => void;
+  onTalents: () => void;
   onExit: () => void;
 }) {
   return (
@@ -45,6 +47,11 @@ export function MainMenu({
         <button className="menu-btn" onClick={onAchievements}>
           <span className="label">成就</span>
           <span className="hint">看看你解锁了什么</span>
+        </button>
+
+        <button className="menu-btn" onClick={onTalents}>
+          <span className="label">天赋</span>
+          <span className="hint">花天赋点，让下一次开局更强</span>
         </button>
 
         <button className="menu-btn" onClick={onExit}>

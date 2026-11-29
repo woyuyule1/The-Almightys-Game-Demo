@@ -1725,3 +1725,142 @@ button {
 .badge.q-rare { color: var(--ach); background: var(--ach-bg); border-color: var(--ach-border); }
 .badge.q-epic { color: var(--ach); background: var(--ach-bg); border-color: var(--ach-border); }
 .badge.q-legendary { color: var(--ach); background: var(--ach-bg); border-color: var(--ach-border); }
+
+/* 成就领取 / 天赋 */
+.ach-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+.ach-reward {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ach, #4a4756);
+}
+.ach-card.locked .ach-reward { display: none; }
+
+.talent-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.talent-slots {
+  font-size: 12.5px;
+  color: #6b6880;
+}
+.talent-bar .btn { margin-left: auto; }
+
+.ach-card.talent-on {
+  border-color: var(--ach, #7c3aed);
+  box-shadow: 0 0 0 1px var(--ach, #7c3aed) inset;
+}
+
+.talent-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+.talent-cost {
+  font-size: 12.5px;
+  color: #6b6880;
+}
+.talent-cost.gain { color: #2f8f5b; }
+.talent-foot .btn,
+.talent-bar .btn,
+.ach-foot .btn {
+  width: auto;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+.btn-sm {
+  width: auto;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  border-radius: 10px;
+}
+
+/* 页头右上角的小按钮：够显示文字就行，靠右 */
+.head-action {
+  width: auto;
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  letter-spacing: 0;
+  border-radius: 10px;
+}
+.head-action:disabled {
+  opacity: 0.55;
+}
+
+/* 天赋页的稀有度筛选（照底部 TabBar 的样子：等分、选中上色） */
+.seg-bar {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: #efedf6;
+  margin-bottom: 12px;
+}
+.seg {
+  flex: 1;
+  padding: 9px 0;
+  border-radius: 11px;
+  font-size: 12.5px;
+  color: #6b6880;
+  text-align: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.seg.active {
+  background: #fff;
+  font-weight: 700;
+  color: var(--seg, #4a4756);
+  box-shadow: 0 2px 6px rgba(24, 20, 46, 0.08);
+}
+.seg .seg-count {
+  margin-left: 4px;
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+/* 开局难度选择（取名页下方） */
+.diff-block { margin-top: 18px; }
+.diff-title {
+  font-size: 12.5px;
+  color: #6b6880;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.diff-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.diff-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line, #e6e4ee);
+  background: #fff;
+  text-align: left;
+}
+.diff-card.active {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 1px #7c3aed inset;
+  background: #f7f3ff;
+}
+.diff-name { font-size: 13.5px; font-weight: 700; color: #1b1a22; }
+.diff-desc { font-size: 11.5px; color: #6b6880; }
+.diff-meta { font-size: 11px; color: #98939f; }
+.diff-hint {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: #c0392b;
+}

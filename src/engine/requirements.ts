@@ -31,6 +31,9 @@ export function describeRequirementFailure(failures: RequirementCheck[]): string
   if (first.blocked) {
     return `${targetLabel(first.target)}判定被「${first.blockedBy}」封住了`;
   }
+  if (Number.isNaN(first.actual)) {
+    return `尚未持有：${first.target}`;
+  }
   if (first.target === 'asset:coins') {
     return `金币不足：需要 ${first.value}，当前 ${first.actual}`;
   }

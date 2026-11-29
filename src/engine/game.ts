@@ -32,6 +32,7 @@ import { computeForesight, foresightMap } from './foresight';
 import { FOG_TEXT, fogHideCount, pickFogIndexes } from './fog';
 import { countHalvingsBetween, ensureMarketForItem, settleMarket } from './market';
 import { describeRequirementFailure, judgeOption } from './requirements';
+import { applyTalentAgeEffects, applyTalentStart } from './talents';
 import {
   ensureWorldLine,
   forkWorldLine,
@@ -84,6 +85,8 @@ export interface StartGameParams {
   seed?: number;
   /** 起始世界线（教学关用 -1），默认 0 */
   worldLineId?: number;
+  /** 已激活的天赋 id：只在这一局的初始化时生效 */
+  talents?: string[];
 }
 
 export function startGame(content: ContentPack, params: StartGameParams): GameState {
@@ -96,6 +99,15 @@ export function startGame(content: ContentPack, params: StartGameParams): GameSt
     healthPolicy: contentHealthPolicy(content),
   });
   state.worldLineId = params.worldLineId ?? 0;
+  if (params.talents && params.talents.length > 0) {
+    state.talents = [...params.talents];
+    applyTalentStart(state, content, state.talents);
+  }
+  // 天赋能加减神权卡：除了「天谴之人」，数量都不许变成负数
+  if (!difficulty.allowNegativeCards) {
+    state.godCards.cheat = Math.max(0, state.godCards.cheat);
+    state.godCards.rewind = Math.max(0, state.godCards.rewind);
+  }
   ensureWorldLine(state, state.worldLineId);
   const instance = resolveEventFor(state, content);
   state.pendingEvent = instance;
@@ -119,9 +131,13 @@ export function canUseCheatCard(state: GameState): boolean {
 
 export function cheatCardStatus(state: GameState): CardStatus {
   const count = state.godCards.cheat;
+  // 难度写死禁用时，先说难度，别用「没有作弊卡」糊弄过去
+  if (state.difficulty?.disableGodCards) {
+    return { count, usable: false, reason: state.godCardsDisabledReason ?? '本难度禁用神权卡' };
+  }
   if (count <= 0) return { count, usable: false, reason: '没有作弊卡' };
   if (state.godCardsDisabled) {
-    return { count, usable: false, reason: '灵视已满，神权卡被永久禁用' };
+    return { count, usable: false, reason: state.godCardsDisabledReason ?? '灵视已满，神权卡被永久禁用' };
   }
   if (isEggSealed(state)) return { count, usable: false, reason: '神权卡已失效，无法干预判定' };
   if (state.ending) return { count, usable: false, reason: '本局已结束' };
@@ -133,9 +149,12 @@ export function cheatCardStatus(state: GameState): CardStatus {
 
 export function rewindCardStatus(state: GameState): CardStatus {
   const count = state.godCards.rewind;
+  if (state.difficulty?.disableGodCards) {
+    return { count, usable: false, reason: state.godCardsDisabledReason ?? '本难度禁用神权卡' };
+  }
   if (count <= 0) return { count, usable: false, reason: '没有回溯卡' };
   if (state.godCardsDisabled) {
-    return { count, usable: false, reason: '灵视已满，神权卡被永久禁用' };
+    return { count, usable: false, reason: state.godCardsDisabledReason ?? '灵视已满，神权卡被永久禁用' };
   }
   if (isEggSealed(state)) return { count, usable: false, reason: '神权卡已失效，无法干预判定' };
   if (!state.lastResolution) {
@@ -789,6 +808,13 @@ export function advanceYear(state: GameState, content: ContentPack): GameState {
   }
 
   // 2) 涨一岁 + 年度结算
+  // 年龄型天赋（18 岁财商 +5 之类）：这一年的事件结算完才给
+  const talentLines = applyTalentAgeEffects(draft, content, prevAge);
+  if (talentLines.length > 0) {
+    const last = draft.history[draft.history.length - 1];
+    if (last && last.age === prevAge) last.effectLog = [...(last.effectLog ?? []), ...talentLines];
+  }
+
   draft.age += 1;
   draft.yearIndex += 1;
   // 过期的 debuff 直接移除（expiresAtYear 不含）
