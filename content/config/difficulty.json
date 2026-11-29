@@ -11,7 +11,8 @@
       "cheatCards": 99,
       "rewindCards": 99,
       "talentMultiplier": 0,
-      "hint": "该难度下不会结算天赋点奖励"
+      "hint": "该难度下不会结算天赋点奖励",
+      "rank": 1
     },
     {
       "id": "normal",
@@ -19,26 +20,29 @@
       "desc": "正常的一生",
       "cheatCards": 2,
       "rewindCards": 4,
-      "talentMultiplier": 1
+      "talentMultiplier": 1,
+      "rank": 2
     },
     {
       "id": "hard",
       "label": "困难",
-      "desc": "卡不多，得省着用",
+      "desc": "卡不多，得省着用 · 结算奖励更多",
       "cheatCards": 1,
       "rewindCards": 2,
-      "talentMultiplier": 2
+      "talentMultiplier": 2,
+      "rank": 3
     },
     {
       "id": "damned",
       "label": "天谴之人",
-      "desc": "没有神权卡，全靠自己",
+      "desc": "没有神权卡，全靠自己 · 结算奖励更多",
       "cheatCards": 0,
       "rewindCards": 0,
       "talentMultiplier": 4,
       "disableGodCards": true,
       "allowNegativeCards": true,
-      "hint": "全程禁用神权卡；卡牌数量可以为负"
+      "hint": "全程禁用神权卡；卡牌数量可以为负",
+      "rank": 4
     }
   ],
   "_meta": {

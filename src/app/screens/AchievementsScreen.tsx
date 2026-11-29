@@ -1,5 +1,7 @@
-import type { AchievementView } from '../../engine/types';
+import { useState } from 'react';
+import type { AchievementQuality, AchievementView } from '../../engine/types';
 import { qualityLabel } from '../components/achievementQuality';
+import { QualityFilter, QualitySwitch } from '../components/QualityFilter';
 
 export function AchievementsScreen({
   total,
@@ -19,6 +21,16 @@ export function AchievementsScreen({
   onClaimAll: () => void;
   onBack: () => void;
 }) {
+  const [categorized, setCategorized] = useState(true);
+  const [tab, setTab] = useState<AchievementQuality>('rare');
+  const counts = {
+    rare: items.filter((item) => item.quality === 'rare').length,
+    epic: items.filter((item) => item.quality === 'epic').length,
+    legendary: items.filter((item) => item.quality === 'legendary').length,
+    crazy: items.filter((item) => item.quality === 'crazy').length,
+  };
+  const shown = categorized ? items.filter((item) => item.quality === tab) : items;
+
   return (
     <div className="page">
       <div className="page-head">
@@ -26,6 +38,7 @@ export function AchievementsScreen({
           ←
         </button>
         <h2>成就</h2>
+        <QualitySwitch on={categorized} onToggle={() => setCategorized((value) => !value)} />
         <button className="btn btn-gold head-action" onClick={onClaimAll} disabled={claimable === 0}>
           一键领取
         </button>
@@ -43,8 +56,10 @@ export function AchievementsScreen({
         </span>
       </div>
 
+      {categorized ? <QualityFilter value={tab} counts={counts} onChange={setTab} /> : null}
+
       <div className="ach-list">
-        {items.map((item) => (
+        {shown.map((item) => (
           <div
             key={item.id}
             className={`ach-card q-${item.quality}${item.unlocked ? '' : ' locked'}`}

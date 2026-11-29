@@ -178,6 +178,29 @@
       }
     },
     {
+      "id": "ach.stockgod",
+      "name": "股神",
+      "quality": "legendary",
+      "description": "最开始只是一金币一枚的小玩意，你留了很多年。当年笑你的人都散了，你还在盯着那个数字，算这次要不要卖。",
+      "difficultyMultiplier": 4,
+      "condition": [
+        {
+          "target": "item:bitcoin",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "target": "market:bitcoin",
+          "op": ">=",
+          "value": 2000
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "行情阈值 + 手里至少还有一枚比特币（卖光后行情继续走，但不算数）。"
+      }
+    },
+    {
       "id": "ach.fakeperson",
       "name": "监测到伪人信号",
       "quality": "crazy",
@@ -251,26 +274,66 @@
       }
     },
     {
-      "id": "ach.stockgod",
-      "name": "股神",
-      "quality": "legendary",
-      "description": "最开始只是一金币一枚的小玩意，你留了很多年。当年笑你的人都散了，你还在盯着那个数字，算这次要不要卖。",
-      "difficultyMultiplier": 4,
+      "id": "ach.handless",
+      "name": "有手就行",
+      "quality": "rare",
+      "description": "我没有手",
       "condition": [
         {
-          "target": "item:bitcoin",
+          "target": "difficulty:easy",
           "op": ">=",
           "value": 1
-        },
-        {
-          "target": "market:bitcoin",
-          "op": ">=",
-          "value": 2000
         }
       ],
       "_meta": {
         "authoredBy": "agent",
-        "note": "行情阈值 + 手里至少还有一枚比特币（卖光后行情继续走，但不算数）。"
+        "note": "稀有：第一次以轻松难度进入游戏。"
+      }
+    },
+    {
+      "id": "ach.mortal",
+      "name": "凡人的一生",
+      "quality": "epic",
+      "description": "你活完了一辈子，没做过什么惊天动地的事，也没欠过谁。这已经比大多数人强了。",
+      "difficultyMultiplier": 5,
+      "condition": [
+        {
+          "target": "difficultyRank",
+          "op": ">=",
+          "value": 2
+        },
+        {
+          "target": "endingGood",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "史诗 ×5：第一次以凡人及以上难度达成常规/成功结局。"
+      }
+    },
+    {
+      "id": "ach.against",
+      "name": "逆天而行",
+      "quality": "legendary",
+      "description": "所有人都说你这一局不该活下来。你活下来了，还活得比他们好。",
+      "difficultyMultiplier": 10,
+      "condition": [
+        {
+          "target": "difficulty:damned",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "target": "endingType:success",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "传说 ×10：第一次以天谴之人难度达成成功结局。"
       }
     }
   ]

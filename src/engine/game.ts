@@ -113,6 +113,8 @@ export function startGame(content: ContentPack, params: StartGameParams): GameSt
   state.pendingEvent = instance;
   state.foresight = computeForesight(state, instance, content);
   writeSnapshot(state);
+  // 开局就成立的条件（比如「以轻松难度进入游戏」）当场解锁
+  checkAchievements(state, content);
   return state;
 }
 

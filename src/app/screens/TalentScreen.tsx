@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { AchievementQuality } from '../../engine/types';
 import { qualityLabel } from '../components/achievementQuality';
+import { QualityFilter, QualitySwitch } from '../components/QualityFilter';
 
 export interface TalentCard {
   id: string;
@@ -12,9 +13,6 @@ export interface TalentCard {
   usable: boolean;
   reason?: string;
 }
-
-/** 分页顺序：稀有 → 史诗 → 传说 → 疯狂（默认停在稀有） */
-const TABS: AchievementQuality[] = ['rare', 'epic', 'legendary', 'crazy'];
 
 export function TalentScreen({
   points,
@@ -35,8 +33,15 @@ export function TalentScreen({
   onReset: () => void;
   onBack: () => void;
 }) {
+  const [categorized, setCategorized] = useState(true);
   const [tab, setTab] = useState<AchievementQuality>('rare');
-  const shown = items.filter((item) => item.quality === tab);
+  const counts = {
+    rare: items.filter((item) => item.quality === 'rare').length,
+    epic: items.filter((item) => item.quality === 'epic').length,
+    legendary: items.filter((item) => item.quality === 'legendary').length,
+    crazy: items.filter((item) => item.quality === 'crazy').length,
+  };
+  const shown = categorized ? items.filter((item) => item.quality === tab) : items;
 
   return (
     <div className="page">
@@ -45,7 +50,8 @@ export function TalentScreen({
           ←
         </button>
         <h2>天赋</h2>
-        <span className="badge" style={{ marginLeft: 'auto' }}>
+        <QualitySwitch on={categorized} onToggle={() => setCategorized((value) => !value)} />
+        <span className="badge" style={{ marginLeft: 8 }}>
           天赋点 {points}
         </span>
       </div>
@@ -59,18 +65,7 @@ export function TalentScreen({
         </button>
       </div>
 
-      <div className="seg-bar">
-        {TABS.map((quality) => (
-          <button
-            key={quality}
-            className={`seg q-${quality}${tab === quality ? ' active' : ''}`}
-            onClick={() => setTab(quality)}
-          >
-            {qualityLabel(quality)}
-            <span className="seg-count">{items.filter((item) => item.quality === quality).length}</span>
-          </button>
-        ))}
-      </div>
+      {categorized ? <QualityFilter value={tab} counts={counts} onChange={setTab} /> : null}
 
       {message ? <div className="small-reason">{message}</div> : null}
 

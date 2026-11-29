@@ -171,7 +171,6 @@ export function NameEntry({
                 <span className="diff-desc">{item.desc ?? ''}</span>
                 <span className="diff-meta">
                   作弊卡 {item.cheatCards} · 回溯卡 {item.rewindCards}
-                  {item.talentMultiplier !== undefined ? ` · 天赋点 ×${item.talentMultiplier}` : ''}
                 </span>
               </button>
             );

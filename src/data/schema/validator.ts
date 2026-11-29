@@ -132,6 +132,19 @@ export function validateTarget(
     }
     return issues;
   }
+  if (target.startsWith('difficulty:')) {
+    if (target.length <= 11) {
+      issues.push(issue('error', path, 'target.difficultyKey', 'difficulty 目标缺少 id'));
+    }
+    return issues;
+  }
+  if (target.startsWith('endingType:')) {
+    if (target.length <= 11) {
+      issues.push(issue('error', path, 'target.endingTypeKey', 'endingType 目标缺少类型'));
+    }
+    return issues;
+  }
+  if (target === 'difficultyRank' || target === 'endingGood') return issues;
   if (target.startsWith('event:')) {
     if (target.length <= 6) {
       issues.push(issue('error', path, 'target.eventKey', 'event 目标缺少 id'));

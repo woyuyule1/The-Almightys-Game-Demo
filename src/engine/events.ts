@@ -31,6 +31,22 @@ export function readAnyTarget(state: GameState, target: string): number | string
     // 成就用：当前是否正处在某个结局
     return state.ending?.id === target.slice(7) ? 1 : 0;
   }
+  if (target.startsWith('difficulty:')) {
+    // 成就用：这一局的开局难度
+    return state.difficulty?.id === target.slice(11) ? 1 : 0;
+  }
+  if (target === 'difficultyRank') {
+    return state.difficulty?.rank ?? 1;
+  }
+  if (target.startsWith('endingType:')) {
+    // 成就用：结局类型（success / neutral / failure）
+    return state.ending?.type === target.slice(11) ? 1 : 0;
+  }
+  if (target === 'endingGood') {
+    // 成就用：普通或好结局
+    const type = state.ending?.type;
+    return type === 'neutral' || type === 'success' ? 1 : 0;
+  }
   if (target.startsWith('event:')) {
     // 成就用：当前摆着的这个事件
     return state.pendingEvent?.eventId === target.slice(6) ? 1 : 0;

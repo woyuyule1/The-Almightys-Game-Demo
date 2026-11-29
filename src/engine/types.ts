@@ -300,6 +300,8 @@ export interface DifficultyConfig {
   id?: string;
   /** 显示名（轻松 / 凡人 / 困难 / 天谴之人） */
   label?: string;
+  /** 档位（1 轻松 → 4 天谴），成就条件用 */
+  rank?: number;
   /** 一句话说明 */
   desc?: string;
   /** 结算天赋点时再乘一次的倍率，缺省 1；0 表示这个难度不结算天赋点 */
