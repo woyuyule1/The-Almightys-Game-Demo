@@ -689,12 +689,14 @@ export function applyHealthMaxWave(state: GameState): HealthWaveResult {
   lines.push(`生命上限：${oldMax} → ${newMax}（${delta >= 0 ? '+' : ''}${delta}）`);
 
   if (delta > 0 && policy.applyToCurrentOnIncrease) {
-    state.health.current += delta;
+    // 上限涨 5，顺便把当前生命也补 5（不会越过新上限）
+    state.health.current = Math.min(newMax, state.health.current + delta);
     lines.push(`当前生命同步 +${delta}`);
   }
   if (newMax < oldMax && policy.clampCurrentOnDecrease && state.health.current > newMax) {
     lines.push(`当前生命 clamp 到 ${newMax}`);
   }
+  // 统一收口：只有「当前生命超过新上限」时才会被压下来（满血老龄化会掉 5，20/30 只变 20/25）
   clampHealthCurrent(state);
 
   return { triggered: true, delta, lines };

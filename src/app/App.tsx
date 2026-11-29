@@ -13,6 +13,7 @@ import { GameScreen } from './screens/GameScreen';
 import { MainMenu } from './screens/MainMenu';
 import { NameEntry } from './screens/NameEntry';
 import { RulesScreen } from './screens/RulesScreen';
+import { newlyUnlocked } from './achievementToasts';
 import { AchievementsScreen } from './screens/AchievementsScreen';
 import { qualityLabel } from './components/achievementQuality';
 import { achievementPanel } from '../engine/achievements';
@@ -62,9 +63,8 @@ export default function App() {
   }, [toasts]);
 
   const commit = (next: GameState, persist = !tutorial) => {
-    // 成就：把这次新解锁的弹出来，并写进全局存档
-    const before = new Set(state?.achievements ?? []);
-    const unlocked = (next.achievements ?? []).filter((id) => !before.has(id));
+    // 成就：只弹「这次真正新解锁」的（基准含历史存档，见 newlyUnlocked 的注释）
+    const unlocked = newlyUnlocked(state?.achievements ?? [], loadAchievements(), next.achievements ?? []);
     if (unlocked.length > 0) {
       const defs = pack.achievements ?? [];
       setToasts((list) => [

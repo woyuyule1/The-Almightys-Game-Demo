@@ -24,7 +24,9 @@ export const DEFAULT_HEALTH_POLICY: HealthMaxPolicy = {
   youngDelta: 5,
   oldDelta: -5,
   floor: 0,
-  applyToCurrentOnIncrease: false,
+  // 每 5 年上限 +5 时，当前生命同步回 5 点（回血手段少，靠这个续命）
+  applyToCurrentOnIncrease: true,
+  // 40 岁后上限下降：当前生命只在上限以下时才动（20/30 → 20/25，满血 30/30 → 25/25）
   clampCurrentOnDecrease: true,
 };
 
@@ -47,7 +49,12 @@ export function clampSpirit(value: number): number {
   return clamp(Math.round(value), SPIRIT_MIN, SPIRIT_MAX);
 }
 
+/** 当前生命钳在 [0, 上限] 之间；上限归零 = 必死，当前生命一起清空 */
 export function clampHealthCurrent(state: GameState): void {
+  if (state.health.max <= 0) {
+    state.health.current = 0;
+    return;
+  }
   state.health.current = clamp(state.health.current, 0, Math.max(0, state.health.max));
 }
 
