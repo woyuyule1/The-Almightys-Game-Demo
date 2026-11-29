@@ -1,0 +1,173 @@
+{
+  "kind": "event",
+  "id": "tutorial.age2",
+  "title": "判定",
+  "year": 2,
+  "priority": 1000,
+  "worldLineConditions": {
+    "worldLineId": -1
+  },
+  "text": "「四扇门，四把锁。」上帝把册子摊平，「这一关的门槛，你现在一个都够不着——别硬撞。」\n\n祂指了指上方那张金色的卡，又指了指你胸口：「作弊卡可以无视门槛；或者去羁绊页，把『上帝』激活——那东西本来就是我。」\n\n「撞不过去也没关系，」祂补了一句，「只是会有点难看。」",
+  "options": [
+    {
+      "id": "A",
+      "text": "用脑子开门",
+      "requirements": [
+        {
+          "target": "stat:iq",
+          "op": ">=",
+          "value": 50
+        }
+      ],
+      "successEffects": [
+        {
+          "type": "addItem",
+          "itemId": "panacea",
+          "count": 1
+        },
+        {
+          "type": "addDebuff",
+          "debuffId": "void"
+        }
+      ],
+      "failureEffects": [
+        {
+          "type": "addCard",
+          "card": "rewind",
+          "delta": 1
+        },
+        {
+          "type": "addSpiritSight",
+          "delta": -5
+        },
+        {
+          "type": "triggerEnding",
+          "endingId": "tutorial_incident"
+        }
+      ],
+      "successText": "门开了。你走过去，回头看了一眼——上帝没跟上来，只是把一页纸撕下来递给你：「拿着，下一课用得上。」",
+      "failureText": "你把额头贴在门上想了很久，门一点动静都没有。册子角落被人盖了个章：教学事故。上帝在远处喊：「没关系，有的时候，你还有再试一次的机会」"
+    },
+    {
+      "id": "B",
+      "text": "找个人开门",
+      "requirements": [
+        {
+          "target": "stat:eq",
+          "op": ">=",
+          "value": 50
+        }
+      ],
+      "successEffects": [
+        {
+          "type": "addItem",
+          "itemId": "panacea",
+          "count": 1
+        },
+        {
+          "type": "addDebuff",
+          "debuffId": "void"
+        }
+      ],
+      "failureEffects": [
+        {
+          "type": "addCard",
+          "card": "rewind",
+          "delta": 1
+        },
+        {
+          "type": "addSpiritSight",
+          "delta": -5
+        },
+        {
+          "type": "triggerEnding",
+          "endingId": "tutorial_incident"
+        }
+      ],
+      "successText": "门开了。你走过去，回头看了一眼——上帝没跟上来，只是把一页纸撕下来递给你：「拿着，下一课用得上。」",
+      "failureText": "你喊了半天，没人应。册子角落被人盖了个章：教学事故。上帝在远处喊：「没关系，有的时候，你还有再试一次的机会」"
+    },
+    {
+      "id": "C",
+      "text": "花钱买通这扇门",
+      "requirements": [
+        {
+          "target": "stat:fq",
+          "op": ">=",
+          "value": 50
+        }
+      ],
+      "successEffects": [
+        {
+          "type": "addItem",
+          "itemId": "panacea",
+          "count": 1
+        },
+        {
+          "type": "addDebuff",
+          "debuffId": "void"
+        }
+      ],
+      "failureEffects": [
+        {
+          "type": "addCard",
+          "card": "rewind",
+          "delta": 1
+        },
+        {
+          "type": "addSpiritSight",
+          "delta": -5
+        },
+        {
+          "type": "triggerEnding",
+          "endingId": "tutorial_incident"
+        }
+      ],
+      "successText": "门开了。你走过去，回头看了一眼——上帝没跟上来，只是把一页纸撕下来递给你：「拿着，下一课用得上。」",
+      "failureText": "你摸了摸口袋，空的。册子角落被人盖了个章：教学事故。上帝在远处喊：「没关系，有的时候，你还有再试一次的机会」"
+    },
+    {
+      "id": "D",
+      "text": "一头撞开",
+      "requirements": [
+        {
+          "target": "stat:stamina",
+          "op": ">=",
+          "value": 50
+        }
+      ],
+      "successEffects": [
+        {
+          "type": "addItem",
+          "itemId": "panacea",
+          "count": 1
+        },
+        {
+          "type": "addDebuff",
+          "debuffId": "void"
+        }
+      ],
+      "failureEffects": [
+        {
+          "type": "addCard",
+          "card": "rewind",
+          "delta": 1
+        },
+        {
+          "type": "addSpiritSight",
+          "delta": -5
+        },
+        {
+          "type": "triggerEnding",
+          "endingId": "tutorial_incident"
+        }
+      ],
+      "successText": "门开了。你走过去，回头看了一眼——上帝没跟上来，只是把一页纸撕下来递给你：「拿着，下一课用得上。」",
+      "failureText": "你撞得眼前发黑，门还是门。册子角落被人盖了个章：教学事故。上帝在远处喊：「没关系，有的时候，你还有再试一次的机会」"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "agent",
+    "note": "教学关第三课：四个选项全部不可达，逼玩家用作弊卡或激活羁绊[上帝]；通过后发放万灵药并患上[虚无]；失败进 tutorial_incident 结局并补 1 张回溯卡、-5 灵视。"
+  }
+}

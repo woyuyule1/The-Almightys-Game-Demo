@@ -1,0 +1,39 @@
+{
+  "kind": "event",
+  "id": "TODO.event.id",
+  "title": "TODO 事件标题",
+  "yearRange": [1, 17],
+  "priority": 0,
+  "weight": 1,
+  "conditions": [{ "target": "flag:origin", "op": "==", "value": "TODO" }],
+  "worldLineConditions": { "minRewindCount": 0, "worldLineId": 0, "flags": { "TODO": "TODO" } },
+  "text": "TODO：请填写事件正文",
+  "options": [
+    {
+      "id": "A",
+      "text": "TODO 选项 A 文案",
+      "requirements": [{ "target": "stat:iq", "op": ">=", "value": 10, "luckFallback": true }],
+      "successEffects": [{ "type": "addStat", "key": "iq", "delta": 1 }],
+      "failureEffects": [{ "type": "addStat", "key": "anxiety", "delta": 1 }],
+      "allowFailure": true,
+      "successText": "TODO：成功结果文案",
+      "failureText": "TODO：失败结果文案"
+    },
+    {
+      "id": "B",
+      "text": "TODO 选项 B 文案",
+      "successEffects": [{ "type": "addCoins", "delta": 100 }]
+    },
+    {
+      "id": "C",
+      "text": "TODO 选项 C 文案",
+      "successEffects": [{ "type": "setFlag", "key": "TODO", "value": true }]
+    },
+    {
+      "id": "D",
+      "text": "TODO 选项 D 文案",
+      "successEffects": [{ "type": "addCard", "card": "rewind", "delta": 1 }]
+    }
+  ],
+  "_meta": { "note": "事件模板：复制到 content/events/ 后填写。options 必须恰好 4 个。" }
+}

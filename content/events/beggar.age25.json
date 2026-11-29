@@ -1,0 +1,47 @@
+{
+  "kind": "event",
+  "id": "beggar.age25",
+  "title": "重逢",
+  "year": 25,
+  "priority": 1000,
+  "worldLineConditions": {
+    "excludeWorldLineIds": [99]
+  },
+  "conditions": [{ "target": "flag:origin", "op": "==", "value": "beggar" }],
+  "text": "你在快餐店点了一份汉堡套餐，服务员上菜时不小心扭到了脚，没稳住平衡，可乐泼了你一身，你刚想责备对方，抬眼便看到了那个熟悉的眼神：茫然、无助与不安，但又有一种说不上来的清澈与熟悉感，你认出她是当年那个拾荒的小姑娘；服务员连忙道歉，每说一句对不起就鞠一个躬，鞠得又快又密",
+  "options": [
+    {
+      "id": "A",
+      "text": "这个妹妹我曾见过的",
+      "successEffects": [{ "type": "addStat", "key": "iq", "delta": 10 }],
+      "successText": "你有一种说不上来的熟悉感，本想拍拍对方的肩膀安慰，对方却突然失控般地抱住了你，泪水浸湿了你的肩膀，你问她叫什么名字，她回答「小青」，你先是一僵，不知道该哭还是该笑，随后像个孩子一样靠在了小青的肩膀上，哭的比她还大声",
+      "previewText": "智商+10"
+    },
+    {
+      "id": "B",
+      "text": "安慰对方",
+      "successEffects": [{ "type": "addStat", "key": "eq", "delta": 10 }],
+      "successText": "你本想拍拍对方的肩膀安慰，对方却突然失控般地抱住了你，泪水浸湿了你的肩膀，你问她叫什么名字，她回答「小青」，你先是一僵，不知道该哭还是该笑，随后像个孩子一样靠在了小青的肩膀上，哭的比她还大声",
+      "previewText": "情商+10"
+    },
+    {
+      "id": "C",
+      "text": "索要赔偿",
+      "successEffects": [{ "type": "addCoins", "delta": 10 }],
+      "successText": "你觉得把套餐钱赔了就行，她却将身上所有金币都交给了你，还在不停地抽泣，你总感觉她有一种说不上来的熟悉感，本想拍拍对方的肩膀安慰，对方却突然失控般地抱住了你，泪水浸湿了你的肩膀，你问她叫什么名字，她回答「小青」，你先是一僵，不知道该哭还是该笑，随后像个孩子一样靠在了小青的肩膀上，哭的比她还大声",
+      "previewText": "金币+10"
+    },
+    {
+      "id": "D",
+      "text": "我管你这个那个的，直接蓄意轰拳",
+      "successEffects": [
+        { "type": "triggerEnding", "endingId": "fake_person" }
+      ],
+      "successText": "上帝终止了游戏",
+      "previewText": "结局"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

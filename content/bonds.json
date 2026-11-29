@@ -1,0 +1,197 @@
+{
+  "kind": "bonds",
+  "bonds": [
+    {
+      "id": "child.boy",
+      "kind": "child",
+      "nameRule": {
+        "type": "child"
+      },
+      "description": "一只吞金兽。激活后在你需要判定时，获得临时智商 +10、焦虑 +10。每年额外消耗 10 金币作为生活费，就算不激活也逃不掉。",
+      "upkeep": 10,
+      "bonuses": [
+        {
+          "target": "stat:iq",
+          "value": 10
+        },
+        {
+          "target": "stat:anxiety",
+          "value": 10
+        }
+      ],
+      "unique": false,
+      "_meta": {
+        "authoredBy": "user",
+        "note": "男孩：判定时智商+10、焦虑+10，生活费 10；名字规则：姓+小+名。"
+      }
+    },
+    {
+      "id": "god",
+      "kind": "spirit",
+      "name": "上帝",
+      "description": "你和祂之间还连着一条线。需要判定时，祂会替你跳过这一次——代价是，没有代价",
+      "upkeep": 0,
+      "bonuses": [],
+      "unique": true,
+      "activeEffect": {
+        "type": "autoSuccess",
+        "label": "跳过本次判定，必定成功，且不扣幸运"
+      },
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "bond.xiaoqing",
+      "kind": "other",
+      "name": "小青",
+      "description": "你的妻子，那个有着同样清澈眼神的命中注定之人。需要情商判定时临时 +20；她每年会去做点零工，挣 10 金币。",
+      "upkeep": 0,
+      "income": {
+        "fixed": 10
+      },
+      "bonuses": [
+        {
+          "target": "stat:eq",
+          "value": 20
+        }
+      ],
+      "unique": true,
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "bond.merchant",
+      "kind": "spirit",
+      "name": "流浪商人",
+      "description": "他不说自己是谁。每年他会分你一笔钱，数目正好等于你的年龄——刚好抵掉生活费。",
+      "upkeep": 0,
+      "income": {
+        "byAge": true
+      },
+      "bonuses": [],
+      "unique": true,
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "每年收入 = 当前年龄，正好抵消生活费。"
+      }
+    },
+    {
+      "id": "bond.mother",
+      "kind": "other",
+      "name": "小青",
+      "description": "她每天天不亮就出门，把街边的纸壳、塑料瓶一趟趟拖去废品站，一斤几毛钱。卖了之后总要先给你买点吃的。每年会给你 1 金币——不多，但那是她一分一分攒下来的。",
+      "upkeep": 0,
+      "income": {
+        "fixed": 1
+      },
+      "bonuses": [],
+      "unique": true,
+      "autoActive": true,
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "序章 A 自动获得；每年 +1 金币（卖废品），需要激活。7 岁 D 咬小青后移除。"
+      }
+    },
+    {
+      "id": "bond.xiaowu",
+      "kind": "companion",
+      "name": "小伍",
+      "description": "当年那个白手套，如今在寺里吃斋。跟你回来之后一顿能吃三碗饭，体力活倒是抢着干。体能判定 +20，每年生活费 20 金币——他真挺能吃的。",
+      "upkeep": 20,
+      "bonuses": [
+        {
+          "target": "stat:stamina",
+          "value": 20
+        }
+      ],
+      "unique": true,
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "29 岁 B/C 获得。体能判定 +20，生活费 20。"
+      }
+    },
+    {
+      "id": "bond.xiaoli",
+      "kind": "companion",
+      "name": "小丽",
+      "description": "她从来不说自己在做什么生意，只是每次见面都会给你留一笔钱。财商判定 +20；每年倒给你 20 金币的「包养费」——这笔钱不看你激活没激活，她照给。",
+      "upkeep": -20,
+      "bonuses": [
+        {
+          "target": "stat:fq",
+          "value": 20
+        }
+      ],
+      "unique": true,
+      "autoGrant": [
+        {
+          "target": "flag:sold.18",
+          "op": "==",
+          "value": true
+        },
+        {
+          "target": "flag:sold.24",
+          "op": "==",
+          "value": true
+        },
+        {
+          "target": "flag:sold.28",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "18A/B、24A/B/C、28A 三次都出卖过身体后自动结下；财商 +20，每年倒贴 20（不看激活）。"
+      }
+    },
+    {
+      "id": "child.girl",
+      "kind": "child",
+      "nameRule": {
+        "type": "fixed",
+        "value": "小小青"
+      },
+      "description": "一只吞金兽。激活后在你需要判定时，获得临时情商 +10、焦虑 +10。每年额外消耗 10 金币作为生活费，就算不激活也逃不掉。",
+      "upkeep": 10,
+      "bonuses": [
+        {
+          "target": "stat:eq",
+          "value": 10
+        },
+        {
+          "target": "stat:anxiety",
+          "value": 10
+        }
+      ],
+      "unique": false,
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "女孩：判定时情商+10、焦虑+10，生活费 10；名字固定「小小青」。"
+      }
+    },
+    {
+      "id": "bond.nezha",
+      "kind": "spirit",
+      "nameRule": {
+        "type": "fixed",
+        "value": "那吒俱伐罗"
+      },
+      "description": "肉球里蹦出来的东西，三头六臂，脾气比火还烈。激活后判定时六维各 +10。每年生活费 50 金币——不是吃的多，而是烧得多。",
+      "upkeep": 50,
+      "bonuses": [
+        {
+          "target": "all",
+          "value": 10
+        }
+      ],
+      "unique": true,
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "33 岁 D：三年后肉球破开自动降生。六维判定各 +10，生活费 50。"
+      }
+    }
+  ]
+}

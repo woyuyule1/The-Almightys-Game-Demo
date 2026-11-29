@@ -1,0 +1,126 @@
+{
+  "kind": "event",
+  "id": "common.university.age26",
+  "title": "毕业Ⅱ",
+  "year": 26,
+  "priority": 1000,
+  "worldLineConditions": {
+    "flags": {
+      "masters": true
+    }
+  },
+  "text": "你发表了一篇高质量的SCI期刊，正式成为了一名硕士，导师也由衷地为你感到欣慰，你决定？",
+  "options": [
+    {
+      "id": "A",
+      "text": "学无止境，朋友，读博士！",
+      "requirements": [
+        {
+          "target": "stat:iq",
+          "op": ">=",
+          "value": 60
+        }
+      ],
+      "successEffects": [
+        {
+          "type": "addItem",
+          "itemId": "doctor_card",
+          "count": 1
+        },
+        {
+          "type": "setFlag",
+          "key": "doctor",
+          "value": true
+        }
+      ],
+      "failureEffects": [
+        {
+          "type": "addStat",
+          "key": "iq",
+          "delta": 20
+        },
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": 20
+        }
+      ],
+      "successText": "你选择继续深造，并如愿成为了一名在读博士。开学那天，你领到了一张博士卡——每年消耗点智商用于科研，算上奖学金和科研津贴，学费一年反而还加 10 金币，有效期五年。五年后它会自动失效，但你可以把它留在藏品栏里当个纪念",
+      "failureText": "你申请了博士考核，最终却未能通过审核，你整夜翻来覆去地睡不着觉，好在已掌握的知识不会骗人",
+      "previewText": "成功：获得 博士卡；失败：智商+20，焦虑+20"
+    },
+    {
+      "id": "B",
+      "text": "找个班上",
+      "successEffects": [
+        {
+          "type": "addItem",
+          "itemId": "worker_high",
+          "count": 1
+        }
+      ],
+      "successText": "你有硕士学历，顺手考了个高级资质证明，有家知名公司应聘你为高级工程师：不用干太多活，就是管的人有点多，每天要对接很多人，每年焦虑+10，工资进账 40，想走随时能走——以卖掉的形式；每多干一年，售价就会增加 10 金币，卖掉时一并取出。这不是你的离职补偿，而是多年来攒下的公积金。",
+      "previewText": "获得 高级工证书"
+    },
+    {
+      "id": "C",
+      "text": "从事自由职业",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "fq",
+          "delta": 15
+        }
+      ],
+      "successText": "你没继续深造，也没替人打工。自己接单、自己定价、自己承担没活干的日子。这条路什么道具都没给你，但你学会了一件事：钱不会从天上掉下来，得自己去挣。",
+      "previewText": "财商+15"
+    },
+    {
+      "id": "D",
+      "text": "宇宙的尽头是考公，我要吃皇粮",
+      "requirements": [
+        {
+          "target": "stat:eq",
+          "op": ">=",
+          "value": 25
+        },
+        {
+          "target": "stat:charm",
+          "op": ">=",
+          "value": 25
+        }
+      ],
+      "successEffects": [
+        {
+          "type": "addItem",
+          "itemId": "civil_servant_card",
+          "count": 1
+        }
+      ],
+      "failureEffects": [
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 10
+        },
+        {
+          "type": "addStat",
+          "key": "charm",
+          "delta": 10
+        },
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": 20
+        }
+      ],
+      "successText": "你以笔试第一面试第二的断层领先成功上岸，这是真正的铁饭碗，将一直跟着你直到退休，别担心，这份工作不会扣除你的属性，因为确实比较清闲，当然，拿的也没那么多",
+      "failureText": "你尝试考公可惜未能上岸，笔试第一名结果面试倒数，你终于明白考公靠的不是打打杀杀，而是人情世故",
+      "previewText": "成功：获得 公务员工牌；失败：情商+10，魅力+10.焦虑+20"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user",
+    "note": "硕士毕业：条件是世界线 flag masters=true（23 岁读研成功时置位）。不要用 university 当条件——本科毕业去工作的人 university 仍然为 true，会误触发。"
+  }
+}

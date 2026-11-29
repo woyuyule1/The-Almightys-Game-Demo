@@ -1,0 +1,76 @@
+{
+  "kind": "event",
+  "id": "worldline99.beggar.age12",
+  "title": "毕业照",
+  "text": "毕业照拍完，校门口挤满了来接孩子的家长。你找了一圈，才看见她站在最边上——穿了件洗得发白但熨得很平的衬衫，手里攥着一个塑料袋，不敢往前走，像是怕给你丢人。\n\n班主任把她领过来，说：你妈等你半天了。她笑着点头，其实没太听懂。毕业证递到她手里，她翻来覆去地看，手指头在那个名字上摸了一遍又一遍。",
+  "year": 12,
+  "priority": 1000,
+  "worldLineConditions": {
+    "worldLineId": 99
+  },
+  "options": [
+    {
+      "id": "A",
+      "text": "一句一句念给她听",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -20
+        }
+      ],
+      "successText": "你念了名字、学校、日期，还有班主任写的那句评语。她跟着念，念错了两个字，自己先笑了。"
+    },
+    {
+      "id": "B",
+      "text": "拉着她在校门口拍一张合照",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 10
+        }
+      ],
+      "successText": "她一开始不肯，说自己难看。照片里她站得笔直，手都不知道往哪放，但是笑得特别开心。"
+    },
+    {
+      "id": "C",
+      "text": "把袋子里的鸡蛋分给同学",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -10
+        }
+      ],
+      "successText": "「这是我妈煮的。」你说得很自然。有几个同学接了，说好吃。她在旁边站着，脸有点红。"
+    },
+    {
+      "id": "D",
+      "text": "牵着她的手走回家",
+      "successEffects": [
+        {
+          "type": "addHealth",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 5
+        }
+      ],
+      "successText": "一路上她问了三遍「累不累」。你说不累。她的手很粗糙，但是很暖。"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "agent",
+    "commissioned": true,
+    "totalGain": 10,
+    "note": "彩蛋线专属：小学毕业。四选项同为 +10，只动六维与生命。"
+  }
+}

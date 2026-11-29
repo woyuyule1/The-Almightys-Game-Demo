@@ -1,0 +1,1873 @@
+{
+  "kind": "eventPack",
+  "events": [
+    {
+      "kind": "event",
+      "id": "generic.adult.01",
+      "title": "租房",
+      "text": "房东把钥匙交给你的时候，那串钥匙比想象中轻。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "货比三家慢慢看",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "你看了七套，最后挑了一间采光最好的。搬家那天，你有点心疼那双磨破的鞋。"
+        },
+        {
+          "id": "B",
+          "text": "押二付三，直接签下",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "你当天就搬了进去。房间空空的，但终于不用再借住别人家了。"
+        },
+        {
+          "id": "C",
+          "text": "找人合租分摊",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": -5
+            }
+          ],
+          "successText": "租金是省了，只是你们的作息永远对不上。"
+        },
+        {
+          "id": "D",
+          "text": "托熟人介绍房源",
+          "requirements": [
+            {
+              "target": "stat:eq",
+              "op": ">=",
+              "value": 30
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 10
+            }
+          ],
+          "successText": "一个电话就搞定了，房子不错，还免了中介费。",
+          "failureEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "问了一圈，没人有合适的房。你最后又回到网上自己找。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 0,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.02",
+      "title": "体检",
+      "text": "体检单上有一项指标，被红笔圈了出来。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "做个全套",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            }
+          ],
+          "successText": "钱花了不少，好在报告出来，没什么大问题。你踏实睡了半个月好觉。"
+        },
+        {
+          "id": "B",
+          "text": "只查被圈的那一项",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "复查结果正常。医生让你少熬夜。"
+        },
+        {
+          "id": "C",
+          "text": "拉着朋友一起去",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": -5
+            }
+          ],
+          "successText": "有人陪着，排队也不那么难熬。朋友倒是查出一项小毛病。"
+        },
+        {
+          "id": "D",
+          "text": "先熬着，难受了再说",
+          "requirements": [
+            {
+              "target": "health",
+              "op": ">=",
+              "value": 30
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            }
+          ],
+          "successText": "你赌对了，那项指标自己回去了。",
+          "failureEffects": [
+            {
+              "type": "addHealth",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "拖了半年，小毛病拖成了要动刀子的麻烦。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 0,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.03",
+      "title": "失眠",
+      "text": "凌晨两点，你还在刷手机。屏幕的光照着你的脸。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "放下手机闭眼硬睡",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "你数了一千只羊，天快亮时才睡着。"
+        },
+        {
+          "id": "B",
+          "text": "起来看会书",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            },
+            {
+              "type": "addHealth",
+              "delta": -5
+            }
+          ],
+          "successText": "书翻了几十页，困意没来，天先亮了。"
+        },
+        {
+          "id": "C",
+          "text": "点个助眠香薰",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "味道很好闻，你闻着闻着，就睡着了。"
+        },
+        {
+          "id": "D",
+          "text": "睡前喝杯热牛奶",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            },
+            {
+              "type": "addHealth",
+              "delta": -5
+            }
+          ],
+          "successText": "牛奶温热，你慢慢喝下去，居然真的有了睡意。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 0,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.04",
+      "title": "深夜剁手",
+      "text": "购物车里的东西已经躺了半个月，今晚正好打折。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "清空购物车",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            }
+          ],
+          "successText": "下单那一刻很爽。快递到的时候，你有一半东西都想不起来为什么要买。"
+        },
+        {
+          "id": "B",
+          "text": "只买最需要的那个",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "你只下了一单。剩下的东西，过了打折期也就那么回事。"
+        },
+        {
+          "id": "C",
+          "text": "发给朋友帮把关",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": -5
+            }
+          ],
+          "successText": "朋友劝你删了一半。你嘴上说好，心里有点不舍。"
+        },
+        {
+          "id": "D",
+          "text": "凑满减再凑一单",
+          "requirements": [
+            {
+              "target": "stat:fq",
+              "op": ">=",
+              "value": 10
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 10
+            }
+          ],
+          "successText": "你算来算去，最后用满减白赚了一单运费。",
+          "failureEffects": [
+            {
+              "type": "addCoins",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "为了凑满减，你多买了一堆根本用不上的。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 0,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.05",
+      "title": "随份子",
+      "text": "这个月已经第三份喜帖了，你的工资还没发。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "按行情包一个",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 10
+            }
+          ],
+          "successText": "你包了一个不大不小的数。席上的人都在笑，你在心里算这个月的账。"
+        },
+        {
+          "id": "B",
+          "text": "随个心意就好",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "你随了份小礼。新人没说什么，你自己踏实了。"
+        },
+        {
+          "id": "C",
+          "text": "帮忙张罗，抵了份子",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": -5
+            }
+          ],
+          "successText": "你忙前忙后一整天，新人最后没要你的钱。"
+        },
+        {
+          "id": "D",
+          "text": "借口有事推掉",
+          "requirements": [
+            {
+              "target": "stat:eq",
+              "op": ">=",
+              "value": 30
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            }
+          ],
+          "successText": "你说出差了，托人带了个红包。人情还在，人不用到。",
+          "failureEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "事后有人把你没到场的事传得很难听。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 0,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.06",
+      "title": "办健身卡",
+      "text": "健身房门口贴着「周年庆，办一年送半年」。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "办张卡坚持去",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 10
+            },
+            {
+              "type": "addCoins",
+              "delta": -5
+            }
+          ],
+          "successText": "你一周去三次，三个月后镜子里的自己顺眼多了。"
+        },
+        {
+          "id": "B",
+          "text": "先办个月卡试试",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 5
+            }
+          ],
+          "successText": "月卡用了一半，你还在坚持。"
+        },
+        {
+          "id": "C",
+          "text": "跟朋友一起去",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": -5
+            }
+          ],
+          "successText": "互相监督着，你去得比一个人时勤快。"
+        },
+        {
+          "id": "D",
+          "text": "报个私教课",
+          "requirements": [
+            {
+              "target": "stat:stamina",
+              "op": ">=",
+              "value": 30
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 15
+            }
+          ],
+          "successText": "私教帮你纠正了动作，效果比瞎练强多了。",
+          "failureEffects": [
+            {
+              "type": "addHealth",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "练得太狠，你拉伤了，躺了半个月。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 5,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.07",
+      "title": "学做饭",
+      "text": "外卖吃腻了，你决定自己动手。厨房里只有一口锅。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "从番茄炒蛋开始",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            }
+          ],
+          "successText": "第一锅糊了，第二锅咸了，第三锅终于能吃。你拍了张照。"
+        },
+        {
+          "id": "B",
+          "text": "跟着视频学硬菜",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 10
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "成品卖相不错，只是厨房像被轰炸过。"
+        },
+        {
+          "id": "C",
+          "text": "请朋友来试菜",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "朋友一边吃一边夸，你分不清是真心还是客气。"
+        },
+        {
+          "id": "D",
+          "text": "买套像样的厨具",
+          "requirements": [
+            {
+              "target": "stat:iq",
+              "op": ">=",
+              "value": 30
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            },
+            {
+              "type": "addCoins",
+              "delta": 10
+            }
+          ],
+          "successText": "好锅配好刀，你做饭的效率高了一截。",
+          "failureEffects": [
+            {
+              "type": "addCoins",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "厨具买了一堆，你做了两顿就懒得再开火。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 5,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.08",
+      "title": "领养宠物",
+      "text": "宠物店门口笼子里，一只小东西正盯着你看。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "带它回家",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            },
+            {
+              "type": "addCoins",
+              "delta": -5
+            }
+          ],
+          "successText": "它在你腿上睡着了。你很久没这么放松过。"
+        },
+        {
+          "id": "B",
+          "text": "先查查怎么养",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            }
+          ],
+          "successText": "你研究了半天，最后决定再考虑考虑。"
+        },
+        {
+          "id": "C",
+          "text": "领养代替购买",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": -5
+            }
+          ],
+          "successText": "你从救助站领回一只，它瘦得皮包骨，但特别亲人。"
+        },
+        {
+          "id": "D",
+          "text": "给家里添个伴",
+          "requirements": [
+            {
+              "target": "stat:eq",
+              "op": ">=",
+              "value": 30
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            },
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            }
+          ],
+          "successText": "它很快适应了新家，你也多了个每天等你回去的。",
+          "failureEffects": [
+            {
+              "type": "addCoins",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "它生病了，你花了不少钱，还跟着揪心。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 5,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.09",
+      "title": "说走就走的旅行",
+      "text": "朋友圈里都是旅行照，你也想出去透口气。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "订张票就走",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            },
+            {
+              "type": "addCoins",
+              "delta": -5
+            }
+          ],
+          "successText": "你在陌生的城市走了三天，回来像换了个人。"
+        },
+        {
+          "id": "B",
+          "text": "做份详细攻略",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            }
+          ],
+          "successText": "你把每天排得满满当当，玩得高效又充实。"
+        },
+        {
+          "id": "C",
+          "text": "约几个朋友同行",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": -5
+            }
+          ],
+          "successText": "一路上有说有笑，就是后来各自记的账对不上。"
+        },
+        {
+          "id": "D",
+          "text": "拼团报个自由行",
+          "requirements": [
+            {
+              "target": "stat:fq",
+              "op": ">=",
+              "value": 10
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 10
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "你抢到了优惠，玩得舒心，还没花冤枉钱。",
+          "failureEffects": [
+            {
+              "type": "addCoins",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "低价团到处是坑，你一路都在被带着购物。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 5,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.10",
+      "title": "开始记账",
+      "text": "月底一看账单，你不知道钱都花到哪儿去了。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "下个记账软件",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "fq",
+              "delta": 5
+            },
+            {
+              "type": "addCoins",
+              "delta": -15
+            }
+          ],
+          "successText": "你坚持记了三个月，终于看清了钱都去了哪。财商 +5。"
+        },
+        {
+          "id": "B",
+          "text": "养成每周复盘的习惯",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "每周日你坐下来对一次账，花钱开始有数了。"
+        },
+        {
+          "id": "C",
+          "text": "砍掉最大的几笔开销",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 5
+            }
+          ],
+          "successText": "你戒了外卖，一个月下来竟省出一小笔。"
+        },
+        {
+          "id": "D",
+          "text": "学着做点理财",
+          "requirements": [
+            {
+              "target": "stat:iq",
+              "op": ">=",
+              "value": 30
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 15
+            }
+          ],
+          "successText": "你把手里的闲钱配了稳健的产品，慢慢有了利息。",
+          "failureEffects": [
+            {
+              "type": "addCoins",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "听人推荐投了一笔，亏得你肉疼。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 5,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.11",
+      "title": "考个证",
+      "text": "最近流行一个证书，身边人都在报名。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "沉下心备考",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 10
+            }
+          ],
+          "successText": "你啃了三个月书，考下来那天，觉得这三个月值了。"
+        },
+        {
+          "id": "B",
+          "text": "报个班跟着学",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 10
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            },
+            {
+              "type": "addCoins",
+              "delta": -5
+            }
+          ],
+          "successText": "有老师带着，你学得比自学快，只是学费不便宜。"
+        },
+        {
+          "id": "C",
+          "text": "拉个搭子一起考",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 10
+            }
+          ],
+          "successText": "你们互相监督，最后两个人都过了。"
+        },
+        {
+          "id": "D",
+          "text": "冲刺押题",
+          "requirements": [
+            {
+              "target": "stat:iq",
+              "op": ">=",
+              "value": 30
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 20
+            }
+          ],
+          "successText": "你押对了方向，一次就过，还拿了高分。",
+          "failureEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "方向押错了，白熬了几个月，只能明年再来。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 10,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.12",
+      "title": "断舍离",
+      "text": "衣柜已经塞不下了，可每件你都觉得「以后用得上」。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "痛痛快快清一批",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            }
+          ],
+          "successText": "你把三年没穿的衣服全打包捐了，屋子一下子敞亮起来。"
+        },
+        {
+          "id": "B",
+          "text": "二手平台挂出去",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 10
+            }
+          ],
+          "successText": "零零碎碎卖出去，回血了一小笔。"
+        },
+        {
+          "id": "C",
+          "text": "请朋友来帮忙挑",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            },
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": -5
+            }
+          ],
+          "successText": "朋友下手狠，替你扔了一大半。你心疼，但也轻松了。"
+        },
+        {
+          "id": "D",
+          "text": "换成储物系统重新收纳",
+          "requirements": [
+            {
+              "target": "stat:iq",
+              "op": ">=",
+              "value": 30
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 10
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            }
+          ],
+          "successText": "你重新规划了收纳，东西没少，但终于都能找到了。",
+          "failureEffects": [
+            {
+              "type": "addCoins",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "收纳盒买了一堆，东西还是乱。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 10,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.13",
+      "title": "相亲",
+      "text": "家里又给你安排了一场相亲，对方资料你已经背下来了。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "认真准备去赴约",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": 10
+            }
+          ],
+          "successText": "你聊得还不错，临走对方主动加了你的联系方式。"
+        },
+        {
+          "id": "B",
+          "text": "先线上聊熟再去见",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 10
+            }
+          ],
+          "successText": "聊了半个月，见面时反而自然多了。"
+        },
+        {
+          "id": "C",
+          "text": "叫上朋友坐旁边壮胆",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            }
+          ],
+          "successText": "朋友在旁边打圆场，气氛没那么尴尬。"
+        },
+        {
+          "id": "D",
+          "text": "用点技巧试探对方",
+          "requirements": [
+            {
+              "target": "stat:eq",
+              "op": ">=",
+              "value": 30
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 20
+            }
+          ],
+          "successText": "你几个问题就摸清了对方的底，这次相得明白。",
+          "failureEffects": [
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "试探太过，对方觉得你在盘问，不欢而散。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 10,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.14",
+      "title": "养生调理",
+      "text": "最近总觉得累，做什么都提不起劲。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "早睡早起调作息",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": 10
+            }
+          ],
+          "successText": "坚持了一个月，你脸上的气色明显好了。"
+        },
+        {
+          "id": "B",
+          "text": "去看中医调理",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": 10
+            },
+            {
+              "type": "addCoins",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "药苦，但喝下去确实踏实了些。"
+        },
+        {
+          "id": "C",
+          "text": "开始运动出汗",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 10
+            }
+          ],
+          "successText": "每天出点汗，人精神多了。"
+        },
+        {
+          "id": "D",
+          "text": "做个体检排查",
+          "requirements": [
+            {
+              "target": "health",
+              "op": ">=",
+              "value": 30
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": 10
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            }
+          ],
+          "successText": "查下来是缺铁，对症补上，状态很快回来了。",
+          "failureEffects": [
+            {
+              "type": "addCoins",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "查出一堆小毛病，你反而更焦虑了。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 10,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.15",
+      "title": "接点私活",
+      "text": "有人想请你帮个忙，报酬还可以。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "爽快接下来",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 10
+            }
+          ],
+          "successText": "你熬了几个晚上，按时交活，对方很满意。"
+        },
+        {
+          "id": "B",
+          "text": "先谈清楚价格再做",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "fq",
+              "delta": 5
+            },
+            {
+              "type": "addCoins",
+              "delta": -10
+            }
+          ],
+          "successText": "你把条件都摆到台面上，最后谈到了一个双方都接受的价格。"
+        },
+        {
+          "id": "C",
+          "text": "拉个朋友一起接",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 10
+            }
+          ],
+          "successText": "两个人分工，效率高了不少，钱也分得清。"
+        },
+        {
+          "id": "D",
+          "text": "压价谈下这单",
+          "requirements": [
+            {
+              "target": "stat:fq",
+              "op": ">=",
+              "value": 10
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 20
+            }
+          ],
+          "successText": "你算准了对方的心理价位，谈下了一个好价钱。",
+          "failureEffects": [
+            {
+              "type": "addCoins",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "谈崩了，单子黄了，还搭进去不少时间。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 10,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.16",
+      "title": "买大件",
+      "text": "你看中了一件大件，价钱让你肉疼，又实在心动。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "看准了直接拿下",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "fq",
+              "delta": 5
+            },
+            {
+              "type": "addCoins",
+              "delta": -5
+            }
+          ],
+          "successText": "东西到手那几天，你天天看天天摸，越看越觉得这钱花得值。"
+        },
+        {
+          "id": "B",
+          "text": "分期慢慢还",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 15
+            }
+          ],
+          "successText": "东西到手了，手头还留着一笔活钱，就是往后每个月多一笔账单。"
+        },
+        {
+          "id": "C",
+          "text": "趁低价抄底",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "fq",
+              "delta": 5
+            },
+            {
+              "type": "addCoins",
+              "delta": -5
+            }
+          ],
+          "successText": "你赶上了优惠，买到就是赚到，转头还能小赚一笔。"
+        },
+        {
+          "id": "D",
+          "text": "研究透再下手",
+          "requirements": [
+            {
+              "target": "stat:fq",
+              "op": ">=",
+              "value": 10
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "fq",
+              "delta": 5
+            },
+            {
+              "type": "addCoins",
+              "delta": 5
+            }
+          ],
+          "successText": "你看了几十篇评测，最后买到了性价比最高的那款，还学到不少门道。",
+          "failureEffects": [
+            {
+              "type": "addCoins",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "研究来研究去，你越看越纠结，最后反而买贵了。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 15,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.17",
+      "title": "做点小生意",
+      "text": "你攒了点本钱，一直想自己做点什么。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "先从摆摊试水",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 15
+            }
+          ],
+          "successText": "你出摊一个月，赚到了第一笔自己挣的钱。"
+        },
+        {
+          "id": "B",
+          "text": "拉合伙人一起干",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 15
+            }
+          ],
+          "successText": "各管一摊，风险分担了，也学到了不少。"
+        },
+        {
+          "id": "C",
+          "text": "先算清成本再动",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "fq",
+              "delta": 5
+            },
+            {
+              "type": "addCoins",
+              "delta": -5
+            }
+          ],
+          "successText": "你把账算得明明白白，心里有底才敢下手。"
+        },
+        {
+          "id": "D",
+          "text": "放手一搏全押上",
+          "requirements": [
+            {
+              "target": "stat:fq",
+              "op": ">=",
+              "value": 10
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 25
+            }
+          ],
+          "successText": "你赌对了风口，这一把赚得盆满钵满。",
+          "failureEffects": [
+            {
+              "type": "addCoins",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "押得太满，行情一变，你亏得血本无归。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 15,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.18",
+      "title": "陌生来电",
+      "text": "一个陌生号码打进来，对方说你的一笔钱出了「问题」。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "照着对方的指示操作",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -5
+            }
+          ],
+          "successText": "等你反应过来，卡里的钱已经被转走了一笔。"
+        },
+        {
+          "id": "B",
+          "text": "半信半疑，先拖几天",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "你越想越怕，好几天没睡踏实，最后还是没躲过去。"
+        },
+        {
+          "id": "C",
+          "text": "急着证明自己没做错",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": -5
+            }
+          ],
+          "successText": "你慌不择路，稀里糊涂地跟着对方绕，越绕越乱。"
+        },
+        {
+          "id": "D",
+          "text": "冷静识破并反手举报",
+          "requirements": [
+            {
+              "target": "stat:iq",
+              "op": ">=",
+              "value": 30
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            }
+          ],
+          "successText": "你一眼看穿套路，只损失了点时间，反手举报后踏实了。",
+          "failureEffects": [
+            {
+              "type": "addCoins",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "你高估了自己，还是着了道，损失不小。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": -5,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.19",
+      "title": "一场大病",
+      "text": "半夜你发起了高烧，浑身像散了架。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "硬扛着不去看",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": -5
+            }
+          ],
+          "successText": "你扛了三天，最后烧得迷迷糊糊，还是被拖去了医院。"
+        },
+        {
+          "id": "B",
+          "text": "去社区医院拿药",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "药吃了，病也好了，只是这一场把你吓得够呛。"
+        },
+        {
+          "id": "C",
+          "text": "一个人硬熬着等自愈",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": -5
+            }
+          ],
+          "successText": "你查了一晚上偏方，越查越慌，越慌越睡不着。"
+        },
+        {
+          "id": "D",
+          "text": "对症下药好好治",
+          "requirements": [
+            {
+              "target": "health",
+              "op": ">=",
+              "value": 30
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            }
+          ],
+          "successText": "你底子不错，恢复得比预期快，心里也踏实了。",
+          "failureEffects": [
+            {
+              "type": "addHealth",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "病情反复，你连着请了半个月假。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": -5,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.adult.20",
+      "title": "情绪崩了",
+      "text": "一件小事成了压垮你的最后一根稻草。",
+      "yearRange": [20, 30],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "躲起来大哭一场",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "你哭得停不下来，哭完觉得空空的，但也没那么堵了。"
+        },
+        {
+          "id": "B",
+          "text": "一个人出去走走",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": -5
+            }
+          ],
+          "successText": "你沿着江边走了很远，脚都磨破了，脑子还是乱。"
+        },
+        {
+          "id": "C",
+          "text": "硬撑着谁也不说",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": -5
+            }
+          ],
+          "successText": "你把情绪全憋在心里，跟谁说话都带着刺。"
+        },
+        {
+          "id": "D",
+          "text": "找个人好好说说话",
+          "requirements": [
+            {
+              "target": "stat:eq",
+              "op": ">=",
+              "value": 30
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 10
+            },
+            {
+              "type": "addHealth",
+              "delta": -5
+            }
+          ],
+          "successText": "你说了很久，说到嗓子都哑了，但心里松快了些。",
+          "failureEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            },
+            {
+              "type": "addHealth",
+              "delta": -10
+            }
+          ],
+          "failureText": "话不投机，你越说越糟心，回去又熬了一宿。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": -5,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体职业，任意开局都能抽到；金币按 1 分计。"
+      }
+    }
+  ]
+}

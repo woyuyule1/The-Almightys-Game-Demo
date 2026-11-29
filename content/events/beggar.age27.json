@@ -1,0 +1,62 @@
+{
+  "kind": "event",
+  "id": "beggar.age27",
+  "title": "重逢Ⅱ",
+  "year": 27,
+  "priority": 1000,
+  "worldLineConditions": {
+    "excludeWorldLineIds": [99]
+  },
+  "conditions": [{ "target": "flag:origin", "op": "==", "value": "beggar" }],
+  "text": "自从上次相遇后，你和小青便慢慢开始了交往，感情迅速升温，但你越想越觉得蹊跷，她小你七岁，而且生日跟那一天也恰好是同一天——那是你永远忘不掉的一天；像啊，太像了，你有时看着她的侧脸也会恍惚，这天，她搂着你，暗示你尽快给她一个正当的名分，你决定？",
+  "options": [
+    {
+      "id": "A",
+      "text": "不管这些了，直接结芬",
+      "successEffects": [{ "type": "addBond", "bondId": "bond.xiaoqing" }],
+      "successText": "你什么也没有准备就仓促向小青表达了爱意，小青也直接同意了",
+      "previewText": "获得羁绊·小青"
+    },
+    {
+      "id": "B",
+      "text": "仪式感还是得有，花20金币筹办一场正式的婚礼",
+      "successEffects": [
+        { "type": "addBond", "bondId": "bond.xiaoqing" },
+        { "type": "addCoins", "delta": -20 },
+        { "type": "addStat", "key": "eq", "delta": 10 },
+        { "type": "addStat", "key": "charm", "delta": 10 }
+      ],
+      "successText": "你花了一笔钱筹办了正式的婚礼，规模不算大，两边来的人不多，只坐了七桌，你挽着小青敬了一轮的酒",
+      "previewText": "获得羁绊·小青，情商+10，魅力+10，金币-20"
+    },
+    {
+      "id": "C",
+      "text": "没房怎么结婚，直接花费80金币买个bighouse再说",
+      "successEffects": [
+        { "type": "addBond", "bondId": "bond.xiaoqing" },
+        { "type": "addCoins", "delta": -80 },
+        { "type": "addStat", "key": "fq", "delta": 10 }
+      ],
+      "successText": "你花了一笔钱置办了一套房产，在新房里举办了婚礼，当你单膝下跪的时候，小青的眼泪止不住地流，她说是甲醛熏得",
+      "previewText": "获得羁绊·小青，财商+10，金币-80"
+    },
+    {
+      "id": "D",
+      "text": "我觉得还是小丽更适合我",
+      "successEffects": [
+        { "type": "addStat", "key": "fq", "delta": 5 },
+        { "type": "addStat", "key": "eq", "delta": -10 },
+        { "type": "addStat", "key": "charm", "delta": -10 },
+        {
+          "type": "enterWorldLine",
+          "worldLineId": 2
+        }
+      ],
+      "successText": "你选择跟小青和平分手，小青也尊重你的选择，你转身就走了，不知道她后来蹲在原地哭了三个半小时",
+      "previewText": "财商+5，情商-10，魅力-10"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

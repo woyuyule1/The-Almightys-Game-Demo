@@ -1,0 +1,37 @@
+{
+  "kind": "debuffs",
+  "debuffs": [
+    {
+      "id": "cold",
+      "name": "风寒",
+      "description": "持续期间，需要体能判定的场合必定失败，除非使用作弊卡跳过判定。可用药物类道具提前清除。",
+      "defaultDurationYears": 3,
+      "rules": [
+        {
+          "type": "autoFail",
+          "target": "stat:stamina"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "第三年 D 选项感染；4-6 岁期间持续，7 岁解除。"
+      }
+    },
+    {
+      "id": "void",
+      "name": "虚无",
+      "description": "身上破了个洞，什么东西都在往外漏。每年开始时生命上限 -20（最多减到 0），持续 99 年。",
+      "defaultDurationYears": 99,
+      "rules": [
+        {
+          "type": "maxHealthPerYear",
+          "delta": -20
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "教学关用：演示 debuff 与藏品（万灵药）。"
+      }
+    }
+  ]
+}

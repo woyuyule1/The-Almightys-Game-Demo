@@ -1,0 +1,50 @@
+{
+  "kind": "event",
+  "id": "common.windfall.age17",
+  "title": "意外之财",
+  "year": 17,
+  "priority": 500,
+  "worldLineConditions": {
+    "excludeWorldLineIds": [99]
+  },
+  "text": "上帝是个仁慈的好上帝，不是吗？祂听说你明年开始就要支付自己的生活费了，特意来提醒你一下，成年人的生活不容易，你每年都将支付等同于自己年龄的生活费，这可不是一笔小数目，不是吗？猜猜祂给你带来了什么？",
+  "options": [
+    {
+      "id": "A",
+      "text": "奖学金",
+      "successEffects": [
+        { "type": "addCoins", "delta": 40 },
+        { "type": "addStat", "key": "iq", "delta": -20 }
+      ],
+      "successText": "上帝偷偷把国际奥赛的题目和答案提前泄露给你了，你花了很长时间才把它们全背下来，也借此获得了教育部门的高额奖学金",
+      "previewText": "智商-20，金币+40"
+    },
+    {
+      "id": "B",
+      "text": "摇钱树",
+      "successEffects": [
+        { "type": "addCoins", "delta": 40 },
+        { "type": "addStat", "key": "stamina", "delta": -20 }
+      ],
+      "successText": "上帝给了你一株神奇的摇钱树，每摇一下就能掉出一个金币，你足足摇了一个通宵，累得腰酸背痛，总共也才摇出40枚金币，想必越往后摇边际收益越低，你便就此收手",
+      "previewText": "体能-20，金币+40"
+    },
+    {
+      "id": "C",
+      "text": "聚宝盆",
+      "successEffects": [{ "type": "addStat", "key": "fq", "delta": 5 }],
+      "successText": "上帝给了你一个神奇的聚宝盆，这东西可了不得，每天起床就能看到盆里多出5个币，还不消耗任何能量，可谓是物理学不存在了",
+      "previewText": "财商+5"
+    },
+    {
+      "id": "D",
+      "text": "叽里咕噜说啥呢，直接给我钱得了",
+      "successEffects": [{ "type": "addCoins", "delta": 20 }],
+      "successText": "上帝白了你一眼，说道「无语，典型的碳基生物思维」，说罢从袖子里抖出20枚金灿灿的金币，你数了数，一个不少",
+      "previewText": "金币+20"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

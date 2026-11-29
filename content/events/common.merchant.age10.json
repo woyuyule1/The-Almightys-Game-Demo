@@ -1,0 +1,112 @@
+{
+  "kind": "event",
+  "id": "common.merchant.age10",
+  "title": "流浪商人Ⅰ",
+  "year": 10,
+  "priority": 1000,
+  "worldLineConditions": {
+    "excludeWorldLineIds": [
+      99
+    ]
+  },
+  "text": "放学路上，一个背着大包的人在校门口把你拦住，他戴着一个黑色的兜帽，奇怪的是他明明没有戴面具，你却怎么也无法看清他的脸。他包里的东西叮当作响，刻意压低声音对你说：「小朋友，看看货？都是好东西，二十块一件，不讲价。」",
+  "options": [
+    {
+      "id": "A",
+      "text": "老式四核电脑（20 金币）",
+      "requirements": [
+        {
+          "target": "asset:coins",
+          "op": ">=",
+          "value": 20
+        }
+      ],
+      "successEffects": [
+        {
+          "type": "addCoins",
+          "delta": -20
+        },
+        {
+          "type": "addItem",
+          "itemId": "pc_old",
+          "count": 1
+        }
+      ],
+      "successText": "他从包里拖出一台灰扑扑的机箱：「二手四核，插上电就能生钱。就是电费有点费。」你把钱数了三遍递过去，他把机箱塞进你怀里，拍拍你的肩：「记得，插着电才生钱。」",
+      "previewText": "金币 -20，获得 老式四核电脑；太好了，这下可以挖比特币了",
+      "allowFailure": false
+    },
+    {
+      "id": "B",
+      "text": "《如何让富婆爱上我》（20 金币）",
+      "requirements": [
+        {
+          "target": "asset:coins",
+          "op": ">=",
+          "value": 20
+        }
+      ],
+      "successEffects": [
+        {
+          "type": "addCoins",
+          "delta": -20
+        },
+        {
+          "type": "addItem",
+          "itemId": "rich_love",
+          "count": 1
+        }
+      ],
+      "successText": "封面上印着几个烫金大字，边角已经磨白了。他递给你的时候笑了一下：「书是好书，就是我还没学会。」",
+      "previewText": "金币 -20，获得 《如何让富婆爱上我》；这东西真能有用吗",
+      "allowFailure": false
+    },
+    {
+      "id": "C",
+      "text": "《蒙娜丽莎的微笑》（20 金币）",
+      "requirements": [
+        {
+          "target": "asset:coins",
+          "op": ">=",
+          "value": 20
+        }
+      ],
+      "successEffects": [
+        {
+          "type": "addCoins",
+          "delta": -20
+        },
+        {
+          "type": "addItem",
+          "itemId": "mona_lisa",
+          "count": 1
+        }
+      ],
+      "successText": "巴掌大的画框，画上的女人笑得很含糊。他说这是复制品，但「复制品也会涨价，你放着，一年比一年值钱」。",
+      "previewText": "金币 -20，获得 《蒙娜丽莎的微笑》；总感觉画上的人一直在盯着你",
+      "allowFailure": false
+    },
+    {
+      "id": "D",
+      "text": "肯定是骗人的，我才不买",
+      "successEffects": [
+        {
+          "type": "addSpiritSight",
+          "delta": 5
+        },
+        {
+          "type": "setFlag",
+          "key": "merchant.declined.10",
+          "value": true
+        }
+      ],
+      "successText": "你摇了摇头。他也不恼，收起包就走了，你悄悄跟踪了一会，看着他拐进一个幽暗的死胡同，当你再往胡同里看的时候，诺大的人影竟然凭空消失了。",
+      "previewText": "灵视 +5"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "agent",
+    "commissioned": true,
+    "note": "所有世界线（彩蛋线 99 除外）10 岁的固定事件。三件藏品各 20 金币，D 是白嫖灵视。"
+  }
+}

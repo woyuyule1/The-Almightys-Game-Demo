@@ -1,0 +1,629 @@
+{
+  "kind": "eventPack",
+  "events": [
+    {
+      "kind": "event",
+      "id": "generic.middle.01",
+      "title": "补课",
+      "text": "周末的补习班在城另一头。教室里的白炽灯很亮，亮得人犯困。",
+      "yearRange": [
+        13,
+        15
+      ],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "老老实实上完",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "你把黑板上的例题抄了两遍。回家的公交上，你靠着车窗睡着了。"
+        },
+        {
+          "id": "B",
+          "text": "翻墙去网吧",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": -5
+            }
+          ],
+          "successText": "你在网吧待了一下午，回家时天已经黑了。那节课讲的东西，你后来一直没补上。"
+        },
+        {
+          "id": "C",
+          "text": "帮人代写作业换钱",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": -5
+            }
+          ],
+          "successText": "一晚上写了三份，字迹各不相同。赚的钱够买两顿早饭。"
+        },
+        {
+          "id": "D",
+          "text": "下课后去问老师",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": -5
+            }
+          ],
+          "successText": "你站在讲台边问了很久，老师讲到第三遍才叹气说「你再想想」。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 0,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体人名与年级，任意开局都能抽到；金币按 1 分计（通货膨胀）。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.middle.02",
+      "title": "体测",
+      "text": "体测的通知贴在公告栏上，跑不动的项目会被记进档案。",
+      "yearRange": [
+        13,
+        15
+      ],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "每天放学跑两圈",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 5
+            },
+            {
+              "type": "addHealth",
+              "delta": -5
+            }
+          ],
+          "successText": "你跑了半个月，膝盖开始响。"
+        },
+        {
+          "id": "B",
+          "text": "考前一晚临时抱佛脚",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 10
+            },
+            {
+              "type": "addHealth",
+              "delta": -10
+            }
+          ],
+          "successText": "你一口气跑了两千米，第二天起不来床。"
+        },
+        {
+          "id": "C",
+          "text": "找医生开个免测单",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            },
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            }
+          ],
+          "successText": "单子开下来了，你松了一口气，又觉得有点丢人。"
+        },
+        {
+          "id": "D",
+          "text": "报名长跑拿分",
+          "requirements": [
+            {
+              "target": "stat:stamina",
+              "op": ">=",
+              "value": 20
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 5
+            }
+          ],
+          "successText": "你跑在队伍中间，最后一圈超过了两个人。",
+          "failureEffects": [
+            {
+              "type": "addHealth",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "跑到第三圈你就岔气了，走完了剩下的路。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 0,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体人名与年级，任意开局都能抽到；金币按 1 分计（通货膨胀）。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.middle.03",
+      "title": "手机",
+      "text": "班里一半的人都有手机了。你的还是家里那台按键机。",
+      "yearRange": [
+        13,
+        15
+      ],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "攒钱买一台二手的",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "屏幕上有道划痕，但能亮。你把它擦了又擦。"
+        },
+        {
+          "id": "B",
+          "text": "借同学的玩",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": -5
+            }
+          ],
+          "successText": "他借是借了，但一直盯着你的手。你玩得并不踏实。"
+        },
+        {
+          "id": "C",
+          "text": "不碰，专心看书",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "你把注意力按回课本上，花了很大力气。"
+        },
+        {
+          "id": "D",
+          "text": "熬夜刷视频",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            },
+            {
+              "type": "addHealth",
+              "delta": -5
+            }
+          ],
+          "successText": "你看到凌晨两点。第二天上课，你一直在打哈欠。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 0,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体人名与年级，任意开局都能抽到；金币按 1 分计（通货膨胀）。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.middle.04",
+      "title": "兼职",
+      "text": "暑假有两个月，长到可以去做点什么。",
+      "yearRange": [
+        13,
+        15
+      ],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "去街上发传单",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 5
+            }
+          ],
+          "successText": "站了一整天，发出去三百张。晚上数钱的时候手是抖的。"
+        },
+        {
+          "id": "B",
+          "text": "给小学生补课",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            }
+          ],
+          "successText": "为了讲明白一道题，你把那章重新学了一遍。"
+        },
+        {
+          "id": "C",
+          "text": "跟着去工地搬货",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 5
+            }
+          ],
+          "successText": "一天下来，你的手掌磨出了新的茧。"
+        },
+        {
+          "id": "D",
+          "text": "托熟人介绍个活",
+          "requirements": [
+            {
+              "target": "stat:eq",
+              "op": ">=",
+              "value": 20
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            },
+            {
+              "type": "addCoins",
+              "delta": 5
+            }
+          ],
+          "successText": "你打了三个电话，最后有了个轻松的差事。",
+          "failureEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "电话打了一圈，没有一个回音。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 5,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体人名与年级，任意开局都能抽到；金币按 1 分计（通货膨胀）。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.middle.05",
+      "title": "毕业",
+      "text": "教室后面的黑板报还留着上学期的字，没人擦。",
+      "yearRange": [
+        13,
+        15
+      ],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "把三年的书重看一遍",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            }
+          ],
+          "successText": "有几页上是你自己画的漫画，画得很丑。"
+        },
+        {
+          "id": "B",
+          "text": "帮同学补落下的课",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            }
+          ],
+          "successText": "讲了三个晚上，你自己也记住了。"
+        },
+        {
+          "id": "C",
+          "text": "把笔记整理好卖出去",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 5
+            }
+          ],
+          "successText": "一共卖了七份钱。买的人里有两个平时成绩比你好。"
+        },
+        {
+          "id": "D",
+          "text": "报名学科竞赛",
+          "requirements": [
+            {
+              "target": "stat:iq",
+              "op": ">=",
+              "value": 20
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 10
+            }
+          ],
+          "successText": "你拿了个三等奖，证书贴在教室后墙上。",
+          "failureEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "你连初赛都没过。卷子发下来，你折了两折塞进书包。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 5,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体人名与年级，任意开局都能抽到；金币按 1 分计（通货膨胀）。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.middle.06",
+      "title": "朋友",
+      "text": "你和几个人混得很熟，熟到可以互相借钱。",
+      "yearRange": [
+        13,
+        15
+      ],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "一起去球场",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 5
+            }
+          ],
+          "successText": "你们打到天黑，谁也不肯先走。"
+        },
+        {
+          "id": "B",
+          "text": "借钱给他应急",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 10
+            },
+            {
+              "type": "addCoins",
+              "delta": -5
+            }
+          ],
+          "successText": "他没说什么时候还，你也没问。"
+        },
+        {
+          "id": "C",
+          "text": "替他出头",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 10
+            }
+          ],
+          "successText": "你挨了两下，他后来一直记得这件事。"
+        },
+        {
+          "id": "D",
+          "text": "装作没看见",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "你什么也没说。那之后你们还是朋友，只是没那么熟了。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 5,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体人名与年级，任意开局都能抽到；金币按 1 分计（通货膨胀）。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.middle.07",
+      "title": "大考",
+      "text": "这场考试会决定你接下来三年在哪儿。",
+      "yearRange": [
+        13,
+        15
+      ],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "一年死磕",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 10
+            }
+          ],
+          "successText": "你把错题本翻烂了。考完那天，你在操场上坐了很久。"
+        },
+        {
+          "id": "B",
+          "text": "报个冲刺班",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 15
+            },
+            {
+              "type": "addCoins",
+              "delta": -5
+            }
+          ],
+          "successText": "老师讲得快，你跟得上。那笔钱是家里挤出来的。"
+        },
+        {
+          "id": "C",
+          "text": "按部就班跟着学校走",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            }
+          ],
+          "successText": "你没多做也没少做，成绩出来不算惊喜，也不算意外。"
+        },
+        {
+          "id": "D",
+          "text": "考前押题",
+          "requirements": [
+            {
+              "target": "stat:iq",
+              "op": ">=",
+              "value": 20
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 15
+            }
+          ],
+          "successText": "你押中了三道大题。走出考场时手还在抖。",
+          "failureEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 20
+            }
+          ],
+          "failureText": "你押的一道也没考。成绩出来那天，你在楼道里站了很久。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 10,
+        "coinWeight": 1,
+        "note": "通用事件：不绑定世界线/flag，不涉及具体人名与年级，任意开局都能抽到；金币按 1 分计（通货膨胀）。"
+      }
+    }
+  ]
+}

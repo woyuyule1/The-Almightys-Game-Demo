@@ -1,0 +1,56 @@
+{
+  "kind": "event",
+  "id": "beggar.age4",
+  "title": "垂怜",
+  "year": 4,
+  "priority": 500,
+  "worldLineConditions": { "worldLineId": 0 },
+  "conditions": [{ "target": "flag:origin", "op": "==", "value": "beggar" }],
+  "text": "上帝是个仁慈的好上帝，不是么？祂发现你明年就要破产了，于是提出可以献祭你的部分属性作为代价来换取14金币，以度过当下的危机，你决定？",
+  "options": [
+    {
+      "id": "A",
+      "text": "献祭智商和情商",
+      "successEffects": [
+        { "type": "addCoins", "delta": 14 },
+        { "type": "addStat", "key": "iq", "delta": -5 },
+        { "type": "addStat", "key": "eq", "delta": -5 }
+      ],
+      "successText": "你献祭了智商与情商，换取了继续游戏的筹码",
+      "previewText": "智商-5，情商-5，金币+14"
+    },
+    {
+      "id": "B",
+      "text": "献祭体能和魅力",
+      "successEffects": [
+        { "type": "addCoins", "delta": 14 },
+        { "type": "addStat", "key": "stamina", "delta": -5 },
+        { "type": "addStat", "key": "charm", "delta": -5 }
+      ],
+      "successText": "你献祭了体能与魅力，换取了继续游戏的筹码",
+      "previewText": "体能-5，魅力-5，金币+14"
+    },
+    {
+      "id": "C",
+      "text": "献祭灵视",
+      "successEffects": [
+        { "type": "addCoins", "delta": 14 },
+        { "type": "addSpiritSight", "delta": -5 }
+      ],
+      "successText": "你感受到自己与上帝之间的链接变弱了，这使你换取了继续游戏的筹码",
+      "previewText": "灵视-5，金币+14"
+    },
+    {
+      "id": "D",
+      "text": "我献祭个毛，危机还不是因为你这上帝老儿编的剧本太狗屎了吗？",
+      "successEffects": [
+        { "type": "triggerEnding", "endingId": "debt_prison" }
+      ],
+      "successText": "你拒绝了上帝的好意",
+      "previewText": "破产"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "kind": "event",
+  "id": "worldline99.beggar.age30",
+  "title": "长寿面",
+  "text": "三十岁生日，你回了趟家，你发现小青不在之前政府置办的筒子楼里，你找了很久，最后回到了当年那个废弃的板房，小青坐在门口朝你招手，你问她干嘛回这里，她说想你了。你带她回了新家，小青给你做了一碗长寿面，卧了三个蛋；她有智力障碍，一生只学会了这一道菜。你回想起小时候的事，一边吃一边哭，她坐下来，摸了摸你的头，唱起了小时候的那首摇篮曲。",
+  "year": 30,
+  "priority": 1000,
+  "worldLineConditions": {
+    "worldLineId": 99
+  },
+  "options": [
+    {
+      "id": "A",
+      "text": "陪她喝两杯",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -30
+        },
+        {
+          "type": "triggerEnding",
+          "endingId": "easter_egg_ending"
+        }
+      ],
+      "successText": "她酒量不好，两杯下去脸就红了，话也多了。你听着，一直笑。"
+    },
+    {
+      "id": "B",
+      "text": "给她夹菜，听她唠叨",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 15
+        },
+        {
+          "type": "triggerEnding",
+          "endingId": "easter_egg_ending"
+        }
+      ],
+      "successText": "她说了很多遍「你要好好吃饭」。你每一遍都应了。"
+    },
+    {
+      "id": "C",
+      "text": "说起小时候的事",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 10
+        },
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -10
+        },
+        {
+          "type": "triggerEnding",
+          "endingId": "easter_egg_ending"
+        }
+      ],
+      "successText": "你说起那个废弃的板房、漏雨的屋顶、还有那年生日她给你捡来的黄桃罐头。她说你怎么都记得。"
+    },
+    {
+      "id": "D",
+      "text": "把碗洗了，让她去歇着",
+      "successEffects": [
+        {
+          "type": "addHealth",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 10
+        },
+        {
+          "type": "triggerEnding",
+          "endingId": "easter_egg_ending"
+        }
+      ],
+      "successText": "你在厨房洗了很久。她坐在客厅没走，就那样看着你的背影。"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user",
+    "commissioned": true,
+    "totalGain": 15,
+    "note": "彩蛋线专属风味剧情：和小青的三十岁生日。四个选项同为 +15。"
+  }
+}

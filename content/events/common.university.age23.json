@@ -1,0 +1,100 @@
+{
+  "kind": "event",
+  "id": "common.university.age23",
+  "title": "毕业",
+  "year": 23,
+  "priority": 1000,
+  "worldLineConditions": {
+    "flags": {
+      "university": true
+    }
+  },
+  "text": "你完成了大学的深造，正式成为了一名学士，虽说导师因为三方协议卡了你一会，但最终双证还是到手了，你决定？",
+  "options": [
+    {
+      "id": "A",
+      "text": "继续深造，读硕士！",
+      "requirements": [
+        {
+          "target": "stat:iq",
+          "op": ">=",
+          "value": 40
+        }
+      ],
+      "successEffects": [
+        {
+          "type": "addItem",
+          "itemId": "Masters_card",
+          "count": 1
+        },
+        {
+          "type": "setFlag",
+          "key": "masters",
+          "value": true
+        }
+      ],
+      "failureEffects": [
+        {
+          "type": "addStat",
+          "key": "iq",
+          "delta": 10
+        },
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": 20
+        }
+      ],
+      "successText": "你选择考研，并成功在一战就上了岸。开学那天，你领到了一张硕士卡——每年涨点智商和焦虑，学费一年扣 10 金币，有效期三年。三年后它会自动失效，但你可以把它留在藏品栏里当个纪念",
+      "failureText": "你考研未能上岸，整夜翻来覆去地睡不着觉，好在已掌握的知识不会骗人",
+      "previewText": "成功：获得 硕士卡；失败：智商+10，焦虑+20"
+    },
+    {
+      "id": "B",
+      "text": "找个班上",
+      "successEffects": [
+        {
+          "type": "addItem",
+          "itemId": "worker_mid",
+          "count": 1
+        }
+      ],
+      "successText": "你有本科学历，顺手考了个资质证明，有家不错的公司应聘你为中级工程师：每年智商掉 5，工资进账 30，想走随时能走——以卖掉的形式；每多干一年，售价就会增加 4 金币，卖掉时一并取出。这不是你的离职补偿，而是多年来攒下的公积金。熬满三年，可以花 80 金币考个高级工证书。",
+      "previewText": "获得 中级工证书"
+    },
+    {
+      "id": "C",
+      "text": "从事自由职业",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "fq",
+          "delta": 10
+        }
+      ],
+      "successText": "你没继续深造，也没替人打工。自己接单、自己定价、自己承担没活干的日子。这条路什么道具都没给你，但你学会了一件事：钱不会从天上掉下来，得自己去挣。",
+      "previewText": "财商+10"
+    },
+    {
+      "id": "D",
+      "text": "打工是不可能打工的，我要创业当老板",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "fq",
+          "delta": 20
+        },
+        {
+          "type": "addCoins",
+          "delta": -60
+        }
+      ],
+      "successText": "你特地连线问了勇哥，勇哥在直播间劝了你两个小时，硬是没说动你；你不信邪的在一所小学侧门开了一家杂牌汉堡店，就因为这个地段便宜，但80%的人流都从正门过，你干了不到一年就倒闭了，亏了一大笔钱，不过好在长了记性",
+      "previewText": "财商+20，金币-60"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user",
+    "note": "大学剧情：条件是世界线 flag university=true（19 岁选「上大学」时置位）。这样彩蛋线玩家也能上大学，但不会被切到世界线 1。"
+  }
+}

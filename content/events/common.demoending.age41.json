@@ -1,0 +1,49 @@
+{
+  "kind": "event",
+  "id": "common.demoending.age41",
+  "title": "结局？",
+  "year": 41,
+  "priority": 500,
+  "text": "我敬佩你有时间可以玩到这里，但是很抱歉的是故事需要暂停一下了，写的越多世界线越杂，我需要回头再梳理一下;最后给这段不太完美的旅程打个分吧",
+  "options": [
+    {
+      "id": "A",
+      "text": "满分，必须满分",
+      "successEffects": [
+        { "type": "triggerEnding", "endingId": "demo_ending" }
+      ],
+      "successText": "上帝对你竖起了大拇指",
+      "previewText": "感谢游玩"
+    },
+    {
+      "id": "B",
+      "text": "我只能给你8.6分，因为我的小青有1.4了",
+      "successEffects": [
+        { "type": "triggerEnding", "endingId": "demo_ending" }
+      ],
+      "successText": "其实母亲小青也是有存活的可能性的，再去试试吧",
+      "previewText": "感谢游玩"
+    },
+    {
+      "id": "C",
+      "text": "5分吧，中规中矩",
+      "successEffects": [
+        { "type": "triggerEnding", "endingId": "demo_ending" }
+      ],
+      "successText": "「不听，王八念经」，上帝假装没听到",
+      "previewText": "感谢游玩"
+    },
+    {
+      "id": "D",
+      "text": "粪作，纯纯的粪作",
+      "successEffects": [
+        { "type": "triggerEnding", "endingId": "demo_ending" }
+      ],
+      "successText": "「反弹」",
+      "previewText": "感谢游玩"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

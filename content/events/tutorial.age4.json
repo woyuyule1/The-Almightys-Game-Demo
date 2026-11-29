@@ -1,0 +1,47 @@
+{
+  "kind": "event",
+  "id": "tutorial.age4",
+  "title": "出师",
+  "year": 4,
+  "priority": 1000,
+  "worldLineConditions": { "worldLineId": -1 },
+  "text": "上帝把册子合上：「差不多了。这最后一题没有正确答案——四个选项都通向同一个结局，区别只在于你走的时候心情如何。」",
+  "options": [
+    {
+      "id": "A",
+      "text": "谢谢款待",
+      "successEffects": [
+        { "type": "triggerEnding", "endingId": "tutorial_clear" }
+      ],
+      "successText": "你朝上帝鞠了一躬，转身走向那扇还没打开的门。祂在后面咳了一声，像是想说点什么，最后什么也没说。"
+    },
+    {
+      "id": "B",
+      "text": "我记住你了",
+      "successEffects": [
+        { "type": "triggerEnding", "endingId": "tutorial_clear" }
+      ],
+      "successText": "你盯着上帝看了三秒，说：「下次见面，我不会再问你问题。」祂写字的手停了一下。"
+    },
+    {
+      "id": "C",
+      "text": "什么也不说",
+      "successEffects": [
+        { "type": "triggerEnding", "endingId": "tutorial_clear" }
+      ],
+      "successText": "你什么也没说，只是把册子里掉出来的一页纸折好，收进怀里。纸上什么都没写，但你决定先留着。"
+    },
+    {
+      "id": "D",
+      "text": "要求重来一次",
+      "successEffects": [
+        { "type": "triggerEnding", "endingId": "tutorial_clear" }
+      ],
+      "successText": "你要求重来一次。上帝笑了：「可以啊——不过下一局就没有教学了，你自己看着办。」"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "agent",
+    "note": "教学关收尾：四个选项都固定触发 ending「tutorial_clear」。"
+  }
+}

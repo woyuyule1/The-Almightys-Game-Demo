@@ -1,0 +1,57 @@
+{
+  "kind": "event",
+  "id": "beggar.age3",
+  "title": "风险",
+  "year": 3,
+  "priority": 500,
+  "worldLineConditions": { "worldLineId": 0 },
+  "conditions": [{ "target": "flag:origin", "op": "==", "value": "beggar" }],
+  "text": "今年爆发了非典疫情，各类谣言层出不穷，听说超市里的白醋和板蓝根都被洗劫一空了；小青出门前再三叮嘱你千万不要出门，说外面有吃人的怪兽，你决定？",
+  "options": [
+    {
+      "id": "A",
+      "text": "希望小青也留在家里，哪也不要去",
+      "successEffects": [
+        { "type": "addStat", "key": "eq", "delta": 5 },
+        { "type": "addStat", "key": "anxiety", "delta": -10 }
+      ],
+      "successText": "你希望小青也留在家里，避免去人流量大的地方，小青同意了你的请求；夜里，小青将你揽在怀里，唱起了一首摇篮曲，这使你感受到了前所未有的放松",
+      "previewText": "情商+5，焦虑-10"
+    },
+    {
+      "id": "B",
+      "text": "老老实实待在家里，思考人生的意义",
+      "successEffects": [
+        { "type": "addStat", "key": "iq", "delta": 5 },
+        { "type": "addStat", "key": "anxiety", "delta": -10 }
+      ],
+      "successText": "你选择在家里思考人生；今天小青回来的很晚，但出于担心，你一直无法入眠，小青将你揽在怀里，唱起了一首摇篮曲，这使你感受到了前所未有的放松",
+      "previewText": "智商+5，焦虑-10"
+    },
+    {
+      "id": "C",
+      "text": "老老实实待在家里，抽空整理一下物品",
+      "successEffects": [
+        { "type": "addStat", "key": "stamina", "delta": 5 },
+        { "type": "addStat", "key": "anxiety", "delta": -10 }
+      ],
+      "successText": "虽说是整理物品，实际上基本全是各种废品和杂物，没找到什么有用的东西，但勉强算是锻炼了身体；今天小青回来的很晚，但出于担心，你一直无法入眠，小青将你揽在怀里，唱起了一首摇篮曲，这使你感受到了前所未有的放松",
+      "previewText": "体能+5，焦虑-10"
+    },
+    {
+      "id": "D",
+      "text": "风浪越大，鱼越贵，偷偷出门谋求出路",
+      "successEffects": [
+        { "type": "addCoins", "delta": 2 },
+        { "type": "addMaxHealth", "delta": -5 },
+        { "type": "addStat", "key": "anxiety", "delta": -20 },
+        { "type": "addDebuff", "debuffId": "cold" }
+      ],
+      "successText": "你选择偷偷出门，竟真让你捡到了2枚金币，可惜的是不慎感染了风寒，所幸不是非典；今天小青回来的很晚，并没有发现你偷偷外出过，小青将你揽在怀里，唱起了一首摇篮曲，这使你感受到了前所未有的放松",
+      "previewText": "金币+2，生命上限-5，焦虑-20，[风寒]持续3年"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

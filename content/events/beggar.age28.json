@@ -1,0 +1,94 @@
+{
+  "kind": "event",
+  "id": "beggar.age28",
+  "title": "契机",
+  "year": 28,
+  "priority": 1000,
+  "worldLineConditions": {
+    "excludeWorldLineIds": [
+      99
+    ]
+  },
+  "conditions": [
+    {
+      "target": "flag:origin",
+      "op": "==",
+      "value": "beggar"
+    }
+  ],
+  "text": "你接了电话，又是小丽打来的，上一次打来还是四年前，你本以为她不会再打来了；她对你说「我这有你想要的线索，关于你父亲的，当然，想要的话，就来这个酒店，我们详谈」",
+  "options": [
+    {
+      "id": "A",
+      "text": "好处说完了，坏处呢？",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "stamina",
+          "delta": -20
+        },
+        {
+          "type": "enterWorldLine",
+          "worldLineId": 1
+        },
+        {
+          "type": "setFlag",
+          "key": "sold.28",
+          "value": true
+        }
+      ],
+      "successText": "你如约来到酒店，小丽给了你一个地址，你发现竟然就是十几年前求签的寺庙，不屑道：「逗我呢？你不会想告诉我他出家了吧」，小丽摆了摆手：「那里有你想见的人」，还没等你细想，小丽便将你按倒在了床上",
+      "previewText": "体能-20"
+    },
+    {
+      "id": "B",
+      "text": "提议花50金币买下线索",
+      "successEffects": [
+        {
+          "type": "addCoins",
+          "delta": -50
+        },
+        {
+          "type": "enterWorldLine",
+          "worldLineId": 1
+        }
+      ],
+      "successText": "你提议花钱买断线索，小丽轻蔑的笑了一声，但还是答应了，她给了你一个地址，你发现竟然就是十几年前求签的寺庙，不屑道：「逗我呢？你不会想告诉我他出家了吧」，小丽摆了摆手：「那里有你想见的人」，随即挂断了电话",
+      "previewText": "金币-50"
+    },
+    {
+      "id": "C",
+      "text": "蒜鸟蒜鸟，这仇不报也罢",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -20
+        }
+      ],
+      "successText": "你觉得冤冤相报何时了，毕竟那也是你的生父，而且后来也没再找你的麻烦，还是算了",
+      "previewText": "焦虑-20"
+    },
+    {
+      "id": "D",
+      "text": "都跟你说了别再联系我了，你尔多龙马",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "iq",
+          "delta": 20
+        },
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": -10
+        }
+      ],
+      "successText": "小丽挂断了电话",
+      "previewText": "智商+20，情商-10"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

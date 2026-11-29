@@ -1,0 +1,712 @@
+{
+  "kind": "items",
+  "items": [
+    {
+      "id": "panacea",
+      "name": "万灵药",
+      "description": "唯一道具，不可堆叠。主动：治愈一切疾病；被动：任何判定时六维临时 +10。主动使用后道具消失，被动同时失效。不可卖出。",
+      "stackable": false,
+      "unique": true,
+      "sellable": false,
+      "passive": [
+        {
+          "target": "all",
+          "value": 10
+        }
+      ],
+      "active": {
+        "id": "cure-all",
+        "label": "使用（治愈一切疾病）",
+        "effects": [
+          {
+            "type": "cureAll"
+          }
+        ]
+      },
+      "tags": [
+        "唯一",
+        "不可卖出"
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "bitcoin",
+      "name": "比特币",
+      "description": "价格完全看行情：第一次拿到时 1 金币，之后每年结算时单独判定一次，有亏有赚。从08年开始算，每 4 年有一次「减半年」，那一年只会出暴涨或暴跌。可随时卖出，最多堆叠 99 枚。",
+      "stackable": true,
+      "maxStack": 99,
+      "sellable": true,
+      "price": {
+        "type": "market",
+        "initial": 1
+      },
+      "tags": [
+        "可卖出",
+        "可堆叠"
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "行情价由 settleMarket 每年掷一次，原始值可带小数，展示向下取整。"
+      }
+    },
+    {
+      "id": "pc_old",
+      "name": "老式四核电脑",
+      "description": "二手货，机箱上的贴纸翘了边。插上电就能生钱，只是电费不便宜。可升级，可卖出，不能主动使用。电费一年 10 金币，一年产 4 枚比特币；每个减半年（12/16/20 岁……，跟币价减半同步）产量减半——机器没有老，是币在缩水。",
+      "stackable": false,
+      "unique": true,
+      "sellable": true,
+      "price": {
+        "type": "fixed",
+        "base": 10
+      },
+      "yearly": {
+        "coinCost": 10,
+        "produceItemId": "bitcoin",
+        "produceCount": 4,
+        "halveWithMarket": true
+      },
+      "upgrade": {
+        "label": "升级为中端消费级显卡",
+        "cost": 20,
+        "toItemId": "pc_gpu"
+      },
+      "tags": [
+        "唯一",
+        "可升级"
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "每年电费 10、产 4 枚比特币；每运行 3 年产量减半。"
+      }
+    },
+    {
+      "id": "pc_gpu",
+      "name": "中端消费级显卡",
+      "description": "换上新显卡之后机箱热得像个小太阳。产量翻倍，电费也翻倍。可再升级。电费一年 20 金币，产量翻倍到 8 枚；同样跟着减半年掉一半。机器没有老，是币在缩水。",
+      "stackable": false,
+      "unique": true,
+      "sellable": true,
+      "price": {
+        "type": "fixed",
+        "base": 20
+      },
+      "yearly": {
+        "coinCost": 20,
+        "produceItemId": "bitcoin",
+        "produceCount": 8,
+        "halveWithMarket": true
+      },
+      "upgrade": {
+        "label": "升级为高端算力集群",
+        "cost": 40,
+        "toItemId": "pc_cluster"
+      },
+      "tags": [
+        "唯一",
+        "可升级"
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "每年电费 20、产 8 枚；每运行 3 年产量减半。"
+      }
+    },
+    {
+      "id": "pc_cluster",
+      "name": "高端算力集群",
+      "description": "一屋子风扇一起转的时候，你会怀疑整栋楼都在跟着震。产量到顶，电费也到顶。电费一年 40 金币，产量 16 枚；同样跟着减半年掉一半。机器没有老，是币在缩水。",
+      "stackable": false,
+      "unique": true,
+      "sellable": true,
+      "price": {
+        "type": "fixed",
+        "base": 40
+      },
+      "yearly": {
+        "coinCost": 40,
+        "produceItemId": "bitcoin",
+        "produceCount": 16,
+        "halveWithMarket": true
+      },
+      "tags": [
+        "唯一"
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "每年电费 40、产 16 枚；每运行 3 年产量减半。"
+      }
+    },
+    {
+      "id": "rich_love",
+      "name": "《如何让富婆爱上我》",
+      "description": "封面的烫金字已经磨白。翻开第一页写着「第一章：先学会说话」。被动：魅力判定临时 +20。主动使用：体能 +40（用完就没了）。不可卖出。",
+      "stackable": false,
+      "unique": true,
+      "sellable": false,
+      "passive": [
+        {
+          "target": "stat:charm",
+          "value": 20
+        }
+      ],
+      "active": {
+        "id": "read",
+        "label": "读一遍（体能 +40）",
+        "effects": [
+          {
+            "type": "addStat",
+            "key": "stamina",
+            "delta": 40
+          }
+        ]
+      },
+      "tags": [
+        "唯一",
+        "不可卖出"
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "mona_lisa",
+      "name": "《蒙娜丽莎的微笑》",
+      "description": "巴掌大的画框，画上的女人笑得很含糊。他说这是复制品，但复制品也会涨价——每过一年，多卖 5 金币。",
+      "stackable": false,
+      "unique": true,
+      "sellable": true,
+      "price": {
+        "type": "yearLinear",
+        "base": 20,
+        "perYear": 5
+      },
+      "tags": [
+        "唯一"
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "campus_card",
+      "name": "校园卡",
+      "description": "一张普普通通的校园卡。有效期四年，每年上课都能涨点智商和情商，只是学费一年要扣 10 金币。到期自动失效，但卡会留在藏品栏里作个纪念。",
+      "stackable": false,
+      "unique": true,
+      "sellable": false,
+      "lifespanYears": 4,
+      "yearly": {
+        "coinCost": 10,
+        "statDeltas": {
+          "iq": 5,
+          "eq": 5
+        }
+      },
+      "tags": [
+        "唯一",
+        "不可卖出",
+        "不可使用"
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "唯一道具，不可售出，不可使用；有效期 4 年，到期失效但留在藏品栏。有效期内每年 iq+5、eq+5、学费 -10 金币。"
+      }
+    },
+    {
+      "id": "Masters_card",
+      "name": "硕士卡",
+      "description": "一张隐隐反光的硕士卡。有效期三年，每年替导师干活都能涨点智商和焦虑，学费一年还是要扣 10 金币，其实原本要比本科贵的，但每年的研究津贴弥补了这些差距。到期自动失效，但卡会留在藏品栏里作个纪念。",
+      "stackable": false,
+      "unique": true,
+      "sellable": false,
+      "lifespanYears": 3,
+      "yearly": {
+        "coinCost": 10,
+        "statDeltas": {
+          "iq": 5,
+          "anxiety": 5
+        }
+      },
+      "tags": [
+        "唯一",
+        "不可卖出",
+        "不可使用"
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "唯一道具，不可售出，不可使用；有效期 3 年，到期失效但留在藏品栏。有效期内每年 iq+5、anxiety+5、学费 -10 金币。"
+      }
+    },
+    {
+      "id": "doctor_card",
+      "name": "博士卡",
+      "description": "一张闪闪发亮的博士卡。有效期五年，每年扣点智商，用于研究，学费每年反而会加10金币，因为有奖学金和科研津贴。到期自动失效，但卡会留在藏品栏里作个纪念。",
+      "stackable": false,
+      "unique": true,
+      "sellable": false,
+      "lifespanYears": 5,
+      "yearly": {
+        "coinCost": -10,
+        "statDeltas": {
+          "iq": -5
+        }
+      },
+      "tags": [
+        "唯一",
+        "不可卖出",
+        "不可使用"
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "唯一道具，不可售出，不可使用；有效期 5 年，到期失效但留在藏品栏。有效期内每年 iq-5、学费 +10 金币。"
+      }
+    },
+    {
+      "id": "worker_card",
+      "name": "普工上班卡",
+      "description": "一张普普通通的工牌。没什么技术含量，干一天是一天：每年体能掉 5，工资进账 20。每多干一年，公积金就多攒 2 金币，升级的时候会按当前售价把旧证作废、公积金一并结算给你（相当于跳槽）。熬满三年，可以花 40 金币升成中级工证书。",
+      "stackable": false,
+      "unique": true,
+      "sellable": true,
+      "price": {
+        "type": "yearLinear",
+        "base": 0,
+        "perYear": 2
+      },
+      "yearly": {
+        "coinGain": 20,
+        "statDeltas": {
+          "stamina": -5
+        }
+      },
+      "upgrade": {
+        "label": "升级为中级工证书",
+        "cost": 40,
+        "toItemId": "worker_mid",
+        "minHeldYears": 3,
+        "resetHeldYears": true,
+        "payoutPrice": true
+      },
+      "tags": [
+        "唯一",
+        "可升级"
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "可售出，售价随持有年限递增：每持有一年 +2 金币（公积金）。不可使用；每年 stamina-5、工资 +20。持有满 3 年可花 40 升中级工证书，升级后重新起算持有年限。"
+      }
+    },
+    {
+      "id": "worker_mid",
+      "name": "中级工证书",
+      "description": "考出来的证，多少值点钱。工资涨到每年 30，代价是常年重复劳动，智商每年掉 5。每多干一年，公积金就多攒 4 金币。再熬满五年，还能花 80 金币升成高级工证书。",
+      "stackable": false,
+      "unique": true,
+      "sellable": true,
+      "price": {
+        "type": "yearLinear",
+        "base": 0,
+        "perYear": 4
+      },
+      "yearly": {
+        "coinGain": 30,
+        "statDeltas": {
+          "iq": -5
+        }
+      },
+      "upgrade": {
+        "label": "升级为高级工证书",
+        "cost": 80,
+        "toItemId": "worker_high",
+        "minHeldYears": 5,
+        "resetHeldYears": true,
+        "payoutPrice": true
+      },
+      "tags": [
+        "唯一",
+        "可升级"
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "可继续升级；每年 iq-5、工资 +30；售价随持有年限递增，每持有一年 +4 金币（公积金）。持有满 5 年可花 80 升高级工证书，升级后重新起算持有年限。"
+      }
+    },
+    {
+      "id": "worker_high",
+      "name": "高级工证书",
+      "description": "到顶了。工资涨到每年 40，代价是每天被责任压得喘不过气——焦虑每年 +10。不过熬得越久，公积金攒得越快：每多干一年 +10 金币。这已经是这条路的尽头，不能再往上考了。",
+      "stackable": false,
+      "unique": true,
+      "sellable": true,
+      "price": {
+        "type": "yearLinear",
+        "base": 0,
+        "perYear": 10
+      },
+      "yearly": {
+        "coinGain": 40,
+        "statDeltas": {
+          "anxiety": 10
+        }
+      },
+      "tags": [
+        "唯一"
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "不可再升级；每年 anxiety+10、工资 +40；售价随持有年限递增，每持有一年 +10 金币（公积金）。"
+      }
+    },
+    {
+      "id": "smart_spray",
+      "name": "变聪明喷雾",
+      "description": "一罐喷一下就能变聪明的小喷雾。说明书印得密密麻麻，看得人头大。喷一下，当前智商直接翻倍",
+      "stackable": true,
+      "maxStack": 99,
+      "sellable": false,
+      "active": {
+        "id": "spray",
+        "label": "喷一下",
+        "effects": [
+          {
+            "type": "multiplyStat",
+            "key": "iq",
+            "factor": 2
+          }
+        ],
+        "outcomeText": "你使用了喷雾，感觉头痒痒的，像是要长脑子了。智商翻倍。",
+        "hideWhen": {
+          "stat": "iq",
+          "le": 0,
+          "text": "你看不懂说明书，不知道有什么用，但仍然可以使用"
+        }
+      },
+      "tags": [
+        "可堆叠",
+        "不可卖出"
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "可堆叠、不可售出、可使用、无被动。主动使用后智商翻倍（multiplyStat ×2）；智商 <= 0 时结果文案隐藏为「你看不懂说明书」，效果仍执行（负数翻倍更低，上帝的恶趣味）。"
+      }
+    },
+    {
+      "id": "civil_servant_card",
+      "name": "公务员工牌",
+      "description": "一张塑封的工牌，照片上的你比现在年轻。朝九晚五，窗外的树比你先知道季节。每年发 20 金币，六维不变——清闲，但也就这样了。35 年后到期，工牌留着，工资换成养老账户。",
+      "stackable": false,
+      "unique": true,
+      "sellable": false,
+      "lifespanYears": 35,
+      "expireRewardItemId": "pension_account",
+      "yearly": {
+        "coinGain": 20
+      },
+      "tags": [
+        "唯一",
+        "不可卖出"
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "考公上岸。每年 +20 金币，六维不变化；35 年后转养老金账户。"
+      }
+    },
+    {
+      "id": "pension_account",
+      "name": "养老金账户",
+      "description": "退休那天发的存折，封面是深红色的。从此每个月都有一笔钱准时到账，而你最坏的情绪也只能停在九十——再也不用担心焦虑把你推向结局了。每年 80 金币，六维不变。",
+      "stackable": false,
+      "unique": true,
+      "sellable": false,
+      "yearly": {
+        "coinGain": 80
+      },
+      "statCaps": {
+        "anxiety": 90
+      },
+      "tags": [
+        "唯一",
+        "不可卖出",
+        "情绪免疫"
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "工牌到期后自动获得。每年 +80 金币，焦虑绝对值封顶 90（不再触发焦虑相关结局）。"
+      }
+    },
+    {
+      "id": "corrupt_eye",
+      "name": "腐败之眼",
+      "description": "一只泡在福尔马林里的眼睛，瞳孔会跟着你转。唯一，不可堆叠，不可卖出。\n主动：消耗一张神权卡，灵视 +5。\n被动：每点溢出的灵视都会变成等量的生命上限",
+      "stackable": false,
+      "unique": true,
+      "sellable": false,
+      "active": {
+        "id": "eye",
+        "label": "使用（消耗一张神权卡）",
+        "costCard": "any",
+        "effects": [
+          {
+            "type": "addSpiritSight",
+            "delta": 5
+          }
+        ],
+        "outcomeText": "你把眼珠子按进眼眶里。世界没有变亮，只是多了一层薄薄的血色。"
+      },
+      "spiritOverflowToMaxHealth": true,
+      "tags": [
+        "唯一",
+        "不可卖出"
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "god_killer",
+      "name": "《如何杀死上帝》",
+      "description": "？？？？？",
+      "stackable": false,
+      "unique": true,
+      "sellable": false,
+      "active": {
+        "id": "kill-god",
+        "label": "使用",
+        "effects": [],
+        "kind": "godSlayer",
+        "confirmText": "该道具使用后无论如何都会直接进入对应结局，是否继续？",
+        "outcomeText": "",
+        "requires": {
+          "target": "spiritSight",
+          "op": "==",
+          "value": 100
+        }
+      },
+      "tags": [
+        "唯一",
+        "不可卖出"
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "说明与预知都是？？？？？，作者故意。使用后走 godSlayer 判定：六维各需 100（含临时加成），全过且小青+流浪商人羁绊都在 → 弑神·真；只过六维 → 弑神；否则抹除。结局文案待补。"
+      }
+    },
+    {
+      "id": "mystery_relic_1",
+      "name": "神秘藏品·壹",
+      "description": "？？？？？",
+      "stackable": false,
+      "unique": true,
+      "sellable": false,
+      "mystery": {
+        "unlockCost": 300,
+        "slot": 1,
+        "pool": [
+          "panacea",
+          "corrupt_eye",
+          "god_killer"
+        ]
+      },
+      "tags": [
+        "唯一",
+        "不可卖出"
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "彩蛋线专属：三个槽位在同一存档里随机对应万灵药/腐败之眼/如何杀死上帝，解锁 300 金币。"
+      }
+    },
+    {
+      "id": "mystery_relic_2",
+      "name": "神秘藏品·贰",
+      "description": "？？？？？",
+      "stackable": false,
+      "unique": true,
+      "sellable": false,
+      "mystery": {
+        "unlockCost": 300,
+        "slot": 2,
+        "pool": [
+          "panacea",
+          "corrupt_eye",
+          "god_killer"
+        ]
+      },
+      "tags": [
+        "唯一",
+        "不可卖出"
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "彩蛋线专属：三个槽位在同一存档里随机对应万灵药/腐败之眼/如何杀死上帝，解锁 300 金币。"
+      }
+    },
+    {
+      "id": "mystery_relic_3",
+      "name": "神秘藏品·叁",
+      "description": "？？？？？",
+      "stackable": false,
+      "unique": true,
+      "sellable": false,
+      "mystery": {
+        "unlockCost": 300,
+        "slot": 3,
+        "pool": [
+          "panacea",
+          "corrupt_eye",
+          "god_killer"
+        ]
+      },
+      "tags": [
+        "唯一",
+        "不可卖出"
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "彩蛋线专属：三个槽位在同一存档里随机对应万灵药/腐败之眼/如何杀死上帝，解锁 300 金币。"
+      }
+    },
+    {
+      "id": "job_prophet",
+      "name": "预言家",
+      "description": "一张没有名字的名片，背面印着一个日期。你只需要在约定的那天出现在约定的地方，说出你「看见」的东西。每年进账 50 金币，代价是你的灵视——每干一年掉 5 点，用完就真的什么都看不见了。想走随时能走，只是这张纸没人会买。",
+      "stackable": false,
+      "unique": true,
+      "sellable": true,
+      "price": {
+        "type": "fixed",
+        "base": 0
+      },
+      "yearly": {
+        "coinGain": 50,
+        "resourceDeltas": {
+          "spiritSight": -5
+        }
+      },
+      "tags": [
+        "唯一",
+        "可卖出"
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "富婆线兼职：每年 +50 金币，灵视 -5；售价恒 0（随时能辞，但卖不出钱）。"
+      }
+    },
+    {
+      "id": "job_cook",
+      "name": "绝命毒师",
+      "description": "一间租来的厨房，一套别人留下的设备。钱来得很快——每年 80 金币，快到你不敢问原料从哪来。代价是身体：每干一年，生命上限掉 10 点，掉下去就补不回来了。",
+      "stackable": false,
+      "unique": true,
+      "sellable": true,
+      "price": {
+        "type": "fixed",
+        "base": 0
+      },
+      "yearly": {
+        "coinGain": 80,
+        "resourceDeltas": {
+          "maxHealth": -10
+        }
+      },
+      "tags": [
+        "唯一",
+        "可卖出"
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "富婆线兼职：每年 +80 金币，生命上限 -10；售价恒 0。"
+      }
+    },
+    {
+      "id": "job_boxer",
+      "name": "地下拳击手",
+      "description": "没有规则的场子，观众比拳手更兴奋。每年 40 金币，是这三份里最少的，也是唯一一份当场就要你命的——每干一年，当前生命掉 5 点。",
+      "stackable": false,
+      "unique": true,
+      "sellable": true,
+      "price": {
+        "type": "fixed",
+        "base": 0
+      },
+      "yearly": {
+        "coinGain": 40,
+        "resourceDeltas": {
+          "health": -5
+        }
+      },
+      "tags": [
+        "唯一",
+        "可卖出"
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "富婆线兼职：每年 +40 金币，当前生命 -5；售价恒 0。"
+      }
+    },
+    {
+      "id": "spare_id_card",
+      "name": "备用识别卡",
+      "description": "小伍逃跑前从管家那里抢来的，一张旧得发白的识别卡。有它，你能进庄园里的任何一个房间——包括他的卧室。\n\n但杀一个{{surname}}总，光进得去不够：智商、情商、体能都要不小于 50，三项同时通过，刀才落得下去。",
+      "stackable": false,
+      "unique": true,
+      "sellable": false,
+      "active": {
+        "id": "infiltrate",
+        "label": "潜入庄园",
+        "effects": [],
+        "confirmText": "用这张卡进去之后，就没有回头路了。是否继续？",
+        "judgement": {
+          "checks": [
+            {
+              "target": "stat:iq",
+              "op": ">=",
+              "value": 50
+            },
+            {
+              "target": "stat:eq",
+              "op": ">=",
+              "value": 50
+            },
+            {
+              "target": "stat:stamina",
+              "op": ">=",
+              "value": 50
+            }
+          ],
+          "successEndingId": "patricide",
+          "failureEndingId": "patricide_failed"
+        }
+      },
+      "tags": [
+        "唯一",
+        "不可卖出"
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "29 岁 B/C 拿到。使用即判定：智商/情商/体能 ≥50（含临时加成，缺口可用幸运补），全过进 patricide，否则 patricide_failed。"
+      }
+    },
+    {
+      "id": "flesh_ball",
+      "name": "肉球",
+      "description": "一个圆滚滚的肉球，比西瓜还大些，表皮半透明，泛着粉。凑近了看，里面有个东西在动——有时候是蜷着的，有时候伸出一只小手按在球壁上，按得那层薄膜鼓起来一块，又慢慢缩回去。\n\n它每隔一会儿就跳一下，像有心跳。你把它抱在怀里，沉得压手。",
+      "stackable": false,
+      "unique": true,
+      "sellable": false,
+      "lifespanYears": 3,
+      "disappearOnExpire": true,
+      "expireBondId": "bond.nezha",
+      "tags": [
+        "唯一",
+        "不可卖出"
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "33 岁 D 获得。唯一、不可使用、不可卖出、有效期 3 年；到期消失并自动结下羁绊·哪吒。"
+      }
+    }
+  ]
+}

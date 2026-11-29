@@ -1,0 +1,76 @@
+{
+  "kind": "event",
+  "id": "worldline99.beggar.age25",
+  "title": "路过",
+  "text": "你搬出去住的第二年，没敢离小青太远，公交车8站就到了。半小时的路程，小青硬是花了三个钟头才找到你住的地方，她没敢跟你说，怕你嫌她笨，手里拎着一袋邻居送的咸菜，她舍不得吃。",
+  "year": 25,
+  "priority": 1000,
+  "worldLineConditions": {
+    "worldLineId": 99
+  },
+  "options": [
+    {
+      "id": "A",
+      "text": "留她住一晚",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -20
+        }
+      ],
+      "successText": "她把你的被子叠了又叠，说太薄了。半夜你听见她在客厅轻轻走动，像在确认什么。"
+    },
+    {
+      "id": "B",
+      "text": "送她去车站，陪她走完那段路",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 10
+        }
+      ],
+      "successText": "一路上她讲了七八件小事。车来了，她上车后又隔着窗跟你摆手。"
+    },
+    {
+      "id": "C",
+      "text": "教她用手机视频",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "iq",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 5
+        }
+      ],
+      "successText": "她学得很慢，按错了三次。后来她每天晚上八点准时打过来，背景总是厨房。"
+    },
+    {
+      "id": "D",
+      "text": "把她带来的菜全做了一桌",
+      "successEffects": [
+        {
+          "type": "addHealth",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 5
+        }
+      ],
+      "successText": "咸菜炒肉、咸菜煮豆腐、咸菜拌饭。她吃着吃着说，你怎么什么都会了。"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "agent",
+    "commissioned": true,
+    "totalGain": 10,
+    "note": "彩蛋线专属风味剧情：和小青的日常。四个选项同为 +10，纯治愈向。"
+  }
+}

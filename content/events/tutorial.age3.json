@@ -1,0 +1,41 @@
+{
+  "kind": "event",
+  "id": "tutorial.age3",
+  "title": "藏品",
+  "year": 3,
+  "priority": 1000,
+  "worldLineConditions": { "worldLineId": -1 },
+  "text": "「门是过去了。」上帝合上册子，又翻开另一页，「但你身上破了个洞。」\n\n祂用笔尖点了点你：「它叫『虚无』。每年一开始，它先吃掉你二十点生命上限，一直吃到你把命交出来为止——九十九年，慢慢来。」\n\n「怎么破？」祂朝藏品那一栏抬了抬下巴，「我放了点东西在那儿。用不用，随你。」\n\n（如果你的上限被吃光了，这一局就结束了。点选项之前，先想想。）",
+  "options": [
+    {
+      "id": "A",
+      "text": "先忍着，把这一页看完",
+      "successEffects": [{ "type": "addStat", "key": "anxiety", "delta": 5 }],
+      "successText": "你把册子一页一页看完，什么也没做。洞还在。",
+      "previewText": "焦虑 +5"
+    },
+    {
+      "id": "B",
+      "text": "问祂能不能再给点补偿",
+      "successEffects": [{ "type": "addStat", "key": "charm", "delta": -5 }],
+      "successText": "上帝看了你一眼，什么也没说。你觉得自己刚才那句话有点丢人。",
+      "previewText": "魅力 -5"
+    },
+    {
+      "id": "C",
+      "text": "去藏品页看看祂留了什么",
+      "successEffects": [],
+      "successText": "你翻了翻藏品，里面躺着一瓶东西。（提示：点开它，用掉。）"
+    },
+    {
+      "id": "D",
+      "text": "什么都不做，直接进下一年",
+      "successEffects": [],
+      "successText": "你什么也没做。洞没有消失，它只是在等。"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "agent",
+    "note": "教学关第四课：身上已有[虚无]（上一关通过时获得），引导玩家去藏品页用万灵药；不用就进下一年 → 生命上限归零 → 生命归零结局。"
+  }
+}

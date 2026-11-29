@@ -1,0 +1,152 @@
+{
+  "kind": "event",
+  "id": "common.merchant.shelf",
+  "title": "流浪商人∞",
+  "yearStart": 40,
+  "repeatEveryYears": 10,
+  "priority": 1000,
+  "worldLineConditions": {
+    "excludeWorldLineIds": [99]
+  },
+  "conditions": [
+    {
+      "target": "flag:merchant.gone",
+      "op": "!=",
+      "value": true
+    }
+  ],
+  "conditionsAny": [
+    {
+      "target": "item:panacea",
+      "op": "<",
+      "value": 1
+    },
+    {
+      "target": "item:corrupt_eye",
+      "op": "<",
+      "value": 1
+    },
+    {
+      "target": "item:god_killer",
+      "op": "<",
+      "value": 1
+    }
+  ],
+  "text": "又是那个背着包的流浪商人。他在路灯底下铺开一块布，摆上东西，然后就坐着不说话了。\n\n「又过去十年了。」他说，「这次的东西都很贵，买不起没关系，下次我还会来。」",
+  "options": [
+    {
+      "id": "A",
+      "text": "万灵药（250 金币）",
+      "requirements": [
+        {
+          "target": "asset:coins",
+          "op": ">=",
+          "value": 250
+        }
+      ],
+      "disabledWhen": {
+        "target": "item:panacea",
+        "op": ">=",
+        "value": 1,
+        "reason": "这个货架已经空了"
+      },
+      "allowFailure": false,
+      "successEffects": [
+        {
+          "type": "addCoins",
+          "delta": -250
+        },
+        {
+          "type": "addItem",
+          "itemId": "panacea",
+          "count": 1
+        }
+      ],
+      "successText": "治愈一切疾病······包括你正患的这种",
+      "previewText": "金币 -250，获得 万灵药"
+    },
+    {
+      "id": "B",
+      "text": "腐败之眼（250 金币）",
+      "requirements": [
+        {
+          "target": "asset:coins",
+          "op": ">=",
+          "value": 250
+        }
+      ],
+      "disabledWhen": {
+        "target": "item:corrupt_eye",
+        "op": ">=",
+        "value": 1,
+        "reason": "这个货架已经空了"
+      },
+      "allowFailure": false,
+      "successEffects": [
+        {
+          "type": "addCoins",
+          "delta": -250
+        },
+        {
+          "type": "addItem",
+          "itemId": "corrupt_eye",
+          "count": 1
+        },
+        {
+          "type": "addSpiritSight",
+          "delta": 25
+        }
+      ],
+      "successText": "这只眼睛盯着你看，你感到一阵寒意，仿佛有一只看不见的手在你脑子里翻找着什么",
+      "previewText": "金币 -250，灵视+25，获得 腐败之眼"
+    },
+    {
+      "id": "C",
+      "text": "《如何杀死上帝》（999 金币）",
+      "requirements": [
+        {
+          "target": "asset:coins",
+          "op": ">=",
+          "value": 999
+        }
+      ],
+      "disabledWhen": {
+        "target": "item:god_killer",
+        "op": ">=",
+        "value": 1,
+        "reason": "这个货架已经空了"
+      },
+      "allowFailure": false,
+      "successEffects": [
+        {
+          "type": "addCoins",
+          "delta": -999
+        },
+        {
+          "type": "addItem",
+          "itemId": "god_killer",
+          "count": 1
+        }
+      ],
+      "successText": "？？？？？",
+      "previewText": "金币 -999，获得 ？？？？？？"
+    },
+    {
+      "id": "D",
+      "text": "我买不起呀",
+      "successEffects": [
+        {
+          "type": "addSpiritSight",
+          "delta": 5
+        }
+      ],
+      "successText": "你摇了摇头。他也不恼，把布一收，转身走进巷子里，脚步声比十年前轻了许多。",
+      "previewText": "灵视 +5"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "agent",
+    "commissioned": true,
+    "note": "40 岁起的货架商人：每 10 年出现一次，货架空一半也照来；三件藏品买齐（conditionsAny 全不满足）就再也不来。文案与价格待作者补。"
+  }
+}

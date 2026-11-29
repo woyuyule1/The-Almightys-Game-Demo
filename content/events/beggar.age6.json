@@ -1,0 +1,67 @@
+{
+  "kind": "event",
+  "id": "beggar.age6",
+  "title": "转机",
+  "year": 6,
+  "priority": 500,
+  "worldLineConditions": { "worldLineId": 0 },
+  "conditions": [{ "target": "flag:origin", "op": "==", "value": "beggar" }],
+  "text": "你拨通了号码，接线的是一个女声，可能是董事长的秘书，你决定？",
+  "options": [
+    {
+      "id": "A",
+      "text": "试探对方(需智商≥15)",
+      "requirements": [{ "target": "stat:iq", "op": ">=", "value": 15 }],
+      "successEffects": [{ "type": "addStat", "key": "iq", "delta": 5 }],
+      "failureEffects": [
+        { "type": "addStat", "key": "anxiety", "delta": 10 },
+        { "type": "enterWorldLine", "worldLineId": 1 }
+      ],
+      "successText": "您好，帮我向{{surname}}总带句话：‘不知道该不该称呼您为父亲，但您应该知道，我不缺一个父亲，您如果觉得有愧于她，请给她一笔维持温饱的生活费，当然，我也不介意查清楚当年到底发生了什么，到时候可能就不止我一个人想找您聊聊了’，说罢你挂断了电话，全身都被冷汗浸湿了",
+      "failureText": "你支吾了半天都没能憋出一句话，对方挂断了电话",
+      "previewText": "成功：智商+5；失败：焦虑+10"
+    },
+    {
+      "id": "B",
+      "text": "勒索对方(需体能≥15)",
+      "requirements": [{ "target": "stat:stamina", "op": ">=", "value": 15 }],
+      "successEffects": [{ "type": "addStat", "key": "iq", "delta": 5 }],
+      "failureEffects": [
+        { "type": "addStat", "key": "anxiety", "delta": 10 },
+        { "type": "enterWorldLine", "worldLineId": 1 }
+      ],
+      "successText": "给你们老板带个话，小青的事情我全都知道了，不想在明天的报纸上再看到自己名字的话，就老老实实把钱放在我指定的地点",
+      "failureText": "你支吾了半天都没能憋出一句话，对方挂断了电话",
+      "previewText": "成功：智商+5；失败：焦虑+10"
+    },
+    {
+      "id": "C",
+      "text": "向对方示弱(需情商≥15或魅力≥15)",
+      "requirements": [
+        { "target": "stat:eq", "op": ">=", "value": 15, "group": "or" },
+        { "target": "stat:charm", "op": ">=", "value": 15, "group": "or" }
+      ],
+      "successEffects": [{ "type": "addStat", "key": "iq", "delta": 5 }],
+      "failureEffects": [
+        { "type": "addStat", "key": "anxiety", "delta": 10 },
+        { "type": "enterWorldLine", "worldLineId": 1 }
+      ],
+      "successText": "您好，请帮我向{{surname}}总带句话：‘非常抱歉打扰您了，您不认识我，但应该认识我的母亲小青，我不是来认亲的，但眼下我确实有些难处，我不知道找谁，能不能借我一笔钱用来周转？我可以写欠条，以后一定还给您，不方便的话就当我没说过’",
+      "failureText": "你支吾了半天都没能憋出一句话，对方挂断了电话",
+      "previewText": "成功：智商+5；失败：焦虑+10"
+    },
+    {
+      "id": "D",
+      "text": "挂断电话",
+      "successEffects": [
+        { "type": "addStat", "key": "anxiety", "delta": 10 },
+        { "type": "enterWorldLine", "worldLineId": 1 }
+      ],
+      "successText": "你沉默了很久，最后还是挂断了电话，你觉得这并不是唯一的办法，但负债的压力确实让你有些缓不过气",
+      "previewText": "焦虑+10"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

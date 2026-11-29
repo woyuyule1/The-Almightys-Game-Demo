@@ -1,0 +1,101 @@
+{
+  "kind": "event",
+  "id": "common.merchant.age30",
+  "title": "流浪商人Ⅲ",
+  "year": 30,
+  "priority": 1000,
+  "worldLineConditions": {
+    "excludeWorldLineIds": [
+      99
+    ]
+  },
+  "text": "「又见面了」流浪商人出现在同一个巷子，你本想转身就走，他叫住了你「哎哎，没礼貌的小辈，这次的好东西你绝对不想错过，而且——免费，对，你没听错，随便挑一样，然后我就走」",
+  "options": [
+    {
+      "id": "A",
+      "text": "补天丹",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "iq",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "fq",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "stamina",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "charm",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": 5
+        }
+      ],
+      "successText": "这是一颗晶莹的五色丹丸，被包裹在一个不断收缩闪烁的光团里，每转动一圈便闪烁一下，仿佛具有生命般的一样，你二话没说直接吞了，你感受到丹田处升起一股暖意，涌向四肢百骸，随后逐渐变得灼热，又慢慢温和下来，有一些痛感，但并不强烈",
+      "previewText": "六维+5"
+    },
+    {
+      "id": "B",
+      "text": "玉如意",
+      "successEffects": [
+        {
+          "type": "addLuck",
+          "delta": 20
+        }
+      ],
+      "successText": "「真识货，这次的可不是复制品了，自己掌掌眼，别问那么多」只见那玉如意温润如脂，浮雕纹饰层层叠叠，头部还镶了鎏金包边，柄身修长微弯如流水，尾端小巧收束，整体轮廓一气呵成",
+      "previewText": "幸运+20"
+    },
+    {
+      "id": "C",
+      "text": "万年灵乳",
+      "successEffects": [
+        {
+          "type": "addMaxHealth",
+          "delta": 20
+        },
+        {
+          "type": "addHealth",
+          "delta": 100
+        }
+      ],
+      "successText": "此乃万年石乳之精华，仅此一滴便能使你的精血全部回满，入口清凉、略带回甘，可惜才刚抿出点味道就顺着喉咙滑下去了，随之而来的是一股温润的暖意，全身的经脉像被一股清凉的细流逐一浸润、修补",
+      "previewText": "生命上限+20，生命+100"
+    },
+    {
+      "id": "D",
+      "text": "尊嘟假嘟，天上掉馅饼的事我可不信",
+      "successEffects": [
+        {
+          "type": "addSpiritSight",
+          "delta": 10
+        },
+        {
+          "type": "setFlag",
+          "key": "merchant.declined.30",
+          "value": true
+        }
+      ],
+      "successText": "这次流浪商人啥也没说，原地消失在了你的视线中",
+      "previewText": "灵视 +10"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

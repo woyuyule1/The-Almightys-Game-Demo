@@ -1,0 +1,53 @@
+{
+  "kind": "event",
+  "id": "common.COVID-19.age21",
+  "title": "疫情",
+  "year": 21,
+  "priority": 500,
+  "text": "虽然比你预想的时间点来的晚了点，但还是没有缺席，新冠疫情全面爆发了，你所在的社区也被全面封锁了",
+  "options": [
+    {
+      "id": "A",
+      "text": "帮助买菜的大爷",
+      "successEffects": [
+        { "type": "addStat", "key": "eq", "delta": 5 },
+        { "type": "addStat", "key": "anxiety", "delta": -5 }
+      ],
+      "successText": "大爷不会搞健康码，跟门卫吵了半小时，你看不下去，出手帮助大爷下载了相关app，大爷连连向你道谢，还给了你两个鸡蛋",
+      "previewText": "情商+5，焦虑-5"
+    },
+    {
+      "id": "B",
+      "text": "趁着封锁在家爽躺一天",
+      "successEffects": [
+        { "type": "addStat", "key": "stamina", "delta": -5 },
+        { "type": "addStat", "key": "anxiety", "delta": -25 }
+      ],
+      "successText": "你在家里爽躺了一整天，四肢都快退化了",
+      "previewText": "体能-5，焦虑-25"
+    },
+    {
+      "id": "C",
+      "text": "去打针新冠疫苗",
+      "successEffects": [
+        { "type": "addMaxHealth", "delta": 5 },
+        { "type": "addHealth", "delta": -5 }
+      ],
+      "successText": "你排了半小时的队，打了一针疫苗",
+      "previewText": "生命上限+5，生命-5"
+    },
+    {
+      "id": "D",
+      "text": "申请成为志愿者",
+      "successEffects": [
+        { "type": "addStat", "key": "charm", "delta": 5 },
+        { "type": "addStat", "key": "anxiety", "delta": -5 }
+      ],
+      "successText": "你当上了社区志愿者，帮助分发各家的物资，谁也不偏袒，大伙都夸你公正",
+      "previewText": "魅力+5，焦虑-5"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

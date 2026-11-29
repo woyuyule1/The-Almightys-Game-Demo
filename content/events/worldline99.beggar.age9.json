@@ -1,0 +1,55 @@
+{
+  "kind": "event",
+  "id": "worldline99.beggar.age9",
+  "title": "破局",
+  "text": "2009年，民政部、公安部等五部门发放了关于流浪人员救助相关保护通知，巡查人员很快发现了你们母子俩，并带往相关救助站，小青被诊断为智力残疾三级，户口的事卡了很久，最后都上了集体户口，而你也将从明年开始步入小学生活，毕竟是义务教育，想跑也跑不了；你手上还有这么多钱，不如今天好好消遣一番吧",
+  "year": 9,
+  "priority": 1000,
+  "worldLineConditions": {
+    "worldLineId": 99
+  },
+  "options": [
+    {
+      "id": "A",
+      "text": "花费5金币购买一些文具和辅导书",
+      "successEffects": [
+        { "type": "addStat", "key": "iq", "delta": 10 },
+        { "type": "addCoins", "delta": -5 },
+        { "type": "addStat", "key": "fq", "delta": 5 }
+      ],
+      "successText": "你花钱置办了一套文具以及一本五三，不过你才小学，看这个真的有用吗；鉴于小青的智力残疾，社区为你们申请了低保，每年能拿一笔钱，虽说不多，但总算是治好了你的漏财体质"
+    },
+    {
+      "id": "B",
+      "text": "花费10金币买两张游乐园门票",
+      "successEffects": [
+        { "type": "addStat", "key": "eq", "delta": 10 },
+        { "type": "addHealth", "delta": 5 },
+        { "type": "addCoins", "delta": -10 },
+        { "type": "addStat", "key": "fq", "delta": 5 }
+      ],
+      "successText": "你带着小青去游乐园玩了一趟，还顺手买了两根淀粉肠，小青从没吃到过这么好吃的东西，这是你第一次看到她的笑容，你觉得这一切都是值得的；鉴于小青的智力残疾，社区为你们申请了低保，每年能拿一笔钱，虽说不多，但总算是治好了你的漏财体质"
+    },
+    {
+      "id": "C",
+      "text": "花费20金币投资比特币",
+      "successEffects": [
+        { "type": "addStat", "key": "fq", "delta": 10 },
+        { "type": "addCoins", "delta": -20 }
+      ],
+      "successText": "你花费了一笔巨款投资了今年刚出现的比特币；后来才发现你买到的根本不是真正的比特币，而是一堆废纸；鉴于小青的智力残疾，社区为你们申请了低保，每年能拿一笔钱，虽说不多，但总算是治好了你的漏财体质"
+    },
+    {
+      "id": "D",
+      "text": "钱还是省着点花吧，我啥也不买",
+      "successEffects": [
+        { "type": "addCoins", "delta": 10 },
+        { "type": "addStat", "key": "fq", "delta": 5 }
+      ],
+      "successText": "你觉得应该居安而思危，所以啥也没买，还通过缩减开支省下了一笔不小的钱；鉴于小青的智力残疾，社区为你们申请了低保，每年能拿一笔钱，虽说不多，但总算是治好了你的漏财体质"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

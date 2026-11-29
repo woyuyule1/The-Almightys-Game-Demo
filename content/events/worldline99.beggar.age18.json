@@ -1,0 +1,76 @@
+{
+  "kind": "event",
+  "id": "worldline99.beggar.age18",
+  "title": "铁盒",
+  "text": "十八岁生日那天，她起得比平时还早。桌上摆着一碗面、两个蛋，还有一个铁盒，盒盖上的漆掉了一半。\n\n她把盒子推到你面前，说：你成年了。就这一句，别的一个字也没多说。",
+  "year": 18,
+  "priority": 1000,
+  "worldLineConditions": {
+    "worldLineId": 99
+  },
+  "options": [
+    {
+      "id": "A",
+      "text": "打开盒子",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -20
+        }
+      ],
+      "successText": "里面是卷得整整齐齐的零钱，一块的、五块的，用皮筋分成好几捆；最底下压着一张照片，是六岁的你，站在板房门口，笑得没心没肺。"
+    },
+    {
+      "id": "B",
+      "text": "抱她一下",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 10
+        }
+      ],
+      "successText": "她愣了一下，手不知道往哪放，最后在你背上轻轻拍了两下，说：多大了还这样。"
+    },
+    {
+      "id": "C",
+      "text": "给她做一顿饭",
+      "successEffects": [
+        {
+          "type": "addHealth",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 5
+        }
+      ],
+      "successText": "你炒了两个菜，一个咸了，一个糊了。她全吃完了，说好吃。"
+    },
+    {
+      "id": "D",
+      "text": "说户口的事我自己去问",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "iq",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -10
+        }
+      ],
+      "successText": "你说你成年了，集体户口那些手续可以自己去跑。她听着，一直点头，眼睛有点红。"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "agent",
+    "commissioned": true,
+    "totalGain": 10,
+    "note": "彩蛋线专属：十八岁成年。四选项同为 +10，只动六维与生命。"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "kind": "event",
+  "id": "tutorial.age1",
+  "title": "灵视",
+  "year": 1,
+  "priority": 1000,
+  "previewAll": true,
+  "worldLineConditions": {
+    "worldLineId": -1
+  },
+  "text": "上帝今天心情不错：「这次我大方一点，把四个结果都提前写在纸上了——你看到的那些小字，就是预知。灵视越高，能看到的越多。」祂顿了顿，「当然，看得见不等于走得通。」\n\n临走前祂在你胸口点了一下：「这两样东西拿着，以后会用到。」",
+  "options": [
+    {
+      "id": "A",
+      "text": "硬闯一堵墙",
+      "requirements": [
+        {
+          "target": "stat:stamina",
+          "op": ">=",
+          "value": 30
+        }
+      ],
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "stamina",
+          "delta": 5
+        },
+        {
+          "type": "addBond",
+          "bondId": "god"
+        },
+        {
+          "type": "addSpiritSight",
+          "delta": 15
+        }
+      ],
+      "failureEffects": [
+        {
+          "type": "addHealth",
+          "delta": -2
+        }
+      ],
+      "successText": "墙倒了。上帝把笔停了一下：「……我没想到你真能撞开。」",
+      "failureText": "你撞了上去，墙纹丝不动。上帝叹了口气：「三十点体能，你现在连零头都没有。」然后祂补了一句：「上面那两张卡，作弊卡可以无视门槛，回溯卡可以让你重来一次——自己看着办。」",
+      "previewText": "失败：生命 -2"
+    },
+    {
+      "id": "B",
+      "text": "绕过去",
+      "successEffects": [
+        {
+          "type": "addCoins",
+          "delta": 10
+        },
+        {
+          "type": "addBond",
+          "bondId": "god"
+        },
+        {
+          "type": "addSpiritSight",
+          "delta": 15
+        }
+      ],
+      "successText": "你花了半个下午绕到墙的另一边，路上顺手捡了几枚金币。",
+      "previewText": "金币 +10"
+    },
+    {
+      "id": "C",
+      "text": "喊人来帮忙",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": 5
+        },
+        {
+          "type": "addSpiritSight",
+          "delta": 5
+        },
+        {
+          "type": "addBond",
+          "bondId": "god"
+        },
+        {
+          "type": "addSpiritSight",
+          "delta": 15
+        }
+      ],
+      "successText": "你喊了半天，只有一个戴兜帽的神秘人路过停下来看了你一眼，然后走了。倒是喊得久了，你隐约觉得能听见点什么。",
+      "previewText": "焦虑 +5，灵视 +5"
+    },
+    {
+      "id": "D",
+      "text": "蹲下来研究这堵墙",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "iq",
+          "delta": 5
+        },
+        {
+          "type": "addBond",
+          "bondId": "god"
+        },
+        {
+          "type": "addSpiritSight",
+          "delta": 15
+        }
+      ],
+      "successText": "你研究了一下午，墙没过去，但你想通了一些事：有些门不是用来撞的。",
+      "previewText": "智商 +5"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "agent",
+    "note": "教学关第二课：previewAll 演示预知、失败文案提示两张神权卡，并发放可激活羁绊[上帝]。"
+  }
+}

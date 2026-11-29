@@ -1,0 +1,19 @@
+{
+  "kind": "rules",
+  "healthPolicy": {
+    "interval": 5,
+    "youngMaxAge": 40,
+    "youngDelta": 5,
+    "oldDelta": -5,
+    "floor": 0,
+    "applyToCurrentOnIncrease": false,
+    "clampCurrentOnDecrease": true
+  },
+  "_meta": {
+    "note": "生命上限年龄波动策略。默认：每 5 岁波动一次；<=40 岁 +5，>40 岁 -5；上限不低于 floor；上限增加时当前生命不自动增加，上限减少时当前生命 clamp。\nmarket：减半年节奏，对齐现实世界的比特币减半（每 4 年一次，2000 年生 → 12/16/20 岁＝2012/2016/2020）。\n注意减半年是**日历属性**，跟玩家有没有矿机无关。"
+  },
+  "market": {
+    "halvingEveryYears": 4,
+    "halvingOffsetYears": 0
+  }
+}

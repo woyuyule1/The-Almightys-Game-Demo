@@ -1,0 +1,80 @@
+{
+  "kind": "event",
+  "id": "common.graduation.age19",
+  "title": "抉择",
+  "year": 19,
+  "priority": 1000,
+  "text": "你从高中毕业了。黑板上的倒计时归零，最后一门考试收卷，有人把课本从楼顶撒下来，纸页像雪一样落在操场上。你站在一条十字路口的中心，书包里揣着一张分数条",
+  "options": [
+    {
+      "id": "A",
+      "text": "继续上大学",
+      "successEffects": [
+        {
+          "type": "addItem",
+          "itemId": "campus_card",
+          "count": 1
+        },
+        {
+          "type": "setFlag",
+          "key": "university",
+          "value": true
+        }
+      ],
+      "successText": "你在志愿表上填下第一志愿，被一所还过得去的大学录取。开学那天，你领到了一张校园卡——每年涨点智商和情商，学费一年扣 10 金币，有效期四年。四年后它会自动失效，但你可以把它留在藏品栏里当个纪念。",
+      "previewText": "获得 校园卡"
+    },
+    {
+      "id": "B",
+      "text": "找个班上",
+      "successEffects": [
+        {
+          "type": "addItem",
+          "itemId": "worker_card",
+          "count": 1
+        }
+      ],
+      "successText": "你没去读大学，直接进了厂。你只有高中学历，只能干流水线的活，人事递给你一张普工上班卡：每年体能掉 5，工资进账 20，想走随时能走——以卖掉的形式；每多干一年，售价就多 2 金币，卖掉时一并取出。这不是你的离职补偿，而是多年来攒下的公积金。熬满三年，可以花 40 金币考个中级工证书。",
+      "previewText": "获得 普工上班卡"
+    },
+    {
+      "id": "C",
+      "text": "从事自由职业",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "fq",
+          "delta": 5
+        }
+      ],
+      "successText": "你没领任何工牌，也没办任何卡。自己接单、自己定价、自己承担没活干的日子。这条路什么道具都没给你，但你学会了一件事：钱不会从天上掉下来，得自己去挣。",
+      "previewText": "财商 +5"
+    },
+    {
+      "id": "D",
+      "text": "潜心投入股市",
+      "requirements": [
+        {
+          "target": "market:bitcoin",
+          "op": ">",
+          "value": 0
+        }
+      ],
+      "allowFailure": false,
+      "successEffects": [
+        {
+          "type": "setFlag",
+          "key": "unlockBitcoinBuy",
+          "value": true
+        }
+      ],
+      "successText": "你没去上大学，也没去上班，而是把全部心思都扑在了那条K线上。早在十岁那年你就跟比特币打过照面，如今你终于有了底气正经做这件事。从此以后，你能随时在藏品页里按当时的行情价加仓比特币。",
+      "previewText": "解锁比特币买入",
+      "failedReason": "股市风险太高，你还没有相关经验"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user",
+    "note": "19 岁毕业事件，固定全世界线通用（含彩蛋线 99）。A 上大学拿校园卡，B 上班拿普工卡，C 自由职业财商+5，D 投身股市（需拥有过比特币，market:bitcoin>0，未挖矿则禁用）仅解锁比特币买入按钮、无其它补偿。"
+  }
+}

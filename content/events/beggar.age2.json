@@ -1,0 +1,77 @@
+{
+  "kind": "event",
+  "id": "beggar.age2",
+  "title": "分支",
+  "year": 2,
+  "priority": 500,
+  "worldLineConditions": { "worldLineId": 0 },
+  "conditions": [{ "target": "flag:origin", "op": "==", "value": "beggar" }],
+  "text": "你已经能够完整表达一个逻辑完整的语句，你问起自己的生父，小青只摇了摇头，掏出一张带血的名片，只能依稀看到姓氏跟你一样是{{surname}}，完整的名字被血侵染，无法看清，而下面的号码也只能看清部分位数，穷举的难度过高，你只能先行作罢；正所谓穷人家的孩子早当家，你已经2岁了，是不是也该学会自己照顾自己了，你决定？",
+  "options": [
+    {
+      "id": "A",
+      "text": "尝试独立推导出勾股定理",
+      "requirements": [{ "target": "stat:iq", "op": ">=", "value": 10 }],
+      "successEffects": [
+        { "type": "addStat", "key": "iq", "delta": 10 },
+        { "type": "addLuck", "delta": 10 }
+      ],
+      "failureEffects": [
+        { "type": "addStat", "key": "anxiety", "delta": 10 },
+        { "type": "addLuck", "delta": 10 }
+      ],
+      "successText": "你用面积拼图法独立推导出了勾股定理，小青虽然看不懂你在泥土上用树枝画的正方形和三角形，但还是为你鼓起了掌，为了庆祝，小青给你编织了一个幸运手环，希望能给你带来好运",
+      "failureText": "你尝试了半天都没能有效推导，只记得一句勾三股四玄五，只徒增了压力，为了安慰，小青给你编织了一个幸运手环，希望能给你带来好运",
+      "previewText": "成功：智商+10，幸运+10；失败：焦虑+10，幸运+10"
+    },
+    {
+      "id": "B",
+      "text": "尝试逃离原生家庭，趁机搭讪好心姐姐",
+      "requirements": [
+        { "target": "stat:eq", "op": ">=", "value": 10 },
+        { "target": "stat:charm", "op": ">=", "value": 10 }
+      ],
+      "successEffects": [
+        { "type": "addStat", "key": "eq", "delta": 10 },
+        { "type": "addLuck", "delta": 10 }
+      ],
+      "failureEffects": [
+        { "type": "setHealth", "value": 0 },
+        { "type": "triggerEnding", "endingId": "health_zero" }
+      ],
+      "successText": "你展现了出众的口才，虽说没能说动好心姐姐，但增长了你的社交能力，小青没听懂你的这番话其实是为了逃离她，只觉得你的‘演讲’很精彩，于是小青给你编织了一个幸运手环，希望能给你带来好运",
+      "failureText": "你愚笨的话术引起了这位姐姐的歹心，趁着四下无人，她突然捂住了你的口鼻，并将你抱走，你看着远方正在寻找你的逐渐模糊的小青身影，慢慢闭上了双眼",
+      "previewText": "成功：情商+10，幸运+10；失败：死亡"
+    },
+    {
+      "id": "C",
+      "text": "尝试修缮房屋",
+      "requirements": [
+        { "target": "stat:stamina", "op": ">=", "value": 10, "group": "or" },
+        { "target": "stat:fq", "op": ">=", "value": 10, "group": "or" }
+      ],
+      "successEffects": [
+        { "type": "addMaxHealth", "delta": 5 },
+        { "type": "addHealth", "delta": 5 },
+        { "type": "addLuck", "delta": 10 }
+      ],
+      "failureEffects": [
+        { "type": "addHealth", "delta": -5 },
+        { "type": "addLuck", "delta": 10 }
+      ],
+      "successText": "你的动手能力惊人，竟真修缮的有模有样，小屋也变得更加温馨，为了表扬你，小青给你编织了一个幸运手环，希望能给你带来好运",
+      "failureText": "你刚爬上窗台便不慎摔了下来，好在小青及时赶到，没有任何思考的飞扑到了你的身下，将原本需要-10的伤害抵扣了一半；为了安慰啼哭的你，小青给你编织了一个幸运手环，希望能给你带来好运",
+      "previewText": "成功：生命上限+5，生命+5，幸运+10；失败：生命-5，幸运+10"
+    },
+    {
+      "id": "D",
+      "text": "不是哥们，我好像才2岁吧，我老老实实搁家躺会不香吗",
+      "successEffects": [{ "type": "addLuck", "delta": 10 }],
+      "successText": "你选择老老实实躺在家里，小青今天也没有出门，花时间给你编织了一个幸运手环，希望能给你带来好运",
+      "previewText": "幸运+10"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

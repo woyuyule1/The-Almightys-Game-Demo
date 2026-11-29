@@ -1,0 +1,54 @@
+{
+  "kind": "event",
+  "id": "beggar.age8",
+  "title": "余生",
+  "year": 8,
+  "priority": 500,
+  "worldLineConditions": { "worldLineId": 0 },
+  "conditions": [{ "target": "flag:origin", "op": "==", "value": "beggar" }],
+  "text": "你像一个断了线的木偶，眼看着事情一步步发展，有人发现、报警，你被当做嫌疑人、目击者，不断问询，但你始终一言不发，法医根据伤口分析排除了你的嫌疑，再后来，你被转交给民政部门，上了集体户口，你又重新拥有了家人，这里的同伴、长辈都算是你的家里人了；你被安排上了一所特殊教育学校——以一个创伤性缄默症患者的身份，你决定？",
+  "options": [
+    {
+      "id": "A",
+      "text": "好死不如赖活着，就这样吧",
+      "successEffects": [{ "type": "addStat", "key": "anxiety", "delta": -20 }],
+      "successText": "在心理医生的疏导下，你开始接受现状；你的症状被诊断为康复，只在特殊教育学校待了一年就转去了普通的公办小学",
+      "previewText": "焦虑-20"
+    },
+    {
+      "id": "B",
+      "text": "事已至此，先吃饭吧",
+      "successEffects": [
+        { "type": "addHealth", "delta": 10 },
+        { "type": "addStat", "key": "stamina", "delta": 5 },
+        { "type": "addStat", "key": "anxiety", "delta": 10 }
+      ],
+      "successText": "学校食堂里可以不限量加饭，你一口气吃了四碗大白饭，这是你人生中第一次吃上像样的饭，但你还是哭了，你还是更想吃小青捡回来的那个发霉的窝窝头；再后来，你慢慢开始与同龄人沟通，你的症状被诊断为康复，只在特殊教育学校待了一年就转去了普通的公办小学",
+      "previewText": "生命+10，体能+5，焦虑+10"
+    },
+    {
+      "id": "C",
+      "text": "亲爱的父亲，我会让你付出代价",
+      "successEffects": [
+        { "type": "addStat", "key": "iq", "delta": 10 },
+        { "type": "addStat", "key": "eq", "delta": 5 },
+        { "type": "addStat", "key": "anxiety", "delta": 10 }
+      ],
+      "successText": "你决定迟早有一天要找父亲清算，天长地久有时尽，此恨绵绵无绝期；再后来，你慢慢开始与同龄人沟通，你的症状被诊断为康复，只在特殊教育学校待了一年就转去了普通的公办小学",
+      "previewText": "智商+10，情商+5，焦虑+10"
+    },
+    {
+      "id": "D",
+      "text": "上帝老儿，你真该死啊",
+      "successEffects": [
+        { "type": "addSpiritSight", "delta": 5 },
+        { "type": "addStat", "key": "anxiety", "delta": -5 }
+      ],
+      "successText": "你对着天空骂了一句，稍微舒服了一点；再后来，你慢慢开始与同龄人沟通，你的症状被诊断为康复，只在特殊教育学校待了一年就转去了普通的公办小学",
+      "previewText": "灵视+5，焦虑-5"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

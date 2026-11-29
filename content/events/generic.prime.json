@@ -1,0 +1,1447 @@
+{
+  "kind": "eventPack",
+  "events": [
+    {
+      "kind": "event",
+      "id": "generic.prime.01",
+      "title": "体检报告",
+      "text": "报告在快递柜里躺了三天。你做了一路心理建设，才把它拆开。",
+      "yearRange": [31, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "拖到下周再看",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "你又把它塞回了抽屉。这周每次路过抽屉，心都提一下。"
+        },
+        {
+          "id": "B",
+          "text": "干脆挂号复查",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -10
+            }
+          ],
+          "successText": "挂号、排队、抽血，一上午就没了。钱花出去，心里反而踏实。"
+        },
+        {
+          "id": "C",
+          "text": "把报告折起来",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": -5
+            }
+          ],
+          "successText": "你把它压在最底下。反正不疼不痒，就当没这回事。"
+        },
+        {
+          "id": "D",
+          "text": "上网查症状",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "查完之后你觉得自己什么病都有。凌晨三点你还在翻帖子。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": -5,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.02",
+      "title": "借钱",
+      "text": "很久没联系的亲戚突然打来电话，寒暄两句就绕到了钱上。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "借出去",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -10
+            }
+          ],
+          "successText": "钱转过去了，对方说了很多遍谢谢。你知道这笔钱大概率回不来。"
+        },
+        {
+          "id": "B",
+          "text": "说手头也紧",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": -5
+            }
+          ],
+          "successText": "电话那头沉默了两秒，然后说没事没事。过年见面时，气氛不太一样了。"
+        },
+        {
+          "id": "C",
+          "text": "只借一点",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -10
+            }
+          ],
+          "successText": "你转了一个折中的数。他没说什么，你也没解释。"
+        },
+        {
+          "id": "D",
+          "text": "拖几天再说",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "你把手机扣在桌上。这几天每次有电话进来，你都要先看一眼来电显示。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": -5,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.03",
+      "title": "失眠",
+      "text": "凌晨两点，你盯着天花板。明天还要早起，可越想着要睡，越睡不着。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "躺着数羊",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "你数到七百多只，天开始亮了。"
+        },
+        {
+          "id": "B",
+          "text": "吃片药",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": -5
+            }
+          ],
+          "successText": "药管用，第二天醒来头是木的。"
+        },
+        {
+          "id": "C",
+          "text": "起来做点事",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": -5
+            }
+          ],
+          "successText": "你把厨房擦了一遍。活干完了，人更精神了。"
+        },
+        {
+          "id": "D",
+          "text": "刷手机到困",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": -5
+            }
+          ],
+          "successText": "眼睛酸得睁不开才放下。第二天一天都不在状态。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": -5,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.04",
+      "title": "牙疼",
+      "text": "右边那颗牙疼了三天。冷水一激，太阳穴都跟着跳。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "忍着",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "你换边嚼，喝温水。疼到第五天，居然自己好了。"
+        },
+        {
+          "id": "B",
+          "text": "去拔了",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -10
+            }
+          ],
+          "successText": "打麻药、拔、缝针，一套下来不便宜。但当天晚上你睡了这几天最沉的一觉。"
+        },
+        {
+          "id": "C",
+          "text": "用偏方",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": -5
+            }
+          ],
+          "successText": "花椒、白酒、牙膏涂了一遍。疼是压下去了，牙根也开始肿。"
+        },
+        {
+          "id": "D",
+          "text": "拖到不疼",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "你决定等它自己好。这半个月，吃饭都变成了任务。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": -5,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.05",
+      "title": "深夜",
+      "text": "关了灯，房间里只剩手机的光。你突然想起很多年前的一些事。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "翻旧照片",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "你从上往下滑，滑到某一张停住了。那天几点睡的你忘了。"
+        },
+        {
+          "id": "B",
+          "text": "找人聊两句",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": -5
+            }
+          ],
+          "successText": "你发过去一段话，对方回了三个字。你把手机放下了。"
+        },
+        {
+          "id": "C",
+          "text": "出门走走",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": -5
+            }
+          ],
+          "successText": "凌晨的街上只有便利店亮着。你走了四十分钟才回来。"
+        },
+        {
+          "id": "D",
+          "text": "喝到断片",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": -5
+            }
+          ],
+          "successText": "第二天醒来时你在沙发上。手机、钥匙、鞋，散了一地。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": -5,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.06",
+      "title": "亏了",
+      "text": "你打开那个账户，看了一眼，又关上。数字比上个月少了一截。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "割了",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -10
+            }
+          ],
+          "successText": "点下去的那一刻手是抖的。之后几天你没再打开过那个页面。"
+        },
+        {
+          "id": "B",
+          "text": "再加一点摊平",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -10
+            }
+          ],
+          "successText": "你又投了一笔。你说服自己这是机会，不是赌。"
+        },
+        {
+          "id": "C",
+          "text": "不看了",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "你把 App 从桌面删了。但你知道它还在那儿。"
+        },
+        {
+          "id": "D",
+          "text": "跟人聊聊找安慰",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": -5
+            }
+          ],
+          "successText": "你说起这件事，对方笑了一下，说早就让你别碰。那天你没再说话。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": -5,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.07",
+      "title": "搬家",
+      "text": "租约到期，房东说要涨租。你开始收拾这几年攒下的东西。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "自己搬",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 5
+            },
+            {
+              "type": "addHealth",
+              "delta": -5
+            }
+          ],
+          "successText": "你搬了六趟，最后一趟腿都在抖。省下的钱够吃半个月。"
+        },
+        {
+          "id": "B",
+          "text": "叫了车和师傅",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "三个小时就搬完了。钱花得心疼，人一点没累着。"
+        },
+        {
+          "id": "C",
+          "text": "只带必需品",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": -5
+            }
+          ],
+          "successText": "旧衣服、旧书、旧杯子，全留在了原地。新家很空，也很轻。"
+        },
+        {
+          "id": "D",
+          "text": "拖到最后一天",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            },
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 5
+            }
+          ],
+          "successText": "你在 deadline 前一夜把东西全塞进箱子。累是累了点，但也算搬完了。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 0,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.08",
+      "title": "聚会",
+      "text": "几个老朋友张罗着聚一次，说好久没见了。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "全程陪笑",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "一晚上说了很多场面话。回家路上你一句话都不想说。"
+        },
+        {
+          "id": "B",
+          "text": "坐一会儿就走",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": -5
+            }
+          ],
+          "successText": "你提早离场，说家里有事。有人半开玩笑说你不合群。"
+        },
+        {
+          "id": "C",
+          "text": "喝到很晚",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "散场时已经过了十二点。第二天头疼，但心里松快。"
+        },
+        {
+          "id": "D",
+          "text": "没去",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": -5
+            }
+          ],
+          "successText": "你在群里发了个红包，说下次一定。群里的热闹跟你没关系了。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 0,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.09",
+      "title": "健身卡",
+      "text": "小区门口新开了一家健身房，年卡办得很便宜。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "每周去三次",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 5
+            }
+          ],
+          "successText": "你坚持了两个月。镜子里的人开始有点线条。"
+        },
+        {
+          "id": "B",
+          "text": "转手卖掉",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 10
+            }
+          ],
+          "successText": "你把卡挂在二手平台上，居然原价转出去了。"
+        },
+        {
+          "id": "C",
+          "text": "天天路过不进",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            },
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 10
+            }
+          ],
+          "successText": "你每天路过都想着明天去。想着想着，人倒是先瘦了点。"
+        },
+        {
+          "id": "D",
+          "text": "拉朋友一起",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            }
+          ],
+          "successText": "有人陪着，你就没那么容易放弃。两个人互相打卡。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 5,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.10",
+      "title": "养猫",
+      "text": "楼下捡到一只小猫，瘦得能看见肋骨。你把它带回了家。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "天天陪着它",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "它睡觉的时候会把爪子搭在你手上。你很久没有这么踏实过。"
+        },
+        {
+          "id": "B",
+          "text": "买最好的粮",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -10
+            },
+            {
+              "type": "addHealth",
+              "delta": 10
+            }
+          ],
+          "successText": "你开始按时吃饭，因为要先给它弄饭。"
+        },
+        {
+          "id": "C",
+          "text": "让它自己待着",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "屋里多了一个活物。哪怕它不理你，回家也不那么冷了。"
+        },
+        {
+          "id": "D",
+          "text": "给它找个好人家",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            }
+          ],
+          "successText": "你送了人，还留了联系方式。偶尔收到它的照片。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 5,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.11",
+      "title": "做饭",
+      "text": "外卖吃到第三年，你决定自己动手。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "每天自己做",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": 5
+            }
+          ],
+          "successText": "油烟、洗碗、切菜。麻烦，但你睡得比以前好。"
+        },
+        {
+          "id": "B",
+          "text": "报了个短训班",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 10
+            }
+          ],
+          "successText": "老师教了几个基础刀工。你回家试了一遍，居然成了。"
+        },
+        {
+          "id": "C",
+          "text": "还是点外卖",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "你把做饭的念头放下了。省下来的时间，你用来躺着。"
+        },
+        {
+          "id": "D",
+          "text": "只学一道菜",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": 5
+            }
+          ],
+          "successText": "番茄炒蛋，你做了二十遍。现在闭着眼都能做。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 5,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.12",
+      "title": "戒烟",
+      "text": "抽了十几年。这瓶止咳糖浆摆在桌上，你看了很久。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "说戒就戒",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": 10
+            }
+          ],
+          "successText": "头一个星期难受得像生病。一个月后，你能一口气爬完六楼。"
+        },
+        {
+          "id": "B",
+          "text": "逐步减量",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "从一天一包减到三根。进度慢，但人没那么焦躁。"
+        },
+        {
+          "id": "C",
+          "text": "换成电子烟",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "你骗自己这算戒了。反正早上不再咳了。"
+        },
+        {
+          "id": "D",
+          "text": "继续抽",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            }
+          ],
+          "successText": "你取消了戒烟计划。人生已经够苦了，留一样吧。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 10,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.13",
+      "title": "存钱",
+      "text": "你算了一下这些年的账，账户里的数字还不如想象的多。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "每月定存",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 20
+            }
+          ],
+          "successText": "你把每个月进账的第一笔先转走。半年后回头看，居然真攒下来了。"
+        },
+        {
+          "id": "B",
+          "text": "开始记账",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 20
+            }
+          ],
+          "successText": "记了三个月，你发现最烧钱的是那些看不见的小额支出。"
+        },
+        {
+          "id": "C",
+          "text": "把钱交给家人管",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 20
+            }
+          ],
+          "successText": "你每月转一笔回家。虽然看不到数字，但确实存住了。"
+        },
+        {
+          "id": "D",
+          "text": "跟着朋友做点小投资",
+          "requirements": [
+            {
+              "target": "stat:fq",
+              "op": ">=",
+              "value": 15
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 20
+            },
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 10
+            }
+          ],
+          "successText": "你投了一笔不大不小的钱。朋友说这回稳，你自己心里没底。",
+          "failureEffects": [
+            {
+              "type": "addCoins",
+              "delta": -20
+            }
+          ],
+          "failureText": "钱进去第二个月就缩水了。朋友说长期看没问题，你没接话。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 10,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.14",
+      "title": "跑起来",
+      "text": "体检报告上有几个箭头，医生只说了一句：多动动。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "每天五公里",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 10
+            }
+          ],
+          "successText": "第一个月膝盖疼，第二个月开始上瘾。半年后你换了一双新跑鞋。"
+        },
+        {
+          "id": "B",
+          "text": "办了游泳卡",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 10
+            }
+          ],
+          "successText": "水里不伤膝盖。你一周去三次，游完睡得特别沉。"
+        },
+        {
+          "id": "C",
+          "text": "买台跑步机",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -20
+            },
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 20
+            }
+          ],
+          "successText": "跑步机花了不少钱。头两个月它当晾衣架，第三个月你开始用了。"
+        },
+        {
+          "id": "D",
+          "text": "继续躺着",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            }
+          ],
+          "successText": "你决定顺其自然。日子是舒服了，爬楼还是要歇一次。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 10,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.15",
+      "title": "走一趟",
+      "text": "你翻出一条几年前的旅行攻略，上面还夹着一张车票。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "一个人去",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            }
+          ],
+          "successText": "你没做计划，走到哪算哪。七天之后回来，整个人像重启过。"
+        },
+        {
+          "id": "B",
+          "text": "带上家人",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -20
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            },
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 10
+            }
+          ],
+          "successText": "行程排得很满，吵过两次架，但照片里每个人都在笑。"
+        },
+        {
+          "id": "C",
+          "text": "订了票又退了",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 20
+            }
+          ],
+          "successText": "手续费扣完，剩下的钱退回来了。你把攻略又塞回抽屉。"
+        },
+        {
+          "id": "D",
+          "text": "周末近郊走走",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            }
+          ],
+          "successText": "不用请假，不用规划。坐一小时车就到了。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 10,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.16",
+      "title": "大扫除",
+      "text": "换季那天，你把柜子里的东西全倒在了客厅地板上。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "该扔的扔",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            }
+          ],
+          "successText": "五袋垃圾、三箱旧物。房间空出来的一半，看着让人心里敞亮。"
+        },
+        {
+          "id": "B",
+          "text": "分类收纳",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 10
+            }
+          ],
+          "successText": "你买了收纳盒，给每样东西找到了位置。找东西再也不用翻箱倒柜。"
+        },
+        {
+          "id": "C",
+          "text": "叫朋友来帮忙",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -20
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            },
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 10
+            }
+          ],
+          "successText": "两个人干了一下午，晚上一起吃了顿火锅。"
+        },
+        {
+          "id": "D",
+          "text": "扫到一半就停",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            },
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 15
+            }
+          ],
+          "successText": "东西摊了一地，你又原样塞了回去。至少累了一场。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 10,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.17",
+      "title": "断舍离",
+      "text": "你搬了三次家，每次都在搬同样的东西。这次你决定只留真正需要的。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "清掉半个家",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -30
+            }
+          ],
+          "successText": "旧衣服、旧书、旧礼物，全送走了。房间空了，人也轻了。"
+        },
+        {
+          "id": "B",
+          "text": "把旧物卖掉",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 30
+            }
+          ],
+          "successText": "挂二手平台、打包、寄快递。忙了一个月，回了一笔不小的钱。"
+        },
+        {
+          "id": "C",
+          "text": "只留回忆",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -30
+            }
+          ],
+          "successText": "你只留下一个盒子。里面是几张照片，和一封没寄出去的信。"
+        },
+        {
+          "id": "D",
+          "text": "舍不得，全留着",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            },
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": 20
+            }
+          ],
+          "successText": "你把东西又搬回了柜子。至少这间屋子里，什么都在。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 15,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.18",
+      "title": "身体",
+      "text": "这一年你没什么大事，只是某天早上醒来，发现自己不累了。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "保持现在的作息",
+          "successEffects": [
+            {
+              "type": "addHealth",
+              "delta": 15
+            }
+          ],
+          "successText": "十一点睡，七点起。你把这件事坚持了一整年。"
+        },
+        {
+          "id": "B",
+          "text": "加一点力量训练",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 15
+            }
+          ],
+          "successText": "从十个俯卧撑开始。半年后你能做四组，肩膀也宽了。"
+        },
+        {
+          "id": "C",
+          "text": "每年体检一次",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -30
+            },
+            {
+              "type": "addHealth",
+              "delta": 15
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -30
+            }
+          ],
+          "successText": "花钱买个安心。报告上那几个箭头，终于少了一半。"
+        },
+        {
+          "id": "D",
+          "text": "趁状态好熬夜",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -30
+            }
+          ],
+          "successText": "难得有精神，你把想看的剧一口气刷完了。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 15,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.19",
+      "title": "压力",
+      "text": "这阵子你总觉得胸口压着块东西。早上睁眼就开始累，晚上闭眼还在想事情。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "去跑一场",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            },
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 5
+            }
+          ],
+          "successText": "跑到喘不上气，脑子里那些声音终于停了。回家洗了个澡，睡了个整觉。"
+        },
+        {
+          "id": "B",
+          "text": "请了半天假躺着",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -30
+            }
+          ],
+          "successText": "你把窗帘拉上睡了一下午。醒来时天已经黑了。"
+        },
+        {
+          "id": "C",
+          "text": "大哭一场",
+          "requirements": [
+            {
+              "target": "stat:anxiety",
+              "op": ">=",
+              "value": 40
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -30
+            },
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            }
+          ],
+          "successText": "哭到缺氧，然后莫名其妙地好了。原来这口气憋了这么久。",
+          "failureEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 20
+            }
+          ],
+          "failureText": "哭不出来。你把水龙头开着站了一会儿，还是回去了。"
+        },
+        {
+          "id": "D",
+          "text": "找人说说",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 10
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "你把那些说不出口的话讲了一遍。对方没给建议，只是听着。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 15,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.prime.20",
+      "title": "过年",
+      "text": "买票、抢票、挤火车。回到家时，桌上已经摆好了饭。",
+      "yearRange": [30, 40],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "陪父母做饭",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 15
+            }
+          ],
+          "successText": "你妈嫌你切得慢，你爸在旁边递盘子。一顿饭做了三个小时。"
+        },
+        {
+          "id": "B",
+          "text": "给个大红包",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": -30
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -30
+            },
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 15
+            }
+          ],
+          "successText": "他们推了两下就收下了，转身塞进你行李里。临走你才发现。"
+        },
+        {
+          "id": "C",
+          "text": "待两天就走",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            },
+            {
+              "type": "addCoins",
+              "delta": 20
+            }
+          ],
+          "successText": "你说急着回去，其实是待不住。走的时候你妈把特产塞满了后备箱。"
+        },
+        {
+          "id": "D",
+          "text": "跟家里说清楚",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 10
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "这些年你们之间的那些话，终于坐下来讲了一遍。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 15,
+        "coinWeight": 0.5,
+        "note": "30-40 岁壮年通用事件：不绑定世界线/flag，不提上班或上学；本阶段金币按 0.5 分/点。"
+      }
+    }
+  ]
+}

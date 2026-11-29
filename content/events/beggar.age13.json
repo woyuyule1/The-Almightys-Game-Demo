@@ -1,0 +1,49 @@
+{
+  "kind": "event",
+  "id": "beggar.age13",
+  "title": "回眸",
+  "year": 13,
+  "priority": 500,
+  "worldLineConditions": { "worldLineId": 0 },
+  "conditions": [{ "target": "flag:origin", "op": "==", "value": "beggar" }],
+  "text": "你上了一所普通的初中，母亲的死始终是你心中挥之不去的阴霾；这天放学路上，你无意瞥见一位拾荒的少女，正在垃圾桶里找吃的，约莫只有六七岁，你决定？",
+  "options": [
+    {
+      "id": "A",
+      "text": "花5金币请她吃一顿",
+      "successEffects": [
+        { "type": "addCoins", "delta": -5 },
+        { "type": "addStat", "key": "eq", "delta": 10 },
+        { "type": "addStat", "key": "charm", "delta": 10 }
+      ],
+      "successText": "你花钱请了她吃一顿，她吃完后没好意思再要，但肚子还是咕咕的叫，你笑着又点了一份，你总感觉她的身上有一种说不出的亲切感；你跟她聊了一会，从她口中得知，她没有爸爸妈妈，于是你把她也带回了救助站，但你所在的救助站容纳了太多人了，后来她被分配到了另一个地方，不知道还能不能再见面了",
+      "previewText": "金币-5，情商+10，魅力+10"
+    },
+    {
+      "id": "B",
+      "text": "我也没钱呀，还是报警吧",
+      "successEffects": [{ "type": "addStat", "key": "iq", "delta": 10 }],
+      "successText": "你选择报警，警方在简单了解后交给了有关部门，后来她被分配到了另一个地方的救助站，不知道还能不能再见面了",
+      "previewText": "智商+10"
+    },
+    {
+      "id": "C",
+      "text": "把她带回自己所处的救助站",
+      "successEffects": [{ "type": "addStat", "key": "eq", "delta": 10 }],
+      "successText": "你把她带回了救助站，路上跟她聊了一会，从她口中得知，她没有爸爸妈妈，但你所在的救助站容纳了太多人了，后来她被分配到了另一个地方，不知道还能不能再见面了",
+      "previewText": "情商+10"
+    },
+    {
+      "id": "D",
+      "text": "哪来的也够，给她一脚泄泄愤",
+      "successEffects": [
+        { "type": "triggerEnding", "endingId": "fake_person" }
+      ],
+      "successText": "你触犯了未成年人保护法，上帝终止了游戏",
+      "previewText": "结局"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

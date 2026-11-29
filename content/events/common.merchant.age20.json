@@ -1,0 +1,89 @@
+{
+  "kind": "event",
+  "id": "common.merchant.age20",
+  "title": "流浪商人Ⅱ",
+  "year": 20,
+  "priority": 1000,
+  "worldLineConditions": {
+    "excludeWorldLineIds": [99]
+  },
+  "text": "你路过一个幽暗的巷子，里面传来一声空灵的呼唤，将你吸引过去，竟然又是十年前那位流浪商人，仍然戴着那个标志性的兜帽，脸也完全看不清；「还记得我吗？这次不收金币，只需一点小小的代价就能带回一件好东西，这些在市面上可不多见。」",
+  "options": [
+    {
+      "id": "A",
+      "text": "一张百元金钞（10 生命上限）",
+      "successEffects": [
+        {
+          "type": "addCoins",
+          "delta": 100
+        },
+        {
+          "type": "addMaxHealth",
+          "delta": -10
+        }
+      ],
+      "successText": "这是一张染血的金钞——你自己的血",
+      "previewText": "金币 +100，生命上限-10"
+    },
+    {
+      "id": "B",
+      "text": "神权卡各一张（10 生命上限）",
+      "successEffects": [
+        {
+          "type": "addCard",
+          "card": "rewind",
+          "delta": 1
+        },
+        {
+          "type": "addCard",
+          "card": "cheat",
+          "delta": 1
+        },
+        {
+          "type": "addMaxHealth",
+          "delta": -10
+        }
+      ],
+      "successText": "「你猜对了，这两张卡也是复制品，不过作用是一样的，不打紧。」你半信半疑的收下了",
+      "previewText": "回溯卡+1，作弊卡+1，生命上限-10"
+    },
+    {
+      "id": "C",
+      "text": "变聪明喷雾（20 生命上限）",
+      "successEffects": [
+        {
+          "type": "addMaxHealth",
+          "delta": -20
+        },
+        {
+          "type": "addItem",
+          "itemId": "smart_spray",
+          "count": 1
+        }
+      ],
+      "successText": "「好眼光，这可是个好东西，自己掌掌眼，别问那么多」",
+      "previewText": "生命上限-20，获得 变聪明喷雾"
+    },
+    {
+      "id": "D",
+      "text": "我才不买，你这糟老头子坏得很",
+      "successEffects": [
+        {
+          "type": "addSpiritSight",
+          "delta": 5
+        },
+        {
+          "type": "setFlag",
+          "key": "merchant.declined.20",
+          "value": true
+        }
+      ],
+      "successText": "你摇了摇头。他也摇了摇头，收起包就走了，转身走进了巷子深处，你眼看着他钻进死胡同的墙里，消失不见，你用手去摸墙，实心的。",
+      "previewText": "灵视 +5"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user",
+    "note": "所有世界线（彩蛋线 99 除外）20 岁的固定事件。不收金币，以生命上限为代价换 A 百元金钞 / B 神权卡各一 / C 变聪明喷雾，D 白嫖灵视。"
+  }
+}

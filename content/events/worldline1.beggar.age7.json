@@ -1,0 +1,43 @@
+{
+  "kind": "event",
+  "id": "worldline1.beggar.age7",
+  "title": "死局",
+  "year": 7,
+  "priority": 500,
+  "worldLineConditions": { "worldLineId": 1 },
+  "conditions": [{ "target": "flag:origin", "op": "==", "value": "beggar" }],
+  "text": "这是真正的死局，朋友，连上帝都不愿再降下神悯，眼下你已经失去了所有破局的手段，无论你怎么选，明年都会因负债而失败",
+  "options": [
+    {
+      "id": "A",
+      "text": "我明白的，失败总是贯穿人生始终",
+      "successEffects": [],
+      "successText": "你选择坦然面对结局",
+      "previewText": "破产"
+    },
+    {
+      "id": "B",
+      "text": "我命由我不由天！",
+      "successEffects": [{ "type": "setHealth", "value": 0 }],
+      "successText": "你选择自裁了",
+      "previewText": "死亡"
+    },
+    {
+      "id": "C",
+      "text": "请求小青哄你入睡",
+      "successEffects": [],
+      "successText": "小青将你揽在怀中，最后一次唱起了那首摇篮曲",
+      "previewText": "破产"
+    },
+    {
+      "id": "D",
+      "text": "哈哈，你个狗上帝，今日我虽死，却还是，西鼠霸王！",
+      "successEffects": [{ "type": "setHealth", "value": 0 }],
+      "successText": "哼，死到临头还在嘴硬，你不体面，我就帮你体面：大威天龙，世尊地藏，般若诸佛，般若巴嘛轰！",
+      "previewText": "死亡"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

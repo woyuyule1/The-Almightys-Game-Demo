@@ -1,0 +1,23 @@
+{
+  "kind": "items",
+  "items": [
+    {
+      "id": "TODO.item.id",
+      "name": "TODO 道具名",
+      "description": "TODO：道具效果描述（会显示在藏品分页）",
+      "stackable": true,
+      "maxStack": 99,
+      "unique": false,
+      "sellable": true,
+      "price": { "type": "fixed", "base": 100 },
+      "passive": [{ "target": "stat:charm", "value": 5 }],
+      "active": {
+        "id": "TODO",
+        "label": "使用",
+        "effects": [{ "type": "addStat", "key": "charm", "delta": 10 }]
+      },
+      "tags": ["TODO"],
+      "_meta": { "note": "道具模板：price.type 可为 fixed / yearWave。" }
+    }
+  ]
+}

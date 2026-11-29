@@ -1,0 +1,9 @@
+{
+  "kind": "difficulty",
+  "id": "starter",
+  "cheatCards": 3,
+  "rewindCards": 5,
+  "_meta": {
+    "note": "难度配置只描述卡牌数量，不含任何剧情/世界观。rewindCards 设为 5 便于验证序章的连续回溯流程。"
+  }
+}

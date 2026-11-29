@@ -1,0 +1,76 @@
+{
+  "kind": "event",
+  "id": "worldline99.beggar.age15",
+  "title": "夜宵",
+  "text": "晚自习回来快十一点，楼道灯坏了，你摸着墙往上走。到门口，门缝里透出光——小青还没睡，锅里给你留着一碗面，卧了两个蛋。",
+  "year": 15,
+  "priority": 1000,
+  "worldLineConditions": {
+    "worldLineId": 99
+  },
+  "options": [
+    {
+      "id": "A",
+      "text": "吃完了再去洗漱",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -20
+        }
+      ],
+      "successText": "汤是热的。你吃得很慢，她坐在旁边看着，什么也没说。"
+    },
+    {
+      "id": "B",
+      "text": "一边吃一边跟她讲今天的事",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 10
+        }
+      ],
+      "successText": "你讲得很碎，她听得很认真，中间插了两句「那你当时怎么说的」。"
+    },
+    {
+      "id": "C",
+      "text": "说以后别等我了",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -10
+        }
+      ],
+      "successText": "她说不等睡不着。你说那我尽量早点回来。"
+    },
+    {
+      "id": "D",
+      "text": "把面分一半给她",
+      "successEffects": [
+        {
+          "type": "addHealth",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 5
+        }
+      ],
+      "successText": "她推了两下，还是吃了。两个人分一碗面，谁也没吃饱。"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "agent",
+    "commissioned": true,
+    "totalGain": 10,
+    "note": "彩蛋线专属风味剧情：和小青的日常。四个选项同为 +10，纯治愈向。"
+  }
+}

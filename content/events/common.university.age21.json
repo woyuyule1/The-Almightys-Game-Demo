@@ -1,0 +1,88 @@
+{
+  "kind": "event",
+  "id": "common.university.age21",
+  "title": "疫情",
+  "year": 21,
+  "priority": 1000,
+  "worldLineConditions": {
+    "flags": {
+      "university": true
+    }
+  },
+  "text": "虽然比你预想的时间点来的晚了点，但还是没有缺席，新冠疫情全面爆发了，你的学校也实施了全面风控",
+  "options": [
+    {
+      "id": "A",
+      "text": "老老实实上网课",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "iq",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -5
+        }
+      ],
+      "successText": "你待在宿舍老老实实上网课，好处是比天天走20分钟去教室要轻松一些",
+      "previewText": "智商+5，焦虑-5"
+    },
+    {
+      "id": "B",
+      "text": "上什么课，()()，启动！",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "iq",
+          "delta": -5
+        },
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -25
+        }
+      ],
+      "successText": "你在床上爽玩了一整天，网课挂在后台没动过，会议里只有两个人，显示在线时长17小时，另一个是你的舍友",
+      "previewText": "智商-5，焦虑-25"
+    },
+    {
+      "id": "C",
+      "text": "去打针新冠疫苗",
+      "successEffects": [
+        {
+          "type": "addMaxHealth",
+          "delta": 5
+        },
+        {
+          "type": "addHealth",
+          "delta": -5
+        }
+      ],
+      "successText": "你排了半小时的队，打了一针疫苗",
+      "previewText": "生命上限+5，生命-5"
+    },
+    {
+      "id": "D",
+      "text": "兼职校园外卖挣点外快",
+      "successEffects": [
+        {
+          "type": "addCoins",
+          "delta": 10
+        },
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": 5
+        }
+      ],
+      "successText": "食堂的窗口关了好几个，你趁机当起了外卖员，从外面饭店进一批货，转手再卖给新生群里的客户们，送货上门，虽然累，但这钱挣得不烧心",
+      "previewText": "金币+10，焦虑+5"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user",
+    "note": "大学剧情：条件是世界线 flag university=true（19 岁选「上大学」时置位）。这样彩蛋线玩家也能上大学，但不会被切到世界线 1。"
+  }
+}

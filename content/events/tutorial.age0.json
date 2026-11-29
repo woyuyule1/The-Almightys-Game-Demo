@@ -1,0 +1,46 @@
+{
+  "kind": "event",
+  "id": "tutorial.age0",
+  "title": "教学",
+  "year": 0,
+  "priority": 1000,
+  "worldLineConditions": { "worldLineId": -1 },
+  "text": "「你还没出生，所以这个世界的账暂时不算在你头上。」上帝把册子翻到第一页，「规则很简单：每年我给你四个选项，你挑一个，我把结果写在纸上给你看。有些选项前面带着门槛，达不到就会失败——失败不致命，但也不白给。先拿这一题练练手。」",
+  "options": [
+    {
+      "id": "A",
+      "text": "证明你听得懂神谕",
+      "requirements": [{ "target": "stat:iq", "op": ">=", "value": 10 }],
+      "successEffects": [{ "type": "addStat", "key": "iq", "delta": 5 }],
+      "failureEffects": [{ "type": "addStat", "key": "anxiety", "delta": 5 }],
+      "successText": "你开口说了一句完整的话。上帝愣了一下：「……行吧，这次算你过。」",
+      "failureText": "你张开嘴，只吐出一串谁也听不懂的音节。上帝在纸上画了个叉：「看到了吗？这就是判定失败。不难看，但你得认。」",
+      "previewText": "失败：焦虑 +5"
+    },
+    {
+      "id": "B",
+      "text": "点点头",
+      "successEffects": [{ "type": "addStat", "key": "iq", "delta": 5 }],
+      "successText": "上帝满意地点了点头。有些事不需要门槛，做了就有收获——虽然不多。",
+      "previewText": "智商 +5"
+    },
+    {
+      "id": "C",
+      "text": "先讨点启动资金",
+      "successEffects": [{ "type": "addCoins", "delta": 30 }],
+      "successText": "上帝从袖子里摸出几枚金币丢给你：「省着点花，我这儿不印钞。」",
+      "previewText": "金币 +30"
+    },
+    {
+      "id": "D",
+      "text": "什么都不做，先看看",
+      "successEffects": [{ "type": "addStat", "key": "anxiety", "delta": -5 }],
+      "successText": "你什么也没做。上帝耸耸肩：「这也是一种选择。」什么都不做，有时候比乱动强。",
+      "previewText": "焦虑 -5"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "agent",
+    "note": "教学关第一课：演示「四个选项 / 判定门槛 / 失败也有代价」。"
+  }
+}

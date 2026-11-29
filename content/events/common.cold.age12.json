@@ -1,0 +1,56 @@
+{
+  "kind": "event",
+  "id": "common.cold.age12",
+  "title": "感冒",
+  "year": 12,
+  "priority": 500,
+  "text": "小升初考试刚结束，你为了考个不错的初中，熬了两天的夜；这天醒来，你感觉嗓子被什么东西卡住，咽口水都痛的要命",
+  "options": [
+    {
+      "id": "A",
+      "text": "不必管他，我顶的了",
+      "successEffects": [{ "type": "addDebuff", "debuffId": "cold" }],
+      "successText": "你选择硬抗，不出意料地感染了风寒",
+      "previewText": "[风寒]持续3年"
+    },
+    {
+      "id": "B",
+      "text": "咱家说了，咱家不怕冷",
+      "requirements": [{ "target": "stat:stamina", "op": ">=", "value": 15 }],
+      "successEffects": [{ "type": "addHealth", "delta": 5 }],
+      "failureEffects": [
+        { "type": "addHealth", "delta": -5 },
+        { "type": "addDebuff", "debuffId": "cold" }
+      ],
+      "successText": "你凭借过人的免疫力强行抵御住了这次流感",
+      "failureText": "你不仅中招了，症状还比别人更加严重一些",
+      "previewText": "成功：生命+5；失败：生命-5，[风寒]持续3年"
+    },
+    {
+      "id": "C",
+      "text": "破财消灾，去医院看看",
+      "successEffects": [
+        { "type": "addCoins", "delta": -5 },
+        { "type": "addHealth", "delta": 5 }
+      ],
+      "successText": "你去医院挂了个号，吊了瓶水，症状便消退了",
+      "previewText": "金币-5，生命+5"
+    },
+    {
+      "id": "D",
+      "text": "老夫也略懂一些医术",
+      "requirements": [{ "target": "stat:iq", "op": ">=", "value": 15 }],
+      "successEffects": [{ "type": "addHealth", "delta": 5 }],
+      "failureEffects": [
+        { "type": "addHealth", "delta": -5 },
+        { "type": "addDebuff", "debuffId": "cold" }
+      ],
+      "successText": "你自己去后山采了一些草药，还真给你治好了",
+      "failureText": "你自己去后山采了一些草药，结果误食了天南星科的叶子，命丢了半条不说，感冒也没好",
+      "previewText": "成功：生命+5；失败：生命-5，[风寒]持续3年"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

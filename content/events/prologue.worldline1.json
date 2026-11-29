@@ -1,0 +1,72 @@
+{
+  "kind": "event",
+  "id": "prologue.worldline1",
+  "title": "序章",
+  "year": 0,
+  "priority": 1000,
+  "previewAll": true,
+  "worldLineConditions": { "worldLineId": 1 },
+  "text": "你出生于2000年，是个千禧宝宝；作为仁慈的上帝，我将赋予你一次限时体验全知全能的神力，现在，请告诉我，你的母亲是一位？（哦对了，上帝目前只编好了一个故事，先将就着吧）",
+  "options": [
+    {
+      "id": "A",
+      "text": "流落街头的乞丐少女",
+      "successEffects": [
+        { "type": "addStat", "key": "iq", "delta": -5 },
+        { "type": "addStat", "key": "eq", "delta": -5 },
+        { "type": "addStat", "key": "fq", "delta": -5 },
+        { "type": "addStat", "key": "stamina", "delta": -5 },
+        { "type": "addStat", "key": "charm", "delta": -5 },
+        { "type": "addStat", "key": "anxiety", "delta": -5 },
+        { "type": "addSpiritSight", "delta": 25 },
+        { "type": "setFlag", "key": "origin", "value": "beggar" },
+        {
+          "type": "setFlag",
+          "key": "originLabel",
+          "value": "流落街头的乞丐少女"
+        },
+        { "type": "enterWorldLine", "worldLineId": 0 },
+        {
+          "type": "addBond",
+          "bondId": "bond.mother"
+        }
+      ],
+      "successText": "你并没有出生在病床上，而是一个荒废的公共厕所，在上帝的加护之下，你从出生起便有了意识，但你很快发现这未必是一件好事，你的神经系统尚未发育成熟，过早觉醒意识使得你完整的体验了所有的不适：饥饿、胀气、出牙、尿布疹、肠绞痛，你全身的所有细胞都在尖叫，向你求救，但你除了啼哭，什么也做不了。剧烈的痛苦几乎撕碎了你的全身，但也使得你获得了远超常人的灵视能力；你逐渐适应这具新的躯体，睁开眼看到的第一个人是你的母亲，名叫小青，她从小便被父母抛弃成了孤儿，她的眼神里充满了茫然、无助与不安，但又有一种说不上来的清澈与安全感；‘就叫你{{fullName}}吧，这是我见过的最好听的名字了’.(上帝的低语：获得新的羁绊之后，记得去羁绊栏里看一下是否激活了，别怪我没提醒你)",
+      "previewText": "六维全部 -5，灵视 +25，获得羁绊 小青"
+    },
+    {
+      "id": "B",
+      "text": "富甲一方的地主豪强",
+      "successEffects": [],
+      "resolutionMode": "rewindRequired",
+      "rewindTargetWorldLineId": 1,
+      "successText": "你不觉得这样的故事有点俗套吗？设法取悦我吧（上帝使用了一张回溯卡）",
+      "previewText": "回溯"
+    },
+    {
+      "id": "C",
+      "text": "平平无奇的家庭主妇",
+      "successEffects": [],
+      "resolutionMode": "rewindRequired",
+      "rewindTargetWorldLineId": 1,
+      "successText": "你不觉得这样的故事有点俗套吗？设法取悦我吧（上帝使用了一张回溯卡）",
+      "previewText": "回溯"
+    },
+    {
+      "id": "D",
+      "text": "道理我都懂，但为什么扣的是我的回溯卡？",
+      "successEffects": [
+        {
+          "type": "triggerEnding",
+          "endingId": "prologue_book_closed",
+          "reason": "玩家连续第二次选择该选项"
+        }
+      ],
+      "previewText": "结局"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user",
+    "note": "世界线 1 的 0 岁事件。text 暂复用世界线 0 的作者原文（TODO：作者可替换为世界线 1 专属文案）；D 选项改为直达结局；A 选项用 enterWorldLine 直接收束回世界线 0（不再依赖回溯卡）。"
+  }
+}

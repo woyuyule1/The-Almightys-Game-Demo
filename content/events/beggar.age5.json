@@ -1,0 +1,51 @@
+{
+  "kind": "event",
+  "id": "beggar.age5",
+  "title": "转机",
+  "year": 5,
+  "priority": 500,
+  "worldLineConditions": { "worldLineId": 0 },
+  "conditions": [{ "target": "flag:origin", "op": "==", "value": "beggar" }],
+  "text": "小青偶尔能够捡回一些看完后被人丢掉的报纸，虽说被人踩了几脚，但醒目的头版头条还是印入了你的眼帘：‘{{surname}}氏集团农业订单惠及十万农户’，讲的是什么中央一号文件继续聚焦三农，龙头企业带动农户致富啥的，你也看不懂，但底下一栏的小字联系方式引起了你的注意，你发现该集团董事长的联系方式跟当年疑似生父留下的卡片上可辨认的部分数字完全吻合，你必须考虑这会不会是你此生仅有的机会，你决定？",
+  "options": [
+    {
+      "id": "A",
+      "text": "思索下一步计划，并想个办法取得联系",
+      "successEffects": [{ "type": "addStat", "key": "iq", "delta": 5 }],
+      "successText": "你开始思索后续的计划，并打算前往公共电话亭拨通这个号码",
+      "previewText": "智商+5"
+    },
+    {
+      "id": "B",
+      "text": "原来我是富二代，得想个办法取得联系",
+      "successEffects": [{ "type": "addStat", "key": "charm", "delta": 5 }],
+      "successText": "你看完报纸之后突然站上了窗台，对小青说‘本想以普通人的身份跟你相处，如今看来是瞒不住了，不装了，我是亿万富翁，我摊牌了’，你打算前往公共电话亭拨通这个号码",
+      "previewText": "魅力+5"
+    },
+    {
+      "id": "C",
+      "text": "会不会是巧合？还需进一步调查分析",
+      "successEffects": [
+        { "type": "addStat", "key": "iq", "delta": 10 },
+        { "type": "addStat", "key": "anxiety", "delta": 10 },
+        { "type": "enterWorldLine", "worldLineId": 1 }
+      ],
+      "successText": "你决定进一步展开全面调查以确认信息是否真实，再做打算",
+      "previewText": "智商+10，焦虑+10"
+    },
+    {
+      "id": "D",
+      "text": "我能有这么好的命？肯定是这上帝老儿的陷阱，我才不上当",
+      "successEffects": [
+        { "type": "addStat", "key": "fq", "delta": -5 },
+        { "type": "addSpiritSight", "delta": 15 },
+        { "type": "enterWorldLine", "worldLineId": 1 }
+      ],
+      "successText": "你并不相信上帝会给你安排什么好事",
+      "previewText": "财商-5，灵视+15"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

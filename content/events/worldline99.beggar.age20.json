@@ -1,0 +1,76 @@
+{
+  "kind": "event",
+  "id": "worldline99.beggar.age20",
+  "title": "白头发",
+  "text": "小青坐在小凳上，背对着你，让你帮她拔白头发。你拨开的时候才发现，比想象中多。",
+  "year": 20,
+  "priority": 1000,
+  "worldLineConditions": {
+    "worldLineId": 99
+  },
+  "options": [
+    {
+      "id": "A",
+      "text": "一根一根慢慢拔",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -20
+        }
+      ],
+      "successText": "你拔了很久。她的肩膀慢慢松下来，后来打起了小盹。"
+    },
+    {
+      "id": "B",
+      "text": "说白的也挺好看",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 10
+        }
+      ],
+      "successText": "她笑了一下，说你这张嘴不知道随谁。那天她照了三次镜子。"
+    },
+    {
+      "id": "C",
+      "text": "下楼买盒染发剂",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -10
+        }
+      ],
+      "successText": "你回来的时候她还坐在那儿等。染完她对着镜子看了半天，说像不像年轻时候。"
+    },
+    {
+      "id": "D",
+      "text": "听她讲小时候的事",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 5
+        },
+        {
+          "type": "addHealth",
+          "delta": 5
+        }
+      ],
+      "successText": "她说起以前在垃圾场、烂尾楼、废弃工地拾荒的那些年。你其实也都记得，但你没有打断她。"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user",
+    "commissioned": true,
+    "totalGain": 10,
+    "note": "彩蛋线专属风味剧情：和小青的日常。四个选项同为 +10，纯治愈向。"
+  }
+}

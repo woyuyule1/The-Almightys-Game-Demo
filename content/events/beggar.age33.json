@@ -1,0 +1,78 @@
+{
+  "kind": "event",
+  "id": "beggar.age33",
+  "title": "怀孕",
+  "year": 33,
+  "priority": 1000,
+  "worldLineConditions": {
+    "excludeWorldLineIds": [99]
+  },
+  "conditions": [
+    {
+      "target": "flag:origin",
+      "op": "==",
+      "value": "beggar"
+    },
+    {
+      "target": "bond:bond.xiaoqing",
+      "op": ">=",
+      "value": 1
+    }
+  ],
+  "text": "小青怀孕了，两条杠明晃晃的，你希望？",
+  "options": [
+    {
+      "id": "A",
+      "text": "要个男孩",
+      "successEffects": [
+        {
+          "type": "addBond",
+          "bondId": "child.boy"
+        }
+      ],
+      "successText": "产房的门推开时，你看见的是护士怀里那个皱巴巴的小东西，红彤彤的，像只刚剥了壳的兔子，「是个男孩」，护士说道，你伸手去接，胳膊僵得跟两根棍子似的，小孩在你怀里轻的不像话，又沉得让你不敢喘气，你低头看，小孩刚好睁眼，眼珠子浑浊，根本对不上焦，眼前的一切像梦一样，不知道该哭还是该笑",
+      "previewText": "获得羁绊 {{surname}}小{{givenName}}"
+    },
+    {
+      "id": "B",
+      "text": "要个女孩",
+      "successEffects": [
+        {
+          "type": "addBond",
+          "bondId": "child.girl"
+        }
+      ],
+      "successText": "产房的门推开时，你看见的是护士怀里那个皱巴巴的小东西，红彤彤的，像只刚剥了壳的兔子，「是个女孩」，护士说道，你伸手去接，胳膊僵得跟两根棍子似的，小孩已有了零星的几根头发，小脸白净，眼线长长一道，闭着眼都能看出是个美人胚子，你的手抖得跟筛糠似的，眼前的一切像梦一样，不知道该哭还是该笑",
+      "previewText": "获得羁绊 小小青"
+    },
+    {
+      "id": "C",
+      "text": "算了，眼下还有更重要的事要做，先打掉吧",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "fq",
+          "delta": 10
+        }
+      ],
+      "successText": "你认为生孩子并不是当前最要紧的事情，于是暂且搁置了",
+      "previewText": "财商+10"
+    },
+    {
+      "id": "D",
+      "text": "多怀两年给我生个哪吒",
+      "successEffects": [
+        {
+          "type": "addItem",
+          "itemId": "flesh_ball",
+          "count": 1
+        }
+      ],
+      "successText": "666你还以为又要剧情杀了，竟然真能选",
+      "previewText": "获得道具 肉球"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

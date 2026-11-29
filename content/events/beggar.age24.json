@@ -1,0 +1,112 @@
+{
+  "kind": "event",
+  "id": "beggar.age24",
+  "title": "邀约",
+  "year": 24,
+  "priority": 1000,
+  "worldLineConditions": {
+    "excludeWorldLineIds": [
+      99
+    ]
+  },
+  "conditions": [
+    {
+      "target": "flag:origin",
+      "op": "==",
+      "value": "beggar"
+    }
+  ],
+  "text": "你接了电话，是小丽打来的，这个号码你在名片上看过；她对你说「老实赚钱，很枯燥吧？我这里有些好兼职，只有我有这个路子，想走也随时可以走，我不拦着，当然，想要的话，就来这个酒店，我们详谈」",
+  "options": [
+    {
+      "id": "A",
+      "text": "预言家(年薪50)",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "stamina",
+          "delta": -20
+        },
+        {
+          "type": "addItem",
+          "itemId": "job_prophet",
+          "count": 1
+        },
+        {
+          "type": "setFlag",
+          "key": "sold.24",
+          "value": true
+        }
+      ],
+      "successText": "你体会到了什么叫如狼似虎，第二天走出酒店时双腿还在发颤，腰背也僵硬的发酸，手里多了一本通灵之书，每年消耗5灵视以获得工资，不想干了直接卖掉就行，当然，这行可不给你交社保",
+      "previewText": "体能-20；获得 通灵之书"
+    },
+    {
+      "id": "B",
+      "text": "绝命毒师(年薪80)",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "stamina",
+          "delta": -20
+        },
+        {
+          "type": "addItem",
+          "itemId": "job_cook",
+          "count": 1
+        },
+        {
+          "type": "setFlag",
+          "key": "sold.24",
+          "value": true
+        }
+      ],
+      "successText": "你体会到了什么叫如狼似虎，第二天走出酒店时不仅双腿还在发颤，腰背也僵硬的发酸，手里多了一本《贩冰冰的自我修养》，每年消耗10生命上限以获得工资，不想干了直接卖掉就行，当然，这行可不给你交社保",
+      "previewText": "体能-20；获得 《贩冰冰的自我修养》"
+    },
+    {
+      "id": "C",
+      "text": "地下拳击手(年薪40)",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "stamina",
+          "delta": -20
+        },
+        {
+          "type": "addItem",
+          "itemId": "job_boxer",
+          "count": 1
+        },
+        {
+          "type": "setFlag",
+          "key": "sold.24",
+          "value": true
+        }
+      ],
+      "successText": "你体会到了什么叫如狼似虎，第二天走出酒店时不仅双腿还在发颤，腰背也僵硬的发酸，兜里有一张地下拳击证，每年消耗5生命以获得工资，不想干了直接卖掉就行，当然，这行可不给你交社保",
+      "previewText": "体能-20；获得地下拳击证"
+    },
+    {
+      "id": "D",
+      "text": "挂断电话",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "iq",
+          "delta": 10
+        },
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 10
+        }
+      ],
+      "successText": "你告诉小丽以后不要再打来了，随后挂断了电话",
+      "previewText": "智商+10，情商+10"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

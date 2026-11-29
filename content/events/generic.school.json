@@ -1,0 +1,687 @@
+{
+  "kind": "eventPack",
+  "events": [
+    {
+      "kind": "event",
+      "id": "generic.school.01",
+      "title": "开学",
+      "text": "新学期的第一天。教室里的座位是随便坐的，你挑了一个靠窗的位置。",
+      "yearRange": [7, 12],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "认真听课",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "你听得很认真，笔记写满了一整页。下课铃响的时候，你觉得有点累。"
+        },
+        {
+          "id": "B",
+          "text": "先把同桌混熟",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": -5
+            }
+          ],
+          "successText": "你花了半节课摸清他的脾气，剩下的时间用来传纸条。"
+        },
+        {
+          "id": "C",
+          "text": "下课就往操场跑",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 10
+            },
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": -10
+            }
+          ],
+          "successText": "你在操场上跑到上课铃响。回教室时，课本还摊在上午那一页。"
+        },
+        {
+          "id": "D",
+          "text": "趴在桌上发呆",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": -5
+            }
+          ],
+          "successText": "你看着窗外的树影挪了一格。什么也没发生，你觉得挺好。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 0,
+        "note": "7-12 岁通用事件：不绑定世界线/flag，不涉及具体人名与年级，任意开局都能抽到。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.school.02",
+      "title": "期末考试",
+      "text": "卷子发下来的时候，教室里只剩下笔尖划过纸的声音。",
+      "yearRange": [7, 12],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "熬夜复习",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            },
+            {
+              "type": "addHealth",
+              "delta": -5
+            }
+          ],
+          "successText": "你把整本书翻了一遍。第二天考试时，眼皮一直在打架。"
+        },
+        {
+          "id": "B",
+          "text": "抄前桌的",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "答案抄得很齐。交卷时你没敢看老师的眼睛。"
+        },
+        {
+          "id": "C",
+          "text": "提前交卷去操场",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": -5
+            }
+          ],
+          "successText": "你是第一个走出考场的。操场上只有你一个人。"
+        },
+        {
+          "id": "D",
+          "text": "考前押题",
+          "requirements": [
+            {
+              "target": "stat:iq",
+              "op": ">=",
+              "value": 15
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            }
+          ],
+          "successText": "你押中了大半。走出考场的时候，脚步很轻。",
+          "failureEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "一道也没押中。卷子发下来，红叉连成一片。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 0,
+        "note": "7-12 岁通用事件：不绑定世界线/flag，不涉及具体人名与年级，任意开局都能抽到。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.school.03",
+      "title": "课间",
+      "text": "课间的十分钟，教室里乱成一锅粥。",
+      "yearRange": [7, 12],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "帮同学带早饭",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": -10
+            }
+          ],
+          "successText": "你跑了两趟小卖部，赚的钱刚够买一瓶汽水。回来时黑板已经擦干净了。"
+        },
+        {
+          "id": "B",
+          "text": "跟人拌嘴",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            },
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            }
+          ],
+          "successText": "为了一句没头没尾的话，你和他吵到上课铃响。"
+        },
+        {
+          "id": "C",
+          "text": "一起去打球",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 5
+            },
+            {
+              "type": "addHealth",
+              "delta": -5
+            }
+          ],
+          "successText": "你们打到汗湿了后背。回教室时你一直在喘。"
+        },
+        {
+          "id": "D",
+          "text": "一个人待在座位上",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            },
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": -5
+            }
+          ],
+          "successText": "你趴在桌上没说话。十分钟很长，也很安静。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 0,
+        "note": "7-12 岁通用事件：不绑定世界线/flag，不涉及具体人名与年级，任意开局都能抽到。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.school.04",
+      "title": "暑假",
+      "text": "暑假长得像一条没有尽头的路。你每天醒来都不知道该干什么。",
+      "yearRange": [7, 12],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "在家躺着",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            },
+            {
+              "type": "addHealth",
+              "delta": -5
+            }
+          ],
+          "successText": "你睡到中午，醒来时太阳已经偏了。"
+        },
+        {
+          "id": "B",
+          "text": "去河里游泳",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 5
+            },
+            {
+              "type": "addHealth",
+              "delta": -5
+            }
+          ],
+          "successText": "水很凉。你在水里泡到手指发白。"
+        },
+        {
+          "id": "C",
+          "text": "帮着干点零活",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": -10
+            }
+          ],
+          "successText": "你搬了一下午的东西，手心磨出了印子。作业一个字没动。"
+        },
+        {
+          "id": "D",
+          "text": "报名游泳比赛",
+          "requirements": [
+            {
+              "target": "stat:stamina",
+              "op": ">=",
+              "value": 15
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 5
+            }
+          ],
+          "successText": "你游在第一个。上岸的时候，有人在鼓掌。",
+          "failureEffects": [
+            {
+              "type": "addHealth",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "游到一半腿抽筋，被人拖上岸。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 0,
+        "note": "7-12 岁通用事件：不绑定世界线/flag，不涉及具体人名与年级，任意开局都能抽到。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.school.07",
+      "title": "零花钱",
+      "text": "这个月的零花钱到手了，比上个月多了一点。",
+      "yearRange": [7, 12],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "存起来",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "你把钱藏在枕头底下，每天睡前都要摸一遍——怕丢，也怕被人发现。"
+        },
+        {
+          "id": "B",
+          "text": "全买零食",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -20
+            },
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": -5
+            }
+          ],
+          "successText": "你买了一大袋，坐在路边吃完。作业一个字没写。"
+        },
+        {
+          "id": "C",
+          "text": "买一本想要很久的书",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 10
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "书比想象中薄。你看了三遍，还是觉得不够。"
+        },
+        {
+          "id": "D",
+          "text": "跟家里人商量怎么用",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 5
+            }
+          ],
+          "successText": "你们说了很久。最后买了柴米油盐。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 5,
+        "note": "7-12 岁通用事件：不绑定世界线/flag，不涉及具体人名与年级，任意开局都能抽到。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.school.05",
+      "title": "调课",
+      "text": "老师说这周六不放假，调到下周节假日多放一天。",
+      "yearRange": [7, 12],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "提前把作业补完",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            }
+          ],
+          "successText": "你把欠的作业都补上了。老师翻本子的时候点了点头。"
+        },
+        {
+          "id": "B",
+          "text": "帮老师搬椅子",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            }
+          ],
+          "successText": "你搬了一下午的椅子。老师记住了你的名字。"
+        },
+        {
+          "id": "C",
+          "text": "把存钱罐砸碎",
+          "successEffects": [
+            {
+              "type": "addCoins",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "你砸碎了陪伴你多年的存钱罐。"
+        },
+        {
+          "id": "D",
+          "text": "装病躲一天",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": -10
+            }
+          ],
+          "successText": "你在被子里躺了一天。没人来叫你。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 5,
+        "note": "7-12 岁通用事件：不绑定世界线/flag，不涉及具体人名与年级，任意开局都能抽到。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.school.06",
+      "title": "运动会",
+      "text": "运动会那天太阳很大。广播里一遍遍念着各班的名字。",
+      "yearRange": [7, 12],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "报名短跑",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 5
+            }
+          ],
+          "successText": "发令枪响的时候你冲了出去。跑完扶着膝盖喘了很久。"
+        },
+        {
+          "id": "B",
+          "text": "当后勤搬水",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            }
+          ],
+          "successText": "你一趟趟搬水，比赛没看几眼。"
+        },
+        {
+          "id": "C",
+          "text": "在看台上写作业",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            }
+          ],
+          "successText": "看台上吵得要命，你还是写完了两页。"
+        },
+        {
+          "id": "D",
+          "text": "报名长跑",
+          "requirements": [
+            {
+              "target": "stat:stamina",
+              "op": ">=",
+              "value": 15
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "stamina",
+              "delta": 10
+            }
+          ],
+          "successText": "最后一圈你超过了两个人。",
+          "failureEffects": [
+            {
+              "type": "addHealth",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "跑到一半岔气，你走完了剩下的路。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 5,
+        "note": "7-12 岁通用事件：不绑定世界线/flag，不涉及具体人名与年级，任意开局都能抽到。"
+      }
+    },
+    {
+      "kind": "event",
+      "id": "generic.school.08",
+      "title": "班干部",
+      "text": "班主任说，班里要重新选一次班干部。",
+      "yearRange": [7, 12],
+      "weight": 10,
+      "options": [
+        {
+          "id": "A",
+          "text": "主动上台发言",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": 10
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "successText": "你站在讲台上说了几句，声音有点抖，但说完了。"
+        },
+        {
+          "id": "B",
+          "text": "帮班级整理东西",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            }
+          ],
+          "successText": "你把柜子里的东西全部重摆了一遍。"
+        },
+        {
+          "id": "C",
+          "text": "把课本按科目摞好",
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "iq",
+              "delta": 5
+            }
+          ],
+          "successText": "你把书摞得整整齐齐，看着心里舒服。"
+        },
+        {
+          "id": "D",
+          "text": "竞选班干部",
+          "requirements": [
+            {
+              "target": "stat:charm",
+              "op": ">=",
+              "value": 15
+            }
+          ],
+          "successEffects": [
+            {
+              "type": "addStat",
+              "key": "charm",
+              "delta": 5
+            },
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": 5
+            }
+          ],
+          "successText": "投票结果出来，你的名字在最上面。",
+          "failureEffects": [
+            {
+              "type": "addStat",
+              "key": "eq",
+              "delta": -5
+            },
+            {
+              "type": "addStat",
+              "key": "anxiety",
+              "delta": 10
+            }
+          ],
+          "failureText": "你说了半天，票数还是不够。"
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "commissioned": true,
+        "totalGain": 5,
+        "note": "7-12 岁通用事件：不绑定世界线/flag，不涉及具体人名与年级，任意开局都能抽到。"
+      }
+    }
+  ]
+}

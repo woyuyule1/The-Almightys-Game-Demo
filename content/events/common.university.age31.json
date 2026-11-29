@@ -1,0 +1,79 @@
+{
+  "kind": "event",
+  "id": "common.university.age31",
+  "title": "毕业Ⅲ",
+  "year": 31,
+  "priority": 1000,
+  "worldLineConditions": {
+    "flags": {
+      "doctor": true
+    }
+  },
+  "text": "你发表了一篇高质量的SCI和一篇北大核心期刊，并顺利通过了答辩，正式成为了一名博士，接下来，轮到你当别人的导师了，对了，还有一件事忘了问了，这么多年来，你一直致力于该领域的钻研，具体是？",
+  "options": [
+    {
+      "id": "A",
+      "text": "政治学",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": 45
+        },
+        {
+          "type": "addStat",
+          "key": "charm",
+          "delta": 45
+        }
+      ],
+      "successText": "你一直潜心钻研政治学，是一位政治学博士，你的前途不可限量",
+      "previewText": "情商+45，魅力+45"
+    },
+    {
+      "id": "B",
+      "text": "金融学",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "fq",
+          "delta": 30
+        }
+      ],
+      "successText": "你一直潜心钻研金融学，是一位金融学博士，你的前途不可限量",
+      "previewText": "财商+30"
+    },
+    {
+      "id": "C",
+      "text": "物理学",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "iq",
+          "delta": 30
+        },
+        {
+          "type": "addStat",
+          "key": "stamina",
+          "delta": 60
+        }
+      ],
+      "successText": "你一直潜心钻研物理学，是一位物理学博士，你的前途不可限量",
+      "previewText": "智商+30，体能+60"
+    },
+    {
+      "id": "D",
+      "text": "神学",
+      "successEffects": [
+        {
+          "type": "addSpiritSight",
+          "delta": 45
+        }
+      ],
+      "successText": "你一直潜心钻研神学，是一位神学博士，但你的前途还是一片黑暗，当你毕业后才发现，学校根本没有设立过这门专业，但你的毕业证却是真的",
+      "previewText": "灵视+45"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

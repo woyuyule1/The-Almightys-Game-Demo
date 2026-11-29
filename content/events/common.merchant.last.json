@@ -1,0 +1,131 @@
+{
+  "kind": "event",
+  "id": "common.merchant.last",
+  "title": "流浪商人",
+  "year": 40,
+  "priority": 1100,
+  "worldLineConditions": {
+    "excludeWorldLineIds": [99]
+  },
+  "conditions": [
+    {
+      "target": "flag:merchant.declined.10",
+      "op": "==",
+      "value": true
+    },
+    {
+      "target": "flag:merchant.declined.20",
+      "op": "==",
+      "value": true
+    },
+    {
+      "target": "flag:merchant.declined.30",
+      "op": "==",
+      "value": true
+    }
+  ],
+  "text": "「三回啊三回！」突然出现的流浪商人吓了你一跳，他还是戴着标志性的兜帽，你看他的脸仍是一团黑影，以及一些皲裂，「这也不买、那也不要，来来来，你告诉你大坝你到底想干什么？」",
+  "options": [
+    {
+      "id": "A",
+      "text": "想跟你成为QQ情侣",
+      "successEffects": [
+        {
+          "type": "setFlag",
+          "key": "merchant.gone",
+          "value": true
+        },
+        {
+          "type": "addBond",
+          "bondId": "bond.merchant"
+        },
+        {
+          "type": "addItem",
+          "itemId": "mystery_relic_1",
+          "count": 1
+        },
+        {
+          "type": "addItem",
+          "itemId": "mystery_relic_2",
+          "count": 1
+        },
+        {
+          "type": "addItem",
+          "itemId": "mystery_relic_3",
+          "count": 1
+        }
+      ],
+      "successText": "这谁绷得住，连上帝在编剧情的时候都笑场了，更离谱的是，流浪商人竟然答应了你的请求",
+      "previewText": "获得羁绊·流浪商人，以及三个神秘藏品"
+    },
+    {
+      "id": "B",
+      "text": "我们有共同的目标，不是么",
+      "successEffects": [
+        {
+          "type": "setFlag",
+          "key": "merchant.gone",
+          "value": true
+        },
+        {
+          "type": "addBond",
+          "bondId": "bond.merchant"
+        },
+        {
+          "type": "addItem",
+          "itemId": "mystery_relic_1",
+          "count": 1
+        },
+        {
+          "type": "addItem",
+          "itemId": "mystery_relic_2",
+          "count": 1
+        },
+        {
+          "type": "addItem",
+          "itemId": "mystery_relic_3",
+          "count": 1
+        }
+      ],
+      "successText": "流浪商人脸上的皲裂都闭合了几寸，显得有些严肃了，他同意与你站在同一战线",
+      "previewText": "获得羁绊·流浪商人，以及三个神秘藏品"
+    },
+    {
+      "id": "C",
+      "text": "逗逗你的呀，怎么还急眼了",
+      "successEffects": [
+        {
+          "type": "addSpiritSight",
+          "delta": 100
+        },
+        {
+          "type": "triggerEnding",
+          "endingId": "delirium"
+        }
+      ],
+      "successText": "流浪商人摘下了兜帽，你终于看清——不对，看不清······",
+      "previewText": "结局"
+    },
+    {
+      "id": "D",
+      "text": "下次一定，下次一定",
+      "successEffects": [
+        {
+          "type": "addSpiritSight",
+          "delta": 100
+        },
+        {
+          "type": "triggerEnding",
+          "endingId": "delirium"
+        }
+      ],
+      "successText": "「没有下次了」流浪商人摘下了兜帽，你终于看清——不对，看不清······",
+      "previewText": "结局"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "agent",
+    "commissioned": true,
+    "note": "彩蛋分支：10/20/30 岁三次都选 D（merchant.declined.*）才触发；优先级 1100 盖过货架事件。四个选项都置 merchant.gone，之后商人永久消失。"
+  }
+}

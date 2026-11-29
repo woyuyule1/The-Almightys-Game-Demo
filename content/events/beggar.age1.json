@@ -1,0 +1,59 @@
+{
+  "kind": "event",
+  "id": "beggar.age1",
+  "title": "开端",
+  "year": 1,
+  "priority": 1000,
+  "previewAll": false,
+  "worldLineConditions": { "worldLineId": 0 },
+  "conditions": [{ "target": "flag:origin", "op": "==", "value": "beggar" }],
+  "text": "小青的家是一个废弃的板房，门窗似乎有被修缮过的痕迹，但还是经常会有雨水沿着缝隙渗进来，整体上算是冬凉夏暖。小青白天靠收集废品勉强维持二人的生活，为了庆祝你的一岁生日，她为你捡来了一些物品，让你也体验一下抓阄的乐趣。你想要的是？",
+  "options": [
+    {
+      "id": "A",
+      "text": "一本泛黄的启蒙书籍",
+      "successEffects": [
+        { "type": "addStat", "key": "iq", "delta": 5 },
+        { "type": "addStat", "key": "anxiety", "delta": -10 },
+        { "type": "addCoins", "delta": 9 }
+      ],
+      "successText": "在上帝的加护之下，你可以理解书中的内容，但还是发不出声音，大脑第一次写入新的知识使你感受到了新奇的体验；小青变卖了多年来攒下的废品，为你偿还了债务，她回来的时候面色惨白，肘窝有明显的大片淤青，你知道光靠卖废品根本不可能挣到这么多钱，但你还不会说话",
+      "previewText": "智商+5，焦虑-10，金币+9"
+    },
+    {
+      "id": "B",
+      "text": "一个过期的黄桃罐头",
+      "successEffects": [
+        { "type": "addStat", "key": "stamina", "delta": 5 },
+        { "type": "addHealth", "delta": 5 },
+        { "type": "addCoins", "delta": 9 }
+      ],
+      "successText": "虽说过期了，但这是你新人生里尝到的第一个甜头；小青变卖了多年来攒下的废品，为你偿还了债务，她回来的时候面色惨白，肘窝有明显的大片淤青，你知道光靠卖废品根本不可能挣到这么多钱，但你还不会说话",
+      "previewText": "体能+5，生命+5，金币+9"
+    },
+    {
+      "id": "C",
+      "text": "一支脱漆的竖笛",
+      "successEffects": [
+        { "type": "addStat", "key": "eq", "delta": 5 },
+        { "type": "addStat", "key": "charm", "delta": 5 },
+        { "type": "addCoins", "delta": 9 }
+      ],
+      "successText": "笛嘴上有一股洗不掉的臭味，使你作呕，还是当个装饰品吧；小青变卖了多年来攒下的废品，为你偿还了债务，她回来的时候面色惨白，肘窝有明显的大片淤青，你知道光靠卖废品根本不可能挣到这么多钱，但你还不会说话",
+      "previewText": "情商+5，魅力+5，金币+9"
+    },
+    {
+      "id": "D",
+      "text": "我chovy，你抓阄给我拿好的啊，我啥也不要",
+      "successEffects": [
+        { "type": "addSpiritSight", "delta": 5 },
+        { "type": "addCoins", "delta": 9 }
+      ],
+      "successText": "你拒绝了母亲的好意，但收获了上帝的垂怜；小青变卖了多年来攒下的废品，为你偿还了债务，她回来的时候面色惨白，肘窝有明显的大片淤青，你知道光靠卖废品根本不可能挣到这么多钱，但你还不会说话",
+      "previewText": "灵视+5，金币+9"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

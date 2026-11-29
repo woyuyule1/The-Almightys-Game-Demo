@@ -1,0 +1,129 @@
+{
+  "kind": "event",
+  "id": "beggar.age18",
+  "title": "成人礼",
+  "year": 18,
+  "priority": 1000,
+  "worldLineConditions": {
+    "excludeWorldLineIds": [
+      99
+    ]
+  },
+  "conditions": [
+    {
+      "target": "flag:origin",
+      "op": "==",
+      "value": "beggar"
+    }
+  ],
+  "text": "你步入成年，高三的学习压力很大，你又在教室多待了一个小时复习才走，学校里空荡荡的，一辆大红色的超跑停在了你的校门口，车内的妇人摇下车窗，招呼你上车坐坐",
+  "options": [
+    {
+      "id": "A",
+      "text": "我去，总算遇到富婆了，终于可以展现魅力了",
+      "requirements": [
+        {
+          "target": "stat:charm",
+          "op": ">=",
+          "value": 20
+        }
+      ],
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "stamina",
+          "delta": -10
+        },
+        {
+          "type": "addHealth",
+          "delta": -10
+        },
+        {
+          "type": "addCoins",
+          "delta": 50
+        },
+        {
+          "type": "setFlag",
+          "key": "sold.18",
+          "value": true
+        }
+      ],
+      "failureEffects": [
+        {
+          "type": "addCoins",
+          "delta": 10
+        }
+      ],
+      "successText": "你上了车，结识了小丽，这天夜里，你才真正算是长大了，你体会到了什么叫如狼似虎，第二天走出酒店时双腿还在发颤，兜里有一张温热的金钞，这是你的劳动所得，以及一张名片，希望你以后常联系她",
+      "failureText": "你在车外扭动着不协调的身姿，妇人摇了摇头，洒出一把金币和一张名片就开走了，名片上写着[小丽]和联系方式",
+      "previewText": "成功：体能-10，生命-10，金币+50；失败：金币+10"
+    },
+    {
+      "id": "B",
+      "text": "魅力有个毛用，我直接展示一波肌肉",
+      "requirements": [
+        {
+          "target": "stat:stamina",
+          "op": ">=",
+          "value": 20
+        }
+      ],
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "stamina",
+          "delta": -10
+        },
+        {
+          "type": "addHealth",
+          "delta": -10
+        },
+        {
+          "type": "addCoins",
+          "delta": 50
+        },
+        {
+          "type": "setFlag",
+          "key": "sold.18",
+          "value": true
+        }
+      ],
+      "failureEffects": [
+        {
+          "type": "addCoins",
+          "delta": 10
+        }
+      ],
+      "successText": "你上了车，结识了小丽，这天夜里，你才真正算是长大了，你体会到了什么叫如狼似虎，第二天走出酒店时双腿还在发颤，兜里有一张温热的金钞，这是你的劳动所得，以及一张名片，希望你以后常联系她",
+      "failureText": "你在车外展示着肌肉，妇人摇了摇头，小声说了声细狗，洒出一把金币和一张名片就开走了，名片上写着[小丽]和联系方式",
+      "previewText": "成功：体能-10，生命-10，金币+50；失败：金币+10"
+    },
+    {
+      "id": "C",
+      "text": "无视她",
+      "successEffects": [
+        {
+          "type": "addCoins",
+          "delta": 10
+        }
+      ],
+      "successText": "你无视了妇人的邀约，妇人摇了摇头，洒出一把金币和一张名片就开走了，车行远后，你寻思这金币也没人要，顺手拾了，名片上写着[小丽]和联系方式，但你只是看了一眼，没捡",
+      "previewText": "金币+10"
+    },
+    {
+      "id": "D",
+      "text": "年轻不知姐姐好，错把少女当成宝，我想当姐姐的狗",
+      "successEffects": [
+        {
+          "type": "triggerEnding",
+          "endingId": "degeneration"
+        }
+      ],
+      "successText": "沉沦",
+      "previewText": "结局"
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "bonds",
+  "bonds": [
+    {
+      "id": "TODO.bond.id",
+      "kind": "companion",
+      "nameRule": { "type": "template", "value": "{{surname}}家的 TODO" },
+      "description": "TODO：羁绊描述（会显示在羁绊分页）",
+      "upkeep": 10,
+      "bonuses": [{ "target": "stat:eq", "value": 10 }],
+      "unique": true,
+      "_meta": { "note": "羁绊模板：nameRule.type 可选 child / fixed / template。bonuses 只在判定阶段生效。" }
+    }
+  ]
+}
