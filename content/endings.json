@@ -41,7 +41,16 @@
       "id": "revenge",
       "title": "解脱",
       "type": "failure",
-      "text": "是非对错你已无心分辨，你只想复仇，血债血偿",
+      "text": "是非对错你已无心分辨，你只想复仇，血债血偿degeneration",
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "degeneration",
+      "title": "沉沦",
+      "type": "failure",
+      "text": "是非对错你已无心分辨，你只想沉溺在爱欲的深渊",
       "_meta": {
         "authoredBy": "user"
       }

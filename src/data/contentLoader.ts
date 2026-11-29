@@ -1,4 +1,5 @@
 import type {
+  AchievementDef,
   BondTemplate,
   ContentPack,
   DebuffTemplate,
@@ -12,6 +13,7 @@ import type {
 import {
   type Issue,
   type RawContentFile,
+  validateAchievements,
   lintAuthoredContent,
   validateBondTemplates,
   validateDebuffTemplates,
@@ -34,6 +36,7 @@ export type ContentFileKind =
   | 'difficulty'
   | 'rules'
   | 'names'
+  | 'achievements'
   | 'unknown';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -45,7 +48,18 @@ export function classifyContentFile(data: unknown): ContentFileKind {
   const explicit = data.kind;
   if (typeof explicit === 'string') {
     if (
-      ['event', 'eventPack', 'endings', 'bonds', 'items', 'debuffs', 'difficulty', 'rules', 'names'].includes(
+      [
+        'event',
+        'eventPack',
+        'endings',
+        'bonds',
+        'items',
+        'debuffs',
+        'difficulty',
+        'rules',
+        'names',
+        'achievements',
+      ].includes(
         explicit,
       )
     ) {
@@ -58,6 +72,7 @@ export function classifyContentFile(data: unknown): ContentFileKind {
   if (Array.isArray(data.items)) return 'items';
   if (Array.isArray(data.debuffs)) return 'debuffs';
   if (Array.isArray(data.endings)) return 'endings';
+  if (Array.isArray(data.achievements)) return 'achievements';
   if (data.cheatCards !== undefined || data.rewindCards !== undefined) return 'difficulty';
   if (data.healthPolicy !== undefined) return 'rules';
   if (data.surnames !== undefined) return 'names';
@@ -98,6 +113,7 @@ export function buildContentPack(files: RawContentFile[], opts: { strictAuthorsh
   let healthPolicy: HealthMaxPolicy | undefined;
   let market: ContentPack['market'];
   let names: NamePools | undefined;
+  const achievements: AchievementDef[] = [];
 
   // 先收集 endings，便于后续校验 triggerEnding 指向
   for (const file of files) {
@@ -203,6 +219,12 @@ export function buildContentPack(files: RawContentFile[], opts: { strictAuthorsh
         }
         break;
       }
+      case 'achievements': {
+        issues.push(...validateAchievements(file.data, file.path));
+        const list = (file.data as { achievements?: AchievementDef[] }).achievements;
+        if (Array.isArray(list)) achievements.push(...list);
+        break;
+      }
       case 'names': {
         issues.push(...validateNamePools(file.data, file.path));
         if (isRecord(file.data)) names = file.data as unknown as NamePools;
@@ -231,6 +253,7 @@ export function buildContentPack(files: RawContentFile[], opts: { strictAuthorsh
     healthPolicy,
     market,
     names,
+    achievements: achievements.length > 0 ? achievements : undefined,
   };
 
   // 跨文件校验：彩蛋的替身事件必须存在

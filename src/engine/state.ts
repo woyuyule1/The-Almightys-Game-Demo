@@ -79,6 +79,7 @@ export function createInitialState(params: {
     },
     godCardsDisabled: false,
     debtYears: 0,
+    achievements: [],
     worldLineId: 0,
     rewindCount: 0,
     flags: {},

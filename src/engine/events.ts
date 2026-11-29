@@ -27,6 +27,14 @@ export function readAnyTarget(state: GameState, target: string): number | string
     const id = target.slice(5);
     return state.bonds.filter((bond) => bond.bondId === id).length;
   }
+  if (target.startsWith('ending:')) {
+    // 成就用：当前是否正处在某个结局
+    return state.ending?.id === target.slice(7) ? 1 : 0;
+  }
+  if (target.startsWith('event:')) {
+    // 成就用：当前摆着的这个事件
+    return state.pendingEvent?.eventId === target.slice(6) ? 1 : 0;
+  }
   return readTarget(state, target as never);
 }
 

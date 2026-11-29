@@ -705,6 +705,8 @@ export interface GameState {
   godCardsDisabled: boolean;
   /** 连续负债年数 */
   debtYears: number;
+  /** 已解锁的成就 id（跨存档继承，第一次解锁时写入） */
+  achievements: string[];
   /** 当前世界线 */
   worldLineId: number;
   rewindCount: number;
@@ -748,6 +750,33 @@ export interface MarketConfig {
   halvingOffsetYears?: number;
 }
 
+/** 成就品质：疯狂(红) / 稀有(蓝) / 史诗(紫) / 传说(金) */
+export type AchievementQuality = 'crazy' | 'rare' | 'epic' | 'legendary';
+
+export interface AchievementDef {
+  id: string;
+  name: string;
+  quality: AchievementQuality;
+  description: string;
+  /** 条件全部满足即解锁（只在「第一次」时写入） */
+  condition: Condition[];
+  _meta?: Record<string, unknown>;
+}
+
+export interface AchievementView {
+  id: string;
+  name: string;
+  quality: AchievementQuality;
+  description: string;
+  unlocked: boolean;
+}
+
+export interface AchievementPanel {
+  total: number;
+  unlocked: number;
+  items: AchievementView[];
+}
+
 export interface ContentPack {
   events: GameEventDef[];
   endings: EndingConfig;
@@ -762,6 +791,8 @@ export interface ContentPack {
   /** 行情日历（减半年节奏），缺省 4 年一次 */
   market?: MarketConfig;
   names?: NamePools;
+  /** 成就定义 */
+  achievements?: AchievementDef[];
   /** 内容版本标记（仅用于提示，不参与判定） */
   contentVersion?: string;
 }
@@ -877,6 +908,8 @@ export interface ItemView {
 }
 
 export interface GameView {
+  /** 成就面板：总数 / 已解锁 / 列表（未解锁的名字和描述都是 ？？？） */
+  achievements: AchievementPanel;
   player: PlayerIdentity;
   age: number;
   yearIndex: number;

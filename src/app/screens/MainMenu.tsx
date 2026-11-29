@@ -5,12 +5,14 @@ export function MainMenu({
   onContinue,
   onNewGame,
   onRules,
+  onAchievements,
   onExit,
 }: {
   save: SaveSummary | null;
   onContinue: () => void;
   onNewGame: () => void;
   onRules: () => void;
+  onAchievements: () => void;
   onExit: () => void;
 }) {
   return (
@@ -38,6 +40,11 @@ export function MainMenu({
         <button className="menu-btn" onClick={onRules}>
           <span className="label">游戏规则</span>
           <span className="hint">判定 / 卡牌 / 结算</span>
+        </button>
+
+        <button className="menu-btn" onClick={onAchievements}>
+          <span className="label">成就</span>
+          <span className="hint">看看你解锁了什么</span>
         </button>
 
         <button className="menu-btn" onClick={onExit}>

@@ -256,6 +256,21 @@
 
 `_meta.coinWeight` 标着该池子的金币分值，测试按它重算。
 
+## 成就（`achievements.json`）
+
+```json
+{ "kind": "achievements", "achievements": [
+  { "id": "ach.reverse", "name": "两级反转", "quality": "rare",
+    "description": "你第一次把时间倒回去了。",
+    "condition": [{ "target": "rewindCount", "op": ">=", "value": 1 }] }
+]}
+```
+
+- `quality` 只有四档：`crazy`（疯狂·红）/ `rare`（稀有·蓝）/ `epic`（史诗·紫）/ `legendary`（传说·金）。
+- `condition` 全部满足即解锁，**只解锁一次**（跨存档继承，存在 `life-engine:achievements:v1`）。
+- 条件目标除了既有那些，额外支持 `bond:<id>`、`ending:<id>`、`event:<id>`。
+- 成就页总数 = 定义条数；未解锁的名字和描述都是 `？？？`。
+
 ## 羁绊
 
 | id | 名字 | 效果 | 获取 |

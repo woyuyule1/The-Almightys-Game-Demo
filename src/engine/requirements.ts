@@ -24,6 +24,26 @@ export function resolveLuckFallback(req: Requirement): boolean {
   return req.luckFallback ?? defaultLuckFallback(req.target);
 }
 
+/** 把「迈不过去的门槛」说成人话：金币不足（需要 250，当前 30） */
+export function describeRequirementFailure(failures: RequirementCheck[]): string {
+  const first = failures[0];
+  if (!first) return '条件不满足';
+  if (first.blocked) {
+    return `${targetLabel(first.target)}判定被「${first.blockedBy}」封住了`;
+  }
+  if (first.target === 'asset:coins') {
+    return `金币不足：需要 ${first.value}，当前 ${first.actual}`;
+  }
+  // 道具/羁绊这类没有统一中文名的，直接把目标当标签
+  const raw = first.target;
+  const label = raw.startsWith('item:')
+    ? '道具'
+    : raw.startsWith('bond:')
+      ? '羁绊'
+      : raw;
+  return `${label}不满足：需要 ${first.op} ${first.value}，当前 ${first.actual}`;
+}
+
 export function compare(actual: number, op: NumericOp, value: number): boolean {
   switch (op) {
     case '>=':
@@ -154,7 +174,25 @@ export function judgeOption(
     return { ...result, checks };
   };
 
+  // 硬门槛：钱不够、东西没有这类要求，作弊卡和幸运都迈不过去
+  const hardFailures = outcomes
+    .filter((o) => !o.ok && !o.luckFallback)
+    .flatMap((o) => o.unit.checks);
+
+  // debuff 封锁属于「判定」，作弊卡照样能跳；金币/道具这类硬门槛则不行
+  const gateFailures = hardFailures.filter((check) => !check.blocked);
+
   if (opts.useCheat) {
+    if (gateFailures.length > 0) {
+      return finish({
+        success: false,
+        totalGap: 0,
+        luckSpent: 0,
+        usedCheat: false,
+        hardFailures: gateFailures,
+        reason: describeRequirementFailure(gateFailures),
+      });
+    }
     return finish({
       success: true,
       totalGap: 0,
@@ -165,10 +203,6 @@ export function judgeOption(
     });
   }
 
-  const hardFailures = outcomes
-    .filter((o) => !o.ok && !o.luckFallback)
-    .flatMap((o) => o.unit.checks);
-
   if (hardFailures.length > 0) {
     return finish({
       success: false,
@@ -176,7 +210,7 @@ export function judgeOption(
       luckSpent: 0,
       usedCheat: false,
       hardFailures,
-      reason: '存在不可用幸运抵扣的要求',
+      reason: describeRequirementFailure(hardFailures),
     });
   }
 

@@ -1,0 +1,176 @@
+{
+  "kind": "achievements",
+  "achievements": [
+    {
+      "id": "ach.reverse",
+      "name": "两级反转",
+      "quality": "rare",
+      "description": "你第一次把时间倒回去了。但你依然需要做出那个苦涩的抉择",
+      "condition": [
+        {
+          "target": "rewindCount",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "稀有：第一次使用回溯卡。"
+      }
+    },
+    {
+      "id": "ach.tutorialclear",
+      "name": "北极熊都能学会",
+      "quality": "rare",
+      "description": "下次还填非常简单",
+      "condition": [
+        {
+          "target": "ending:tutorial_clear",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "ach.wings",
+      "name": "你们都是我的翅膀",
+      "quality": "epic",
+      "description": "小孩子才做选择，我全都要",
+      "condition": [
+        {
+          "target": "bond:bond.xiaoqing",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "target": "bond:bond.xiaoli",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "史诗：同时拥有羁绊·小青与羁绊·小丽。描述待作者补。"
+      }
+    },
+    {
+      "id": "ach.saymyname",
+      "name": "say my name",
+      "quality": "epic",
+      "description": "这行不问你从哪来，只问你敢不敢报出那个名字。你把那三个字说出口的时候，对面的人往椅背上靠了靠，第一次正眼看你。",
+      "condition": [
+        {
+          "target": "item:job_cook",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "史诗：第一次拥有《贩冰冰的自我修养》（item id = job_cook）。god_killer"
+      }
+    },
+    {
+      "id": "ach.Deicide",
+      "name": "有话好好说",
+      "quality": "epic",
+      "description": "你确定要这么做吗？我的朋友，上帝一直是个好上帝，真的",
+      "condition": [
+        {
+          "target": "item:god_killer",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+
+    {
+      "id": "ach.doctor",
+      "name": "博士！",
+      "quality": "legendary",
+      "description": "你成为了尊贵的博士生",
+      "condition": [
+        {
+          "target": "event:common.university.age31",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "ach.meeting",
+      "name": "千千万万次遇见",
+      "quality": "legendary",
+      "description": "你遍历了一千四百万种未来的时间线，这是唯一一条可以让小青活下来的",
+      "condition": [
+        {
+          "target": "event:worldline99.beggar.age8",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user",
+        "note": "传说：第一次进入 worldline99.beggar.age8 的事件。"
+      }
+    },
+    {
+      "id": "ach.fakeperson",
+      "name": "监测到伪人信号",
+      "quality": "crazy",
+      "description": "「我受惊了，像个人类一样」",
+      "condition": [
+        {
+          "target": "ending:fake_person",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "ach.unnamable",
+      "name": "不可名状",
+      "quality": "crazy",
+      "description": "你看清了不该看清的东西，然后你的世界碎掉了。",
+      "condition": [
+        {
+          "target": "ending:delirium",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "疯狂：第一次达成癫狂结局。"
+      }
+    },
+    {
+      "id": "ach.degeneration",
+      "name": "爱欲深渊",
+      "quality": "crazy",
+      "description": "「姐姐会好好疼爱你的」",
+      "condition": [
+        {
+          "target": "ending:degeneration",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    }
+  ]
+}

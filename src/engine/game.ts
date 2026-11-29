@@ -25,12 +25,13 @@ import {
   grantAutoBonds,
   itemPrice,
 } from './collection';
+import { achievementPanel, checkAchievements } from './achievements';
 import { resolveEndingId } from './effects';
 import { evalCondition, readAnyTarget, resolveEventFor } from './events';
 import { computeForesight, foresightMap } from './foresight';
 import { FOG_TEXT, fogHideCount, pickFogIndexes } from './fog';
 import { countHalvingsBetween, ensureMarketForItem, settleMarket } from './market';
-import { judgeOption } from './requirements';
+import { describeRequirementFailure, judgeOption } from './requirements';
 import {
   ensureWorldLine,
   forkWorldLine,
@@ -193,6 +194,24 @@ export function optionStatus(
   const judgement = judgeOption(state, option, { useCheat, tempBonus });
   if (judgement.success) {
     return { selectable: true, checks: judgement.checks, judgement };
+  }
+  // 金币不够这类硬门槛：直接禁用，并说清楚差多少（作弊卡也救不了）
+  const gateFailures = judgement.hardFailures.filter((check) => !check.blocked);
+  if (gateFailures.length > 0) {
+    return {
+      selectable: false,
+      reason: option.failedReason ?? describeRequirementFailure(gateFailures),
+      checks: judgement.checks,
+      judgement,
+    };
+  }
+  if (false) {
+    return {
+      selectable: false,
+      reason: judgement.reason,
+      checks: judgement.checks,
+      judgement,
+    };
   }
   if (option.allowFailure === false) {
     return {
@@ -429,6 +448,8 @@ export function selectOption(
     advanceAllowed,
     };
   }
+
+  checkAchievements(draft, content);
 
   pushHistory(draft, {
     kind: 'choice',
@@ -784,6 +805,7 @@ export function advanceYear(state: GameState, content: ContentPack): GameState {
   if (draft.ending) {
     draft.pendingEvent = null;
     draft.foresight = null;
+    checkAchievements(draft, content);
     return draft;
   }
 
@@ -792,6 +814,7 @@ export function advanceYear(state: GameState, content: ContentPack): GameState {
   draft.foresight = computeForesight(draft, instance, content);
   writeSnapshot(draft);
   enterEasterEggIfReady(draft);
+  checkAchievements(draft, content);
   return draft;
 }
 
@@ -854,6 +877,7 @@ export function useRewind(state: GameState, content: ContentPack): GameState {
         : `回溯并切到世界线 ${displayLineOf(draft, targetWorldLineId)}（原 ${displayLineOf(draft, worldLineFrom)}）`,
   });
 
+  checkAchievements(draft, content);
   return draft;
 }
 
@@ -931,6 +955,7 @@ export function getView(state: GameState, content: ContentPack, opts: ViewOption
   });
 
   return {
+    achievements: achievementPanel(state, content),
     player: state.player,
     age: state.age,
     yearIndex: state.yearIndex,

@@ -1617,3 +1617,111 @@ button {
   background: #eef2ff;
   color: #4b5aa8;
 }
+
+/* ------------------------------------------------------------------ */
+/* 成就                                                                */
+/* ------------------------------------------------------------------ */
+
+/* 四档品质色：疯狂(红) 稀有(蓝) 史诗(紫) 传说(金) */
+.q-crazy { --ach: #e02424; --ach-bg: #fdecec; --ach-border: #f5b5b5; }
+.q-rare { --ach: #2563eb; --ach-bg: #eaf0fe; --ach-border: #b9cdf8; }
+.q-epic { --ach: #7c3aed; --ach-bg: #f1eafe; --ach-border: #d3bdf8; }
+.q-legendary { --ach: #c2872a; --ach-bg: #fdf6e3; --ach-border: #ecd28a; }
+
+.toast-stack {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(420px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.ach-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--ach-border, #ddd);
+  background: var(--ach-bg, #fff);
+  box-shadow: 0 10px 24px rgba(24, 20, 46, 0.14);
+  font-size: 13.5px;
+  animation: ach-in 0.28s ease-out;
+  cursor: pointer;
+}
+
+@keyframes ach-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ach-toast-title { color: #4a4756; }
+.ach-toast-name { font-weight: 700; color: var(--ach, #333); }
+.ach-toast .badge { margin-left: auto; }
+
+.ach-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ach-progress-bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: #ece9f5;
+  overflow: hidden;
+}
+.ach-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7c3aed, #c2872a);
+}
+.ach-progress-text { font-size: 12px; color: #6b6880; white-space: nowrap; }
+
+.ach-list { display: flex; flex-direction: column; gap: 10px; }
+
+.ach-card {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--ach-border, #e4e1ee);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ach-card.locked {
+  background: #f4f3f8;
+  border-color: #e6e4ee;
+}
+.ach-main { display: flex; align-items: center; gap: 8px; }
+.ach-name {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ach, #1b1a22);
+}
+.ach-card.locked .ach-name { color: #a8a5b6; }
+.ach-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #6b6880;
+}
+.ach-card.locked .ach-desc { color: #b4b1c1; }
+/* 未解锁：品质徽章也一起灰掉，别提前泄露稀有度 */
+.ach-card.locked .badge {
+  color: #a8a5b6;
+  background: #ecebf2;
+  border-color: #e0deea;
+}
+
+.badge.q-crazy { color: var(--ach); background: var(--ach-bg); border-color: var(--ach-border); }
+.badge.q-rare { color: var(--ach); background: var(--ach-bg); border-color: var(--ach-border); }
+.badge.q-epic { color: var(--ach); background: var(--ach-bg); border-color: var(--ach-border); }
+.badge.q-legendary { color: var(--ach); background: var(--ach-bg); border-color: var(--ach-border); }

@@ -13,7 +13,20 @@ import { GameScreen } from './screens/GameScreen';
 import { MainMenu } from './screens/MainMenu';
 import { NameEntry } from './screens/NameEntry';
 import { RulesScreen } from './screens/RulesScreen';
-import { loadLastName, loadSaveRaw, readSave, saveLastName, writeSave } from './storage';
+import { AchievementsScreen } from './screens/AchievementsScreen';
+import { qualityLabel } from './components/achievementQuality';
+import { achievementPanel } from '../engine/achievements';
+import {
+  loadAchievements,
+  loadLastName,
+  loadSaveRaw,
+  mergeAchievements,
+  readSave,
+  saveAchievements,
+  saveLastName,
+  writeSave,
+} from './storage';
+import type { AchievementQuality } from '../engine/types';
 
 export default function App() {
   const { pack, issues } = contentBundle;
@@ -29,6 +42,8 @@ export default function App() {
   const [saveRaw, setSaveRaw] = useState<string | null>(() => loadSaveRaw());
   // 教学关：独立的一局，不写入正式存档
   const [tutorial, setTutorial] = useState(false);
+  // 成就解锁提示：{key, name, quality}
+  const [toasts, setToasts] = useState<{ key: number; name: string; quality: AchievementQuality }[]>([]);
 
   const saveSummary = useMemo(() => readSaveSummary(saveRaw), [saveRaw]);
   const lastName = useMemo(() => loadLastName(), []);
@@ -39,7 +54,32 @@ export default function App() {
     [state, pack, cheatActive],
   );
 
+  // 成就提示 4 秒后自动消失
+  useEffect(() => {
+    if (toasts.length === 0) return;
+    const timer = window.setTimeout(() => setToasts((list) => list.slice(1)), 4000);
+    return () => window.clearTimeout(timer);
+  }, [toasts]);
+
   const commit = (next: GameState, persist = !tutorial) => {
+    // 成就：把这次新解锁的弹出来，并写进全局存档
+    const before = new Set(state?.achievements ?? []);
+    const unlocked = (next.achievements ?? []).filter((id) => !before.has(id));
+    if (unlocked.length > 0) {
+      const defs = pack.achievements ?? [];
+      setToasts((list) => [
+        ...list,
+        ...unlocked.map((id) => {
+          const def = defs.find((item) => item.id === id);
+          return {
+            key: Date.now() + Math.random(),
+            name: def?.name ?? id,
+            quality: def?.quality ?? 'rare',
+          };
+        }),
+      ]);
+    }
+    saveAchievements(next.achievements ?? []);
     setState(next);
     setCheatActive(false);
     if (persist) {
@@ -56,7 +96,7 @@ export default function App() {
       seed: (Date.now() ^ (player.fullName.length << 16)) >>> 0 || 1,
     });
     setTutorial(false);
-    commit(next, true);
+    commit(mergeAchievements(next), true);
     setTab('story');
     setExpandedItemId(null);
     setItemMessage(null);
@@ -87,7 +127,7 @@ export default function App() {
       return;
     }
     setTutorial(false);
-    setState(saved);
+    setState(mergeAchievements(saved));
     setCheatActive(false);
     setTab('story');
     setExpandedItemId(null);
@@ -263,7 +303,15 @@ export default function App() {
           onContinue={handleContinue}
           onNewGame={() => setScreen('naming')}
           onRules={() => setScreen('rules')}
+          onAchievements={() => setScreen('achievements')}
           onExit={handleExit}
+        />
+      ) : null}
+
+      {screen === 'achievements' ? (
+        <AchievementsScreen
+          {...achievementPanel(state?.achievements ?? loadAchievements(), pack)}
+          onBack={() => setScreen('menu')}
         />
       ) : null}
 
@@ -316,6 +364,23 @@ export default function App() {
               返回主菜单
             </button>
           </div>
+        </div>
+      ) : null}
+
+      {toasts.length > 0 ? (
+        <div className="toast-stack">
+          {toasts.map((toast) => (
+            <div
+              key={toast.key}
+              className={`ach-toast q-${toast.quality}`}
+              onClick={() => setToasts((list) => list.filter((item) => item.key !== toast.key))}
+            >
+              <span className="ach-toast-title">你已达成[</span>
+              <span className={`ach-toast-name q-${toast.quality}`}>{toast.name}</span>
+              <span className="ach-toast-title">]</span>
+              <span className={`badge q-${toast.quality}`}>{qualityLabel(toast.quality)}</span>
+            </div>
+          ))}
         </div>
       ) : null}
 

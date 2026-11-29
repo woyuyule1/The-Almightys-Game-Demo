@@ -126,6 +126,18 @@ export function validateTarget(
     }
     return issues;
   }
+  if (target.startsWith('ending:')) {
+    if (target.length <= 7) {
+      issues.push(issue('error', path, 'target.endingKey', 'ending 目标缺少 id'));
+    }
+    return issues;
+  }
+  if (target.startsWith('event:')) {
+    if (target.length <= 6) {
+      issues.push(issue('error', path, 'target.eventKey', 'event 目标缺少 id'));
+    }
+    return issues;
+  }
   const allowed = [
     'luck',
     'spiritSight',
@@ -656,6 +668,48 @@ export function validateBonusList(raw: unknown, path: string): Issue[] {
     }
     if (!isNumber(item.value)) {
       issues.push(issue('error', `${path}[${i}].value`, 'bonus.value', 'value 必须是数字'));
+    }
+  });
+  return issues;
+}
+
+const ACHIEVEMENT_QUALITIES = ['crazy', 'rare', 'epic', 'legendary'];
+
+export function validateAchievements(raw: unknown, path: string): Issue[] {
+  const issues: Issue[] = [];
+  if (!isRecord(raw) || !Array.isArray(raw.achievements)) {
+    return [issue('error', path, 'achievements.list', '成就文件缺少 achievements 数组')];
+  }
+  const ids = new Set<string>();
+  raw.achievements.forEach((entry, index) => {
+    const p = `${path}.achievements[${index}]`;
+    if (!isRecord(entry)) {
+      issues.push(issue('error', p, 'achievement.shape', '成就必须是对象'));
+      return;
+    }
+    const id = entry.id;
+    if (typeof id !== 'string' || id.trim() === '') {
+      issues.push(issue('error', `${p}.id`, 'achievement.id', '成就缺少 id'));
+    } else if (ids.has(id)) {
+      issues.push(issue('error', `${p}.id`, 'achievement.idDuplicate', `成就 id 重复: ${id}`));
+    } else {
+      ids.add(id);
+    }
+    if (typeof entry.name !== 'string' || entry.name.trim() === '') {
+      issues.push(issue('error', `${p}.name`, 'achievement.name', '成就缺少名字'));
+    }
+    if (!ACHIEVEMENT_QUALITIES.includes(String(entry.quality))) {
+      issues.push(
+        issue('error', `${p}.quality`, 'achievement.quality', '品质只能是 crazy / rare / epic / legendary'),
+      );
+    }
+    if (entry.description !== undefined && typeof entry.description !== 'string') {
+      issues.push(issue('error', `${p}.description`, 'achievement.description', '描述必须是字符串'));
+    }
+    if (!Array.isArray(entry.condition) || entry.condition.length === 0) {
+      issues.push(issue('error', `${p}.condition`, 'achievement.condition', '成就缺少解锁条件'));
+    } else {
+      entry.condition.forEach((cond, i) => issues.push(...validateCondition(cond, `${p}.condition[${i}]`)));
     }
   });
   return issues;

@@ -99,7 +99,7 @@ describe('17. debuff（负面状态）', () => {
     expect(judgement.checks[0].blocked).toBe(true);
     expect(judgement.checks[0].blockedBy).toBe('风寒');
     expect(judgement.checks[0].luckFallback).toBe(false);
-    expect(judgement.reason).toContain('不可用幸运抵扣');
+    expect(judgement.reason).toContain('封住了');
   });
 
   it('幸运再多也不能兜底被 debuff 封锁的判定', () => {
