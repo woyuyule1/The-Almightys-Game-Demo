@@ -5,6 +5,7 @@ import { advanceYear, getView, selectOption, startGame, useRewind } from '../eng
 import { toggleBondActive } from '../engine/bondActions';
 import { buyItem, sellItem, unlockMysteryItem, upgradeItem, useItem } from '../engine/itemActions';
 import { readSaveSummary } from '../engine/save';
+import { contentHealthPolicy } from '../engine/state';
 import type { GameState, PlayerIdentity } from '../engine/types';
 import { resolveBackAction, type Screen } from './backAction';
 import { ResultSheet } from './components/ResultSheet';
@@ -127,7 +128,8 @@ export default function App() {
       return;
     }
     setTutorial(false);
-    setState(mergeAchievements(saved));
+    // 生命曲线这类「规则」以当前内容为准，别被老存档里带过来的旧策略压住
+    setState(mergeAchievements({ ...saved, healthPolicy: contentHealthPolicy(pack) }));
     setCheatActive(false);
     setTab('story');
     setExpandedItemId(null);

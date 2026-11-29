@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { advanceYear, startGame } from '../game';
 import { applyHealthMaxWave } from '../game';
 import { basePack, TEST_PLAYER } from '../testing/fixtures';
+import { loadRealContentPack } from '../testing/realContent';
+import { contentHealthPolicy } from '../state';
 
 describe('1. 初始状态', () => {
   const pack = basePack();
@@ -110,5 +112,27 @@ describe('2. 生命上限年龄规则', () => {
     expect(state.health.current).toBe(0);
     expect(state.ending?.kind).toBe('ageHundred');
     expect(state.ending?.id).toBe('end_100');
+  });
+});
+
+describe('2b. 真实内容包的生命曲线（回归：内容里的 rules.json 会盖掉默认策略）', () => {
+  const real = loadRealContentPack();
+
+  it('5 / 10 岁：上限 +5，当前生命也 +5', () => {
+    let state = startGame(real, { player: TEST_PLAYER, seed: 9, difficulty: { cheatCards: 0, rewindCards: 0 } });
+    state.stats.fq = 1000;
+    while (state.age < 5 && !state.ending) state = advanceYear(state, real);
+    const at5 = state.health;
+    expect(at5.max).toBe(15);
+    expect(at5.current).toBe(Math.min(15, 5 + 5));
+
+    while (state.age < 10 && !state.ending) state = advanceYear(state, real);
+    expect(state.health.max).toBe(20);
+  });
+
+  it('内容包的策略就是「涨上限时同步回血」', () => {
+    const policy = contentHealthPolicy(real);
+    expect(policy.applyToCurrentOnIncrease).toBe(true);
+    expect(policy.clampCurrentOnDecrease).toBe(true);
   });
 });

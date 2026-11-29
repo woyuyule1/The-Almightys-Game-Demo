@@ -1,21 +1,21 @@
 # content/ — 内容目录（剧情与数值都在这里）
 
-引擎不含任何剧情。你在这里加 JSON，游戏就多一段内容；删掉这里的事件，游戏会显示「内容未配置：请填写 event id」。
+可以自己添加剧情。你在这里加 JSON，游戏就多一段内容；删掉这里的事件，游戏会显示「内容未配置：请填写 event id」。
 
 ## 文件类型
 
 加载器按文件名无关的特征识别文件（也可以显式写 `"kind"`）：
 
-| 特征 | 类型 | 说明 |
-| --- | --- | --- |
-| 顶层有 `options` 数组，或 `"kind": "event"` | 单个事件 | 一个文件一个事件 |
-| 顶层有 `events` 数组，或 `"kind": "eventPack"` | 事件包 | 一个文件多个事件 |
-| 顶层有 `endings` 数组 | 结局配置 | 文案 + id 映射 |
-| 顶层有 `cheatCards` / `rewindCards` | 难度配置 | 卡牌数量 |
-| 顶层有 `healthPolicy` | 规则配置 | 生命上限策略 |
-| 顶层有 `surnames` | 姓名素材 | 随机姓名池 |
-| 顶层有 `bonds` 数组 | 羁绊模板 | 孩子 / 伙伴，判定临时加成 + 每年开销 |
-| 顶层有 `items` 数组 | 道具模板 | 藏品分页里的道具 |
+| 特征                                           | 类型     | 说明                                 |
+| ---------------------------------------------- | -------- | ------------------------------------ |
+| 顶层有 `options` 数组，或 `"kind": "event"`    | 单个事件 | 一个文件一个事件                     |
+| 顶层有 `events` 数组，或 `"kind": "eventPack"` | 事件包   | 一个文件多个事件                     |
+| 顶层有 `endings` 数组                          | 结局配置 | 文案 + id 映射                       |
+| 顶层有 `cheatCards` / `rewindCards`            | 难度配置 | 卡牌数量                             |
+| 顶层有 `healthPolicy`                          | 规则配置 | 生命上限策略                         |
+| 顶层有 `surnames`                              | 姓名素材 | 随机姓名池                           |
+| 顶层有 `bonds` 数组                            | 羁绊模板 | 孩子 / 伙伴，判定临时加成 + 每年开销 |
+| 顶层有 `items` 数组                            | 道具模板 | 藏品分页里的道具                     |
 
 `_templates/` 目录与 `*.template.json` 不参与加载，可以放心放模板。
 
@@ -26,15 +26,15 @@
   "kind": "event",
   "id": "general.school.first-day",
   "title": "开学第一天",
-  "yearRange": [7, 7],       // 或 [6, 12] 这样的区间
-  "weight": 2,                // 同池内权重越大越容易抽到
+  "yearRange": [7, 7], // 或 [6, 12] 这样的区间
+  "weight": 2, // 同池内权重越大越容易抽到
   "text": "TODO：正文",
   "options": [
     { "id": "A", "text": "TODO 选项 A", "successEffects": [] },
     { "id": "B", "text": "TODO 选项 B", "successEffects": [] },
     { "id": "C", "text": "TODO 选项 C", "successEffects": [] },
-    { "id": "D", "text": "TODO 选项 D", "successEffects": [] }
-  ]
+    { "id": "D", "text": "TODO 选项 D", "successEffects": [] },
+  ],
 }
 ```
 
@@ -47,12 +47,14 @@
   "kind": "event",
   "id": "special.beggar.age10",
   "title": "雨天",
-  "year": 10,                                   // 精确年龄，优先级高于通用池
+  "year": 10, // 精确年龄，优先级高于通用池
   "priority": 100,
   "conditions": [{ "target": "flag:origin", "op": "==", "value": "beggar" }],
   "worldLineConditions": { "worldLineId": 0, "minRewindCount": 0 },
   "text": "TODO：正文",
-  "options": [ /* 4 个 */ ]
+  "options": [
+    /* 4 个 */
+  ],
 }
 ```
 
@@ -129,7 +131,9 @@
   "priority": 1000,
   "worldLineConditions": { "worldLineId": 1, "minRewindCount": 1 },
   "text": "TODO：世界线 1 的专属文案",
-  "options": [ /* 4 个 */ ]
+  "options": [
+    /* 4 个 */
+  ],
 }
 ```
 
@@ -160,12 +164,12 @@
     {
       "id": "child.boy",
       "kind": "child",
-      "nameRule": { "type": "child" },              // 李四 -> 李小四
+      "nameRule": { "type": "child" }, // 李四 -> 李小四
       "description": "你的孩子。焦虑判定时临时 +20，每年消耗 10 金币。",
       "upkeep": 10,
-      "bonuses": [{ "target": "stat:anxiety", "value": 20 }]
-    }
-  ]
+      "bonuses": [{ "target": "stat:anxiety", "value": 20 }],
+    },
+  ],
 }
 ```
 
@@ -188,7 +192,11 @@
       "unique": true,
       "sellable": false,
       "passive": [{ "target": "all", "value": 5 }],
-      "active": { "id": "cure", "label": "使用（治愈一切疾病）", "effects": [{ "type": "cureAll" }] }
+      "active": {
+        "id": "cure",
+        "label": "使用（治愈一切疾病）",
+        "effects": [{ "type": "cureAll" }],
+      },
     },
     {
       "id": "bitcoin",
@@ -197,9 +205,14 @@
       "stackable": true,
       "maxStack": 99,
       "sellable": true,
-      "price": { "type": "yearWave", "base": 1000, "amplitude": 800, "periodYears": 8 }
-    }
-  ]
+      "price": {
+        "type": "yearWave",
+        "base": 1000,
+        "amplitude": 800,
+        "periodYears": 8,
+      },
+    },
+  ],
 }
 ```
 
@@ -230,9 +243,9 @@
       "name": "风寒",
       "description": "持续期间，需要体能判定的场合必定失败。",
       "defaultDurationYears": 3,
-      "rules": [{ "type": "autoFail", "target": "stat:stamina" }]
-    }
-  ]
+      "rules": [{ "type": "autoFail", "target": "stat:stamina" }],
+    },
+  ],
 }
 ```
 
@@ -246,24 +259,31 @@
 
 三个 `eventPack`，都是一年随机抽一个，权重都是 10：
 
-| 文件 | 年龄 | 数量 | 总收益分布 | 金币分值 |
-| --- | --- | --- | --- | --- |
-| `generic.school.json` | 7-12 | 8 | 0×5、5×3 | 1 点 = 2 分 |
-| `generic.middle.json` | 13-15 | 7 | 0×3、5×3、10×1 | 1 点 = 1 分（通货膨胀） |
-| `generic.high.json` | 16-18 | 7 | 0×2、-5×1、5×2、10×2 | 1 点 = 1 分（通货膨胀） |
-| `generic.adult.json` | 20-30 | 20 | 见 `_meta` | 1 点 = 1 分 |
-| `generic.prime.json` | 30-40 | 20 | 0×2、5×3、10×5、15×4、-5×6 | **1 点 = 0.5 分**（壮年通胀） |
+| 文件                  | 年龄  | 数量 | 总收益分布                 | 金币分值                      |
+| --------------------- | ----- | ---- | -------------------------- | ----------------------------- |
+| `generic.school.json` | 7-12  | 8    | 0×5、5×3                   | 1 点 = 2 分                   |
+| `generic.middle.json` | 13-15 | 7    | 0×3、5×3、10×1             | 1 点 = 1 分（通货膨胀）       |
+| `generic.high.json`   | 16-18 | 7    | 0×2、-5×1、5×2、10×2       | 1 点 = 1 分（通货膨胀）       |
+| `generic.adult.json`  | 20-30 | 20   | 见 `_meta`                 | 1 点 = 1 分                   |
+| `generic.prime.json`  | 30-40 | 20   | 0×2、5×3、10×5、15×4、-5×6 | **1 点 = 0.5 分**（壮年通胀） |
 
 `_meta.coinWeight` 标着该池子的金币分值，测试按它重算。
 
 ## 成就（`achievements.json`）
 
 ```json
-{ "kind": "achievements", "achievements": [
-  { "id": "ach.reverse", "name": "两级反转", "quality": "rare",
-    "description": "你第一次把时间倒回去了。",
-    "condition": [{ "target": "rewindCount", "op": ">=", "value": 1 }] }
-]}
+{
+  "kind": "achievements",
+  "achievements": [
+    {
+      "id": "ach.reverse",
+      "name": "两级反转",
+      "quality": "rare",
+      "description": "你第一次把时间倒回去了。",
+      "condition": [{ "target": "rewindCount", "op": ">=", "value": 1 }]
+    }
+  ]
+}
 ```
 
 - `quality` 只有四档：`crazy`（疯狂·红）/ `rare`（稀有·蓝）/ `epic`（史诗·紫）/ `legendary`（传说·金）。
@@ -273,16 +293,16 @@
 
 ## 羁绊
 
-| id | 名字 | 效果 | 获取 |
-| --- | --- | --- | --- |
-| `child.boy` | 孩子 | 焦虑判定 +20（激活后），每年 10 金币生活费 | 事件 |
-| `bond.mother` | 小青 | 每年 +1 金币（卖废品，激活后） | 序章 A；7 岁 D 移除 |
-| `bond.xiaoqing` | 小青 | 情商判定 +20、每年 +10 金币（激活后） | 待接 |
-| `bond.merchant` | 流浪商人 | 每年收入 = 年龄（激活后） | 商人彩蛋分支 |
-| `child.boy` | 张小三（姓+小+名） | 判定时智商 +10、焦虑 +10；生活费 10 | 33 岁 A |
-| `child.girl` | 小小青（固定） | 判定时情商 +10、焦虑 +10；生活费 10 | 33 岁 B |
-| `bond.nezha` | 那吒俱伐罗（固定） | 判定时六维各 +5；生活费 50 | 33 岁 D → 肉球 3 年后破开 |
-| `god` | 上帝 | 跳过本次判定（激活后，每年重开） | 教学关 |
+| id              | 名字               | 效果                                       | 获取                      |
+| --------------- | ------------------ | ------------------------------------------ | ------------------------- |
+| `child.boy`     | 孩子               | 焦虑判定 +20（激活后），每年 10 金币生活费 | 事件                      |
+| `bond.mother`   | 小青               | 每年 +1 金币（卖废品，激活后）             | 序章 A；7 岁 D 移除       |
+| `bond.xiaoqing` | 小青               | 情商判定 +20、每年 +10 金币（激活后）      | 待接                      |
+| `bond.merchant` | 流浪商人           | 每年收入 = 年龄（激活后）                  | 商人彩蛋分支              |
+| `child.boy`     | 张小三（姓+小+名） | 判定时智商 +10、焦虑 +10；生活费 10        | 33 岁 A                   |
+| `child.girl`    | 小小青（固定）     | 判定时情商 +10、焦虑 +10；生活费 10        | 33 岁 B                   |
+| `bond.nezha`    | 那吒俱伐罗（固定） | 判定时六维各 +5；生活费 50                 | 33 岁 D → 肉球 3 年后破开 |
+| `god`           | 上帝               | 跳过本次判定（激活后，每年重开）           | 教学关                    |
 
 所有羁绊效果都要**手动激活**才生效；生活费不激活也要付。
 
@@ -309,13 +329,13 @@
 
 **收益口径**（`_meta.totalGain` 标 0 或 5）：
 
-| 项 | 每点分值 |
-| --- | --- |
-| 生命、智商、情商、体能、魅力 | ±1 |
-| 焦虑 | 反号，±0.5（降压 +0.5，升压 -0.5） |
-| 生命上限、幸运、灵视 | ±2 |
-| 财商 | ±4 |
-| 金币 | 小学 ±2；初中 / 高中 ±1 |
+| 项                           | 每点分值                           |
+| ---------------------------- | ---------------------------------- |
+| 生命、智商、情商、体能、魅力 | ±1                                 |
+| 焦虑                         | 反号，±0.5（降压 +0.5，升压 -0.5） |
+| 生命上限、幸运、灵视         | ±2                                 |
+| 财商                         | ±4                                 |
+| 金币                         | 小学 ±2；初中 / 高中 ±1            |
 
 - 所有数值都是 **5 的倍数**，所以焦虑只能写 ±10 / ±20（5 点只有 2.5 分，凑不出整数）；
 - 财商 ±5 就是 ±20 分，这种 0/5 分的小事件里放不进去，通用池一律不写财商；
@@ -374,11 +394,11 @@
   "mapping": {
     "statMax": "id_六维到100",
     "statMin": "id_六维到负100",
-    "byStat": { "iq": { "max": "id_智商爆表" } },   // 可选：单维覆盖
+    "byStat": { "iq": { "max": "id_智商爆表" } }, // 可选：单维覆盖
     "healthZero": "id_死亡",
     "ageHundred": "id_百岁",
-    "debtPrison": "id_负债入狱"
-  }
+    "debtPrison": "id_负债入狱",
+  },
 }
 ```
 

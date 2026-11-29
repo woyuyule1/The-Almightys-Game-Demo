@@ -6,7 +6,7 @@
     "youngDelta": 5,
     "oldDelta": -5,
     "floor": 0,
-    "applyToCurrentOnIncrease": false,
+    "applyToCurrentOnIncrease": true,
     "clampCurrentOnDecrease": true
   },
   "_meta": {
