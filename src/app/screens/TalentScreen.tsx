@@ -51,9 +51,7 @@ export function TalentScreen({
         </button>
         <h2>天赋</h2>
         <QualitySwitch on={categorized} onToggle={() => setCategorized((value) => !value)} />
-        <span className="badge" style={{ marginLeft: 8 }}>
-          天赋点 {points}
-        </span>
+        <span className="badge">天赋点 {points}</span>
       </div>
 
       <div className="talent-bar">

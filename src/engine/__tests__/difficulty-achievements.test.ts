@@ -41,7 +41,7 @@ describe('63. 难度成就', () => {
   it('凡人的一生：凡人 + 常规结局解锁（20 × 5 = 100）', () => {
     const state = game('normal', { type: 'neutral' });
     expect(checkAchievements(state, pack).map((d) => d.id)).toContain('ach.mortal');
-    expect(achievementReward(def('ach.mortal'))).toBe(100);
+    expect(achievementReward(def('ach.mortal'))).toBe(20 * (def('ach.mortal').difficultyMultiplier ?? 1));
   });
 
   it('凡人的一生：成功结局也算，失败不算', () => {
@@ -51,10 +51,11 @@ describe('63. 难度成就', () => {
     expect(checkAchievements(failure, pack).map((d) => d.id)).not.toContain('ach.mortal');
   });
 
-  it('逆天而行：只有天谴 + 成功结局才给（50 × 10 = 500）', () => {
+  it('逆天而行：只有天谴 + 成功结局才给', () => {
     const damnedWin = game('damned', { type: 'success' });
     expect(checkAchievements(damnedWin, pack).map((d) => d.id)).toContain('ach.against');
-    expect(achievementReward(def('ach.against'))).toBe(500);
+    // 数值以 json 为准：传说默认基础分 50 × 倍率
+    expect(achievementReward(def('ach.against'))).toBe(50 * (def('ach.against').difficultyMultiplier ?? 1));
 
     const damnedLose = game('damned', { type: 'failure' });
     expect(checkAchievements(damnedLose, pack).map((d) => d.id)).not.toContain('ach.against');

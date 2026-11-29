@@ -318,7 +318,7 @@
       "name": "逆天而行",
       "quality": "legendary",
       "description": "所有人都说你这一局不该活下来。你活下来了，还活得比他们好。",
-      "difficultyMultiplier": 10,
+      "difficultyMultiplier": 20,
       "condition": [
         {
           "target": "difficulty:damned",
@@ -332,8 +332,8 @@
         }
       ],
       "_meta": {
-        "authoredBy": "agent",
-        "note": "传说 ×10：第一次以天谴之人难度达成成功结局。"
+        "authoredBy": "user",
+        "note": "传说 ×20：第一次以天谴之人难度达成成功结局。"
       }
     }
   ]
