@@ -31,6 +31,11 @@ export function HistoryScreen({
             <article className="run-card" key={run.id}>
               <div className="run-head">
                 <span className="run-name">{run.name}</span>
+                {run.difficultyLabel ? (
+                  <span className={`run-diff tone-${run.difficultyTone} bg-${run.difficultyTone}`}>
+                    {run.difficultyLabel}
+                  </span>
+                ) : null}
                 <span className="run-points">+{run.points} 天赋点</span>
               </div>
               <div className="run-ending">{run.endingTitle}</div>

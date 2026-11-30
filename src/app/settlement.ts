@@ -56,6 +56,9 @@ export function describeEndingCause(state: GameState): string {
 export interface RunRecord {
   id: string;
   name: string;
+  /** 这局的开局难度：只在回顾里做彩色标识 */
+  difficultyLabel: string;
+  difficultyTone: 'green' | 'blue' | 'purple' | 'red';
   age: number;
   coins: number;
   endingTitle: string;
@@ -70,6 +73,8 @@ export function buildRunRecord(state: GameState, points: number): RunRecord {
   return {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     name: state.player.fullName,
+    difficultyLabel: state.difficulty?.label ?? '',
+    difficultyTone: state.difficulty?.tone ?? 'blue',
     age: state.age,
     coins: Math.round(state.assets.coins),
     endingTitle: ending?.title?.trim() || ending?.id || '结局',

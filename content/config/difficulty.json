@@ -11,8 +11,9 @@
       "cheatCards": 99,
       "rewindCards": 99,
       "talentMultiplier": 0,
-      "hint": "该难度下不会结算天赋点奖励",
-      "rank": 1
+      "hint": "该难度下不会结算天赋点奖励，且无法达成大多数成就",
+      "rank": 1,
+      "tone": "green"
     },
     {
       "id": "normal",
@@ -21,7 +22,8 @@
       "cheatCards": 2,
       "rewindCards": 4,
       "talentMultiplier": 1,
-      "rank": 2
+      "rank": 2,
+      "tone": "blue"
     },
     {
       "id": "hard",
@@ -30,7 +32,8 @@
       "cheatCards": 1,
       "rewindCards": 2,
       "talentMultiplier": 2,
-      "rank": 3
+      "rank": 3,
+      "tone": "purple"
     },
     {
       "id": "damned",
@@ -42,7 +45,8 @@
       "disableGodCards": true,
       "allowNegativeCards": true,
       "hint": "全程禁用神权卡；卡牌数量可以为负",
-      "rank": 4
+      "rank": 4,
+      "tone": "red"
     }
   ],
   "_meta": {

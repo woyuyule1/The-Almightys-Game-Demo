@@ -378,7 +378,9 @@ export function selectOption(
   /* 彩蛋线：界面上的效果预览沿用「本来那个选项」的结果，
      实际生效的仍是彩蛋线替身选项（比如 +100 金币），玩家看不出被换过 */
   let effectLog = outcome.log;
-  let projectedSettlement = projectSettlement(sim, content).lines;
+  const projected = projectSettlement(sim, content);
+  let projectedSettlement = projected.lines;
+  let projectedDanger = projected.danger;
   if (option !== baseOption) {
     const previewSim = cloneState(base);
     if (judgement.usedCheat) {
@@ -391,7 +393,10 @@ export function selectOption(
       : baseOption.failureEffects ?? [];
     const previewOutcome = applyEffects(previewSim, previewEffects, content);
     effectLog = previewOutcome.log;
-    projectedSettlement = projectSettlement(previewSim, content).lines;
+    const previewProjected = projectSettlement(previewSim, content);
+    projectedSettlement = previewProjected.lines;
+    // 彩蛋线的伪装预知也照「本来那个选项」算，所以这里同样是假的红字
+    projectedDanger = previewProjected.danger;
   }
 
   const worldLineEffect = effects.find((effect) => effect.type === 'enterWorldLine');
@@ -415,6 +420,7 @@ export function selectOption(
     notices,
     resultText,
     projectedSettlement,
+    projectedDanger,
     projected: true,
     // 只有脚本结局会立即生效；六维/生命边界结局要等进入下一年结算
     endingId: scriptedEnding ? endingId : null,
@@ -497,12 +503,23 @@ export function selectOption(
 /* 年度结算                                                            */
 /* ------------------------------------------------------------------ */
 
+/** 结算后会不会死 / 进监狱 */
+export interface SettlementDanger {
+  kind: 'death' | 'debt';
+  text: string;
+  /** 结算明细里要标红的那一行（找不到就不标，只显示提醒） */
+  lineIndex?: number;
+}
+
 export interface SettlementResult {
   fq: number;
   livingCost: number;
   coins: number;
   debtYears: number;
+  health: number;
   lines: string[];
+  /** 预计结算后会触发结局时的提醒（没有危险则为 null） */
+  danger: SettlementDanger | null;
 }
 
 function signed(n: number): string {
@@ -674,15 +691,44 @@ export function settleYear(
     if (overflow.length > 0) lines.push(...overflow);
   }
 
+  let dangerLineIndex: number | undefined;
   if (state.assets.coins < 0) {
     state.debtYears += 1;
     lines.push(`负债：连续负债 ${state.debtYears} 年`);
+    if (state.debtYears >= DEBT_LIMIT) dangerLineIndex = lines.length - 1;
   } else {
     if (state.debtYears > 0) lines.push(`负债清零（原连续 ${state.debtYears} 年）`);
     state.debtYears = 0;
   }
 
-  return { fq, livingCost, coins: state.assets.coins, debtYears: state.debtYears, lines };
+  let danger: SettlementDanger | null = null;
+  if (state.health.current <= 0) {
+    // 生命归零那行通常是「XX：生命 -10 → 0」，从后往前找最后一条
+    let healthLine: number | undefined;
+    for (let i = lines.length - 1; i >= 0; i -= 1) {
+      if (lines[i].includes('生命')) {
+        healthLine = i;
+        break;
+      }
+    }
+    danger = { kind: 'death', text: '预知：结算后生命归零，将触发结局', lineIndex: healthLine };
+  } else if (state.debtYears >= DEBT_LIMIT) {
+    danger = {
+      kind: 'debt',
+      text: `预知：连续负债将满 ${DEBT_LIMIT} 年，将触发结局`,
+      lineIndex: dangerLineIndex,
+    };
+  }
+
+  return {
+    fq,
+    livingCost,
+    coins: state.assets.coins,
+    debtYears: state.debtYears,
+    health: state.health.current,
+    lines,
+    danger,
+  };
 }
 
 /** 预计结算摘要（不改状态），用于选择后的弹窗提示 */

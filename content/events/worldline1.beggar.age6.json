@@ -10,8 +10,8 @@
   "options": [
     {
       "id": "A",
-      "text": "试探对方(需智商≥20)",
-      "requirements": [{ "target": "stat:iq", "op": ">=", "value": 20 }],
+      "text": "试探对方(需智商≥15)",
+      "requirements": [{ "target": "stat:iq", "op": ">=", "value": 15 }],
       "successEffects": [
         { "type": "addStat", "key": "iq", "delta": 5 },
         { "type": "enterWorldLine", "worldLineId": 0 }
@@ -23,8 +23,8 @@
     },
     {
       "id": "B",
-      "text": "勒索对方(需体能≥20)",
-      "requirements": [{ "target": "stat:stamina", "op": ">=", "value": 20 }],
+      "text": "勒索对方(需体能≥15)",
+      "requirements": [{ "target": "stat:stamina", "op": ">=", "value": 15 }],
       "successEffects": [
         { "type": "addStat", "key": "iq", "delta": 5 },
         { "type": "enterWorldLine", "worldLineId": 0 }
@@ -36,10 +36,10 @@
     },
     {
       "id": "C",
-      "text": "向对方示弱(需情商≥20或魅力≥20)",
+      "text": "向对方示弱(需情商≥15或魅力≥15)",
       "requirements": [
-        { "target": "stat:eq", "op": ">=", "value": 20, "group": "or" },
-        { "target": "stat:charm", "op": ">=", "value": 20, "group": "or" }
+        { "target": "stat:eq", "op": ">=", "value": 15, "group": "or" },
+        { "target": "stat:charm", "op": ">=", "value": 15, "group": "or" }
       ],
       "successEffects": [
         { "type": "addStat", "key": "iq", "delta": 5 },

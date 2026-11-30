@@ -2021,3 +2021,39 @@ button {
   color: #98939f;
 }
 .run-at { margin-left: auto; }
+
+/* 预知里的死亡 / 破产红字 */
+.note-list li.danger {
+  color: #d64545;
+  font-weight: 700;
+}
+.foresight-danger {
+  margin-top: 6px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #fdeeee;
+  border: 1px solid #f3c9c9;
+  color: #c0392b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* 难度名称配色：轻松绿 / 凡人蓝 / 困难紫 / 天谴红 */
+.tone-green { color: #2f8f5b; }
+.tone-blue { color: #2f6bd8; }
+.tone-purple { color: #7c3aed; }
+.tone-red { color: #c0392b; }
+
+/* 回顾里的难度小标 */
+.run-diff {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  border: 1px solid currentColor;
+  opacity: 0.9;
+}
+.bg-green { background: #eefaf3; }
+.bg-blue { background: #eef3fe; }
+.bg-purple { background: #f5efff; }
+.bg-red { background: #fdeeec; }

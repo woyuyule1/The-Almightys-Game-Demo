@@ -319,6 +319,8 @@ export interface DifficultyConfig {
   label?: string;
   /** 档位（1 轻松 → 4 天谴），成就条件用 */
   rank?: number;
+  /** 名称配色：green 轻松 / blue 凡人 / purple 困难 / red 天谴 */
+  tone?: 'green' | 'blue' | 'purple' | 'red';
   /** 一句话说明 */
   desc?: string;
   /** 结算天赋点时再乘一次的倍率，缺省 1；0 表示这个难度不结算天赋点 */
@@ -452,6 +454,8 @@ export interface Resolution {
   resultText: string;
   /** 预计的年度结算摘要（真正的结算发生在 advanceYear） */
   projectedSettlement: string[];
+  /** 预计结算后会死 / 进监狱（彩蛋线的伪装预知也会给，但实际不会发生） */
+  projectedDanger?: { kind: 'death' | 'debt'; text: string; lineIndex?: number } | null;
   /** true 表示 effectLog 是模拟结果，效果会在「进入下一年」时才真正写入 */
   projected: boolean;
   endingId: string | null;

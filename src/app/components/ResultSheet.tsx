@@ -1,5 +1,10 @@
 import type { GameView } from '../../engine/types';
 
+/** 预知里「会让你死或者进监狱」的那一行才算红字，其余不动 */
+function dangerLine(resolution: NonNullable<GameView['resolution']>, index: number): boolean {
+  return resolution.projectedDanger?.lineIndex === index;
+}
+
 function badgeOf(view: GameView): { text: string; cls: string } {
   const resolution = view.resolution;
   if (!resolution) return { text: '结局', cls: 'failure' };
@@ -96,9 +101,14 @@ export function ResultSheet({
             <span className="section-label">预知 · 下一年结算</span>
             <ul className="note-list">
               {resolution.projectedSettlement.map((line, i) => (
-                <li key={i}>{line}</li>
+                <li key={i} className={dangerLine(resolution, i) ? 'danger' : undefined}>
+                  {line}
+                </li>
               ))}
             </ul>
+            {resolution.projectedDanger ? (
+              <div className="foresight-danger">{resolution.projectedDanger.text}</div>
+            ) : null}
           </div>
         ) : null}
 

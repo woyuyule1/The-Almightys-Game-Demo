@@ -80,6 +80,8 @@ describe('64. 回顾记录', () => {
     };
     const record = buildRunRecord(state, 123);
     expect(record.name).toBe(state.player.fullName);
+    expect(record.difficultyLabel).toBe(state.difficulty?.label ?? '');
+    expect(['green', 'blue', 'purple', 'red']).toContain(record.difficultyTone);
     expect(record.age).toBe(42);
     expect(record.coins).toBe(500);
     expect(record.endingTitle).toBe('灭却此恨');

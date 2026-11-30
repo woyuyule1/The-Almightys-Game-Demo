@@ -168,7 +168,7 @@ export function NameEntry({
                 className={`diff-card${active ? ' active' : ''}`}
                 onClick={() => onDifficultyChange(item.id ?? '')}
               >
-                <span className="diff-name">{item.label ?? item.id}</span>
+                <span className={`diff-name tone-${item.tone ?? 'blue'}`}>{item.label ?? item.id}</span>
                 <span className="diff-meta">
                   {item.cheatCards} / {item.rewindCards}
                 </span>
