@@ -7,7 +7,8 @@
       "type": "failure",
       "text": "看来你并不想继续游戏，上帝合上了剧本",
       "_meta": {
-        "authoredBy": "user"
+        "authoredBy": "user",
+        "note": "不配合上帝的演出"
       }
     },
     {
@@ -16,7 +17,8 @@
       "type": "neutral",
       "text": "再后来，日子一天天过去，没有上帝的干预，也没有史诗级的冒险，你没有结婚，而是陪着小青一天天变老；这或许是一个平淡的结局，但或许是唯一一个小青仍然活着的非失败结局，这一路走来，真的很不容易，你做到了",
       "_meta": {
-        "authoredBy": "user"
+        "authoredBy": "user",
+        "note": "进入隐藏世界线"
       }
     },
     {
@@ -25,7 +27,8 @@
       "type": "neutral",
       "text": "感谢你的游玩，目前内容还不够完善，挖的坑还没填完，数值还没进一步平衡，前方的区域，以后再来探索吧",
       "_meta": {
-        "authoredBy": "user"
+        "authoredBy": "user",
+        "note": "完成demo"
       }
     },
     {
@@ -34,16 +37,18 @@
       "type": "failure",
       "text": "不是哥们，屏幕前的你真的是个人类吗，我敢编你还真敢选啊，你还有心吗？",
       "_meta": {
-        "authoredBy": "user"
+        "authoredBy": "user",
+        "note": "上帝终止了游戏"
       }
     },
     {
       "id": "revenge",
       "title": "解脱",
       "type": "failure",
-      "text": "是非对错你已无心分辨，你只想复仇，血债血偿degeneration",
+      "text": "是非对错你已无心分辨，你只想复仇，血债血偿",
       "_meta": {
-        "authoredBy": "user"
+        "authoredBy": "user",
+        "note": "被仇恨蒙蔽了双眼"
       }
     },
     {
@@ -52,7 +57,8 @@
       "type": "failure",
       "text": "是非对错你已无心分辨，你只想沉溺在爱欲的深渊",
       "_meta": {
-        "authoredBy": "user"
+        "authoredBy": "user",
+        "note": "没有抵制住诱惑"
       }
     },
     {
@@ -61,7 +67,8 @@
       "type": "failure",
       "text": "你无法理解看到的一切。\n\n不是模糊，而是主动拒绝被定义。\n\n他脸上的黑影开始扭动，弯曲角度完全不符合欧几里得几何，你试图追踪其中一个影子，却发现它同时朝着所有方向延伸，而且每个方向都‘正确’，你感受到比例感的崩溃。\n\n随后是信息过载，你不再能按照先看到、后理解、再恐惧的顺序处理信息——三个环节同时发生且互相覆盖，你看到它的瞬间就已经回忆起从未经历过的远古场景，恐惧尚未升起时就已耗尽，时间不再是线性的，而像一张被揉皱的纸。\n\n最后一步的冲击是关于‘我’的边界开始渗漏，你无法确定恐惧是你的还是它的，某种非人类的意识压力从视觉通道灌入，挤占你的工作记忆，你试图命名它，但每个词出口的瞬间就失去意义，因为命名行为本身预设了观察者与被观察者的分离，而这个分离正在失效。\n\n你感到自己正在被纳入它的结构，像一滴墨落入大海",
       "_meta": {
-        "authoredBy": "user"
+        "authoredBy": "user",
+        "note": "激怒流浪商人"
       }
     },
     {
@@ -90,7 +97,8 @@
       "type": "failure",
       "text": "你的生命走到了尽头",
       "_meta": {
-        "authoredBy": "user"
+        "authoredBy": "user",
+        "note": "当前生命归零"
       }
     },
     {
@@ -99,7 +107,8 @@
       "type": "failure",
       "text": "尽管你认为你的身体状况仍然不错，但上帝收回了你存活的权力",
       "_meta": {
-        "authoredBy": "user"
+        "authoredBy": "user",
+        "note": "年龄达到100"
       }
     },
     {
@@ -108,7 +117,8 @@
       "type": "failure",
       "text": "你破产了！",
       "_meta": {
-        "authoredBy": "user"
+        "authoredBy": "user",
+        "note": "连续负债超过3年"
       }
     },
     {

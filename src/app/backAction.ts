@@ -1,5 +1,5 @@
 /** 应用内的屏幕 */
-export type Screen = 'menu' | 'rules' | 'naming' | 'game' | 'exit' | 'achievements' | 'talents';
+export type Screen = 'menu' | 'rules' | 'naming' | 'game' | 'exit' | 'achievements' | 'talents' | 'history';
 
 /**
  * 系统返回（Android 返回键 / 侧滑手势、浏览器后退、iOS 边缘滑动）应该落在哪个动作上。

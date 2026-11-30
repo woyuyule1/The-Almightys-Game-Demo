@@ -7,6 +7,7 @@ const ACHIEVEMENT_CLAIM_KEY = 'life-engine:achievement-claims:v1';
 const TALENT_POINTS_KEY = 'life-engine:talent-points:v1';
 const TALENT_ACTIVE_KEY = 'life-engine:active-talents:v1';
 const NOTIFY_KEY = 'life-engine:notify:v1';
+const RUNS_KEY = 'life-engine:runs:v1';
 
 export function loadSaveRaw(): string | null {
   try {
@@ -186,4 +187,31 @@ export function saveNotifySettings(settings: NotifySettings): void {
   } catch {
     /* ignore */
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* 结算回顾：只留最近 10 局                                              */
+/* ------------------------------------------------------------------ */
+
+export const MAX_RUN_RECORDS = 10;
+
+export function loadRuns<T>(): T[] {
+  try {
+    const raw = localStorage.getItem(RUNS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as T[]).slice(0, MAX_RUN_RECORDS) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function pushRun<T>(record: T, existing: T[]): T[] {
+  const next = [record, ...existing].slice(0, MAX_RUN_RECORDS);
+  try {
+    localStorage.setItem(RUNS_KEY, JSON.stringify(next));
+  } catch {
+    /* ignore */
+  }
+  return next;
 }

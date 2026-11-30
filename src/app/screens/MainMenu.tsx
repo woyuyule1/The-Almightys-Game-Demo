@@ -7,6 +7,7 @@ export function MainMenu({
   onRules,
   onAchievements,
   onTalents,
+  onHistory,
   onExit,
 }: {
   save: SaveSummary | null;
@@ -15,6 +16,7 @@ export function MainMenu({
   onRules: () => void;
   onAchievements: () => void;
   onTalents: () => void;
+  onHistory: () => void;
   onExit: () => void;
 }) {
   return (
@@ -52,6 +54,11 @@ export function MainMenu({
         <button className="menu-btn" onClick={onTalents}>
           <span className="label">天赋</span>
           <span className="hint">花天赋点，让下一次开局更强</span>
+        </button>
+
+        <button className="menu-btn" onClick={onHistory}>
+          <span className="label">回顾</span>
+          <span className="hint">最近十局是怎么结束的</span>
         </button>
 
         <button className="menu-btn" onClick={onExit}>

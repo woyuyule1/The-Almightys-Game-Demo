@@ -16,7 +16,8 @@ import { MainMenu } from './screens/MainMenu';
 import { NameEntry } from './screens/NameEntry';
 import { RulesScreen } from './screens/RulesScreen';
 import { mergeAchievementStore, newlyUnlocked } from './achievementToasts';
-import { endingTalentPoints } from './settlement';
+import { buildRunRecord, endingTalentPoints, type RunRecord } from './settlement';
+import { HistoryScreen } from './screens/HistoryScreen';
 import type { NotifySettings } from './storage';
 import { TalentScreen } from './screens/TalentScreen';
 import { activateTalent, deactivateTalent, resetTalents, talentList, talentSlotsOf } from './talents';
@@ -30,6 +31,8 @@ import {
   loadActiveTalents,
   loadClaimedRewards,
   loadNotifySettings,
+  loadRuns,
+  pushRun,
   loadTalentPoints,
   saveNotifySettings,
   saveActiveTalents,
@@ -70,6 +73,7 @@ export default function App() {
     }[]
   >([]);
   const [notify, setNotify] = useState<NotifySettings>(() => loadNotifySettings());
+  const [runs, setRuns] = useState<RunRecord[]>(() => loadRuns<RunRecord>());
   // 天赋：累计点数 / 已激活 / 已领取的成就奖励
   const [talentPoints, setTalentPoints] = useState<number>(() => loadTalentPoints());
   const [activeTalents, setActiveTalents] = useState<string[]>(() => loadActiveTalents());
@@ -286,10 +290,13 @@ export default function App() {
         state!.age,
         ending.type,
         state!.difficulty?.talentMultiplier ?? 1,
+        state!.assets.coins,
       );
       const nextPoints = talentPoints + gained;
       setTalentPoints(nextPoints);
       saveTalentPoints(nextPoints);
+      // 回顾：留最近十局
+      setRuns((list) => pushRun(buildRunRecord(state!, gained), list));
       clearSave();
       setSaveRaw(null);
       setState(null);
@@ -455,6 +462,7 @@ export default function App() {
             setTalentMessage(null);
             setScreen('talents');
           }}
+          onHistory={() => setScreen('history')}
           onExit={handleExit}
         />
       ) : null}
@@ -484,6 +492,10 @@ export default function App() {
           onReset={handleResetTalents}
           onBack={() => setScreen('menu')}
         />
+      ) : null}
+
+      {screen === 'history' ? (
+        <HistoryScreen runs={runs} onBack={() => setScreen('menu')} />
       ) : null}
 
       {screen === 'rules' ? (
