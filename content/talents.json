@@ -19,6 +19,23 @@
       }
     },
     {
+      "id": "talent.smart2",
+      "name": "才高八斗",
+      "quality": "epic",
+      "description": "开局智商 +10",
+      "cost": 100,
+      "effects": [
+        {
+          "type": "initStat",
+          "key": "iq",
+          "delta": 10
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
       "id": "talent.sensible",
       "name": "感性人格",
       "quality": "rare",
@@ -29,6 +46,23 @@
           "type": "initStat",
           "key": "eq",
           "delta": 5
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.sensible2",
+      "name": "慈悲为怀",
+      "quality": "epic",
+      "description": "开局情商 +10",
+      "cost": 100,
+      "effects": [
+        {
+          "type": "initStat",
+          "key": "eq",
+          "delta": 10
         }
       ],
       "_meta": {
@@ -53,6 +87,23 @@
       }
     },
     {
+      "id": "talent.power2",
+      "name": "天生神力",
+      "quality": "epic",
+      "description": "开局体能 +10",
+      "cost": 100,
+      "effects": [
+        {
+          "type": "initStat",
+          "key": "stamina",
+          "delta": 10
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
       "id": "talent.beauty",
       "name": "人见人爱",
       "quality": "rare",
@@ -70,6 +121,23 @@
       }
     },
     {
+      "id": "talent.beauty2",
+      "name": "天生丽质",
+      "quality": "epic",
+      "description": "开局魅力 +10",
+      "cost": 100,
+      "effects": [
+        {
+          "type": "initStat",
+          "key": "charm",
+          "delta": 10
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
       "id": "talent.peace",
       "name": "无忧无虑",
       "quality": "rare",
@@ -80,6 +148,23 @@
           "type": "initStat",
           "key": "anxiety",
           "delta": -10
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.peace2",
+      "name": "乐不思蜀",
+      "quality": "epic",
+      "description": "开局焦虑 -20",
+      "cost": 100,
+      "effects": [
+        {
+          "type": "initStat",
+          "key": "anxiety",
+          "delta": -20
         }
       ],
       "_meta": {
@@ -240,6 +325,22 @@
       }
     },
     {
+      "id": "talent.heavenbottle",
+      "name": "神秘绿瓶",
+      "quality": "legendary",
+      "description": "开局幸运 +25",
+      "cost": 500,
+      "effects": [
+        {
+          "type": "initLuck",
+          "delta": 25
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
       "id": "talent.charm",
       "name": "天生媚体",
       "quality": "legendary",
@@ -255,6 +356,22 @@
           "type": "initItem",
           "itemId": "rich_love",
           "count": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
+      "id": "talent.piercingeye",
+      "name": "火眼金睛",
+      "quality": "legendary",
+      "description": "开局灵视 +20",
+      "cost": 1000,
+      "effects": [
+        {
+          "type": "initSpiritSight",
+          "delta": 20
         }
       ],
       "_meta": {

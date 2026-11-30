@@ -228,14 +228,56 @@ function applyOne(state: GameState, effect: Effect, content?: ContentPack): stri
     case 'addDebuff': {
       const template = content ? findDebuffTemplate(content, effect.debuffId) : null;
       if (!template) return `debuff 内容未配置：${effect.debuffId}`;
+      // 有羁绊要求的中招：没这个羁绊就不生效
+      if (effect.requiresBondId && !state.bonds.some((bond) => bond.bondId === effect.requiresBondId)) {
+        return null;
+      }
+      const appliedYear = state.yearIndex + 1;
+      const existing = state.debuffs.find((debuff) => debuff.id === template.id);
+      // 已经过期的那条不算数：再次获得仍然从第一层开始
+      const active = existing && state.yearIndex < existing.expiresAtYear ? existing : null;
+      if (existing && !active) {
+        state.debuffs = state.debuffs.filter((debuff) => debuff.id !== template.id);
+      }
+
+      if (template.stacks) {
+        const { durations, descriptions, overflowEndingId } = template.stacks;
+        const layer = (active?.layer ?? 0) + 1;
+        if (layer > durations.length) {
+          state.debuffs = state.debuffs.filter((debuff) => debuff.id !== template.id);
+          if (content) {
+            setEnding(state, content.endings, 'scripted', overflowEndingId, `${template.name}涨到了第三层`);
+          }
+          return `${template.name}：${descriptions[descriptions.length - 1]}`;
+        }
+        const years = Math.max(1, Math.floor(durations[layer - 1]));
+        const expiresAtYear = appliedYear + years;
+        const description = descriptions[layer - 1] ?? template.description;
+        if (active) {
+          active.layer = layer;
+          active.description = description;
+          active.appliedYear = appliedYear;
+          active.expiresAtYear = expiresAtYear;
+        } else {
+          state.debuffs.push({
+            id: template.id,
+            name: template.name,
+            description,
+            appliedYear,
+            expiresAtYear,
+            rules: structuredClone(template.rules ?? []),
+            layer,
+          });
+        }
+        return `${template.name}（第 ${layer} 层）：${appliedYear}-${expiresAtYear - 1} 岁期间持续`;
+      }
+
       const years = Math.max(1, Math.floor(effect.durationYears ?? template.defaultDurationYears ?? 1));
       // 授予发生在「当年事件已结算之后」，所以真正生效的是下一年起算的 N 年
-      const appliedYear = state.yearIndex + 1;
       const expiresAtYear = appliedYear + years;
-      const existing = state.debuffs.find((debuff) => debuff.id === template.id);
-      if (existing) {
-        existing.appliedYear = appliedYear;
-        existing.expiresAtYear = expiresAtYear;
+      if (active) {
+        active.appliedYear = appliedYear;
+        active.expiresAtYear = expiresAtYear;
         return `刷新 ${template.name}：${appliedYear}-${expiresAtYear - 1} 岁期间持续（共 ${years} 年）`;
       }
       state.debuffs.push({

@@ -1,0 +1,139 @@
+{
+  "kind": "event",
+  "id": "beggar.age32",
+  "title": "放纵",
+  "year": 32,
+  "priority": 1000,
+  "worldLineConditions": {
+    "excludeWorldLineIds": [
+      99
+    ]
+  },
+  "conditions": [
+    {
+      "target": "flag:origin",
+      "op": "==",
+      "value": "beggar"
+    }
+  ],
+  "text": "你感觉自己的身体大不如前，中年人的压力使得你身心俱疲，你的朋友打算带你去放松一下，你想去？",
+  "options": [
+    {
+      "id": "A",
+      "text": "图书馆",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "eq",
+          "delta": -5
+        },
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -25
+        }
+      ],
+      "successText": "你提议去图书馆，你的朋友骂了一声这算什么放松，便与你分道扬镳了，你后来一个人在图书馆里看了一个下午的爆笑校园",
+      "previewText": "情商-5，焦虑-25"
+    },
+    {
+      "id": "B",
+      "text": "健身房",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "stamina",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -5
+        }
+      ],
+      "successText": "你提议去健身房锻炼锻炼，朋友虽然不情愿倒也跟你一起去了，出汗的感觉使你感到通透",
+      "previewText": "体能+5，焦虑-5"
+    },
+    {
+      "id": "C",
+      "text": "风月场所",
+      "successEffects": [
+        {
+          "type": "addCoins",
+          "delta": -20
+        },
+        {
+          "type": "addStat",
+          "key": "charm",
+          "delta": 5
+        },
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -25
+        },
+        {
+          "type": "addDebuff",
+          "debuffId": "xiaoqing_displeasure",
+          "requiresBondId": "bond.xiaoqing"
+        }
+      ],
+      "successText": "你朋友带你来到一处隐秘的巷子里，你花钱好好放松了一番",
+      "previewText": "金币-20，焦虑-25，魅力+5"
+    },
+    {
+      "id": "D",
+      "text": "赌场",
+      "successEffects": [
+        {
+          "type": "addStat",
+          "key": "fq",
+          "delta": -5
+        },
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": -5
+        },
+        {
+          "type": "addCoins",
+          "delta": 50
+        }
+      ],
+      "successText": "你押中了。钱推回来的时候手是热的，心是凉的——你只想着再来一把。",
+      "previewText": "幸运 20 判定（幸运不能补差额）：成功 财商-5 焦虑-5 金币+50；失败 财商-5 焦虑+5 金币-50",
+      "requirements": [
+        {
+          "target": "luck",
+          "op": ">=",
+          "value": 20,
+          "luckFallback": false
+        }
+      ],
+      "failureEffects": [
+        {
+          "type": "addStat",
+          "key": "fq",
+          "delta": -5
+        },
+        {
+          "type": "addStat",
+          "key": "anxiety",
+          "delta": 5
+        },
+        {
+          "type": "addCoins",
+          "delta": -50
+        }
+      ],
+      "failureText": "骰子停下，你输了。你把最后一点筹码推上去，想着只要一把，一把就全赢回来。",
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "幸运阈值判定，不吃幸运补差额、不扣幸运；胜负都减财商，提醒远离赌博。"
+      }
+    }
+  ],
+  "_meta": {
+    "authoredBy": "user"
+  }
+}

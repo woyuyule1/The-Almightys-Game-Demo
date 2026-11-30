@@ -163,7 +163,7 @@
       "id": "ach.meeting",
       "name": "千千万万次遇见",
       "quality": "legendary",
-      "description": "你遍历了一千四百万种未来的时间线，这是唯一一条可以让小青活下来的",
+      "description": "你遍历了一千四百万种未来的时间线，这是唯一的可能性",
       "baseScore": 520,
       "condition": [
         {
@@ -274,6 +274,23 @@
       }
     },
     {
+      "id": "ach.evilborn",
+      "name": "魔童降世",
+      "quality": "crazy",
+      "description": "我看这上帝也像个魔丸",
+      "difficultyMultiplier": 5,
+      "condition": [
+        {
+          "target": "bond:bond.nezha",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "_meta": {
+        "authoredBy": "user"
+      }
+    },
+    {
       "id": "ach.handless",
       "name": "有手就行",
       "quality": "rare",
@@ -318,7 +335,7 @@
       "name": "逆天而行",
       "quality": "legendary",
       "description": "所有人都说你这一局不该活下来。你活下来了，还活得比他们好。",
-      "difficultyMultiplier": 20,
+      "difficultyMultiplier": 10,
       "condition": [
         {
           "target": "difficulty:damned",
@@ -333,7 +350,7 @@
       ],
       "_meta": {
         "authoredBy": "user",
-        "note": "传说 ×20：第一次以天谴之人难度达成成功结局。"
+        "note": "传说 ×10：第一次以天谴之人难度达成成功结局。"
       }
     }
   ]

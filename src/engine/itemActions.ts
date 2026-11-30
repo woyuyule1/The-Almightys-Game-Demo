@@ -1,3 +1,4 @@
+import { checkAchievements } from './achievements';
 import { collectJudgementBonus, currentPrice, findItemTemplate } from './collection';
 import { evalCondition, readAnyTarget } from './events';
 import { mulberry32, stableSeed } from './rng';
@@ -64,6 +65,7 @@ export function sellItem(
     `卖出 ${template.name} ×${sellCount}`,
     `金币 +${gain}（单价 ${price}）`,
   ];
+  checkAchievements(draft, content);
   return { ok: true, state: draft, logs, message: logs.join('，') };
 }
 
@@ -113,6 +115,7 @@ export function buyItem(
     `买入 ${template.name} ×${buyCount}`,
     `金币 -${cost}（单价 ${price}）`,
   ];
+  checkAchievements(draft, content);
   return { ok: true, state: draft, logs, message: logs.join('，') };
 }
 
@@ -155,6 +158,7 @@ export function unlockMysteryItem(
     `金币 -${mystery.unlockCost} → ${draft.assets.coins}`,
     `里面是：${targetTemplate.name}`,
   ];
+  checkAchievements(draft, content);
   return { ok: true, state: draft, logs, message: logs.join('，') };
 }
 
@@ -217,6 +221,7 @@ export function upgradeItem(state: GameState, content: ContentPack, itemId: stri
     logs.push(`旧证按售价卖出 +${payout}（公积金）`);
   }
   logs.push(`金币 -${upgrade.cost}${payout > 0 ? ` +${payout}` : ''} → ${draft.assets.coins}`);
+  checkAchievements(draft, content);
   return { ok: true, state: draft, logs, message: logs.join('，') };
 }
 
@@ -351,7 +356,14 @@ export function useItem(state: GameState, content: ContentPack, itemId: string):
       ...(result.luckSpent > 0 ? [`幸运抵扣 ${result.luckSpent} 点`] : []),
       ...result.shortfall,
     ];
-    return { ok: true, state: draft, logs, message: ending.text, endingId };
+    checkAchievements(draft, content);
+    return {
+      ok: true,
+      state: draft,
+      logs,
+      message: `使用 ${template.name}：结局已达成`,
+      endingId,
+    };
   }
 
   // 弑神：直接判定并落结局
@@ -367,11 +379,12 @@ export function useItem(state: GameState, content: ContentPack, itemId: string):
       ...(result.luckSpent > 0 ? [`幸运抵扣 ${result.luckSpent} 点`] : []),
       ...result.failed,
     ];
+    checkAchievements(draft, content);
     return {
       ok: true,
       state: draft,
       logs,
-      message: ending.text,
+      message: `使用 ${template.name}：结局已达成`,
       endingId: result.endingId,
     };
   }
@@ -397,5 +410,6 @@ export function useItem(state: GameState, content: ContentPack, itemId: string):
       ? action.outcomeText
       : logs.join('，');
 
+  checkAchievements(draft, content);
   return { ok: true, state: draft, logs, message, endingId };
 }

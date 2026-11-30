@@ -20,3 +20,18 @@ describe('52. 成就弹窗只弹新解锁的', () => {
     ]);
   });
 });
+
+describe('66. 成就存储只增不减', () => {
+  it('教学关的空列表不会把历史成就冲掉', async () => {
+    const { mergeAchievementStore } = await import('../achievementToasts');
+    expect(mergeAchievementStore(['ach.reverse', 'ach.wings'], [])).toEqual(['ach.reverse', 'ach.wings']);
+  });
+
+  it('新解锁的会并进去，且不重复', async () => {
+    const { mergeAchievementStore } = await import('../achievementToasts');
+    expect(mergeAchievementStore(['ach.reverse'], ['ach.reverse', 'ach.against'])).toEqual([
+      'ach.reverse',
+      'ach.against',
+    ]);
+  });
+});

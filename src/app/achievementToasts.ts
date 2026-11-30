@@ -12,3 +12,8 @@ export function newlyUnlocked(
   const known = new Set([...previous, ...stored]);
   return next.filter((id) => !known.has(id));
 }
+
+/** 合并全局成就存储：只增不减，避免教学关 / 新开局的空列表把历史冲掉 */
+export function mergeAchievementStore(previous: readonly string[], next: readonly string[]): string[] {
+  return [...new Set([...previous, ...next])];
+}

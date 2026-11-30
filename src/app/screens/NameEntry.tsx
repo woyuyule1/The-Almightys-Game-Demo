@@ -131,20 +131,21 @@ export function NameEntry({
         </div>
 
         <div className="name-preview">
-          <div
-            className="full"
-            style={
-              preview.trim() ? undefined : { color: "#b9b6c9", fontSize: 18 }
-            }
-          >
-            {preview.trim() || "待取名"}
+          <div className="preview-row">
+            <div
+              className="full"
+              style={
+                preview.trim() ? undefined : { color: "#b9b6c9", fontSize: 18 }
+              }
+            >
+              {preview.trim() || "待取名"}
+            </div>
+            <button className="random-btn" onClick={handleRandom}>
+              随机
+            </button>
           </div>
           <div className="tip">只能填中文汉字，姓与名各自 1-2 个字</div>
         </div>
-
-        <button className="btn btn-ghost" onClick={handleRandom}>
-          随机生成一个名字
-        </button>
 
         <button
           className="btn btn-primary"
@@ -168,13 +169,16 @@ export function NameEntry({
                 onClick={() => onDifficultyChange(item.id ?? '')}
               >
                 <span className="diff-name">{item.label ?? item.id}</span>
-                <span className="diff-desc">{item.desc ?? ''}</span>
                 <span className="diff-meta">
-                  作弊卡 {item.cheatCards} · 回溯卡 {item.rewindCards}
+                  {item.cheatCards} / {item.rewindCards}
                 </span>
               </button>
             );
           })}
+        </div>
+        <div className="diff-legend">
+          <span className="diff-legend-tag">作弊卡 / 回溯卡</span>
+          {current?.desc ? <span>· {current.desc}</span> : null}
         </div>
         {hint ? <div className="diff-hint">{hint}</div> : null}
       </div>

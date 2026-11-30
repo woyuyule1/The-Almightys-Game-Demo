@@ -67,6 +67,18 @@ export function debuffBlocking(state: GameState, target: string): DebuffInstance
   return null;
 }
 
+/** debuff 对某个数值判定的扣分（按层数累计），只影响判定，不改面板数值 */
+export function debuffJudgePenalty(state: GameState, target: string): number {
+  let sum = 0;
+  for (const debuff of activeDebuffs(state)) {
+    const layer = debuff.layer ?? 1;
+    for (const rule of debuff.rules ?? []) {
+      if (rule.type === 'judgePenalty' && rule.target === target) sum += rule.perLayer * layer;
+    }
+  }
+  return sum;
+}
+
 /** 同时最多激活的羁绊数量 */
 export const MAX_ACTIVE_BONDS = 3;
 

@@ -31,10 +31,14 @@ export function BondsPage({
   view,
   message,
   onToggleBond,
+  notifyOn,
+  onToggleNotify,
 }: {
   view: GameView;
   message: string | null;
   onToggleBond: (uid: string) => void;
+  notifyOn: boolean;
+  onToggleNotify: () => void;
 }) {
   const activeCount = view.bonds.filter((bond) => bond.active).length;
 
@@ -47,6 +51,15 @@ export function BondsPage({
           {activeCount > 0 ? ` · 已激活 ${activeCount}/3` : ""}
         </span>
       </div>
+
+      <button
+        className={`notify-toggle${notifyOn ? ' on' : ''}`}
+        onClick={onToggleNotify}
+        title="关掉后新开档也默认不提醒"
+      >
+        <span className="notify-dot" />
+        获得新羁绊后提醒我
+      </button>
 
       {message ? (
         <div className="small-reason bond-message">{message}</div>

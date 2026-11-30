@@ -32,6 +32,34 @@
         "authoredBy": "agent",
         "note": "教学关用：演示 debuff 与藏品（万灵药）。"
       }
+    },
+    {
+      "id": "xiaoqing_displeasure",
+      "name": "小青的不满",
+      "description": "小青对你近期的所作所为感到不满",
+      "defaultDurationYears": 5,
+      "rules": [
+        {
+          "type": "judgePenalty",
+          "target": "stat:eq",
+          "perLayer": -10
+        }
+      ],
+      "stacks": {
+        "durations": [
+          5,
+          99
+        ],
+        "descriptions": [
+          "小青对你近期的所作所为感到不满",
+          "天长地久有时尽，此恨绵绵无绝期"
+        ],
+        "overflowEndingId": "eternal_love"
+      },
+      "_meta": {
+        "authoredBy": "agent",
+        "note": "需要 bond.xiaoqing；重复获得加层；第三层直接跳「永恒的爱」。每层情商判定 -10。"
+      }
     }
   ]
 }

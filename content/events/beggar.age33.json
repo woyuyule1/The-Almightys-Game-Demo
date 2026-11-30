@@ -5,7 +5,9 @@
   "year": 33,
   "priority": 1000,
   "worldLineConditions": {
-    "excludeWorldLineIds": [99]
+    "excludeWorldLineIds": [
+      99
+    ]
   },
   "conditions": [
     {
@@ -66,6 +68,11 @@
           "type": "addItem",
           "itemId": "flesh_ball",
           "count": 1
+        },
+        {
+          "type": "addDebuff",
+          "debuffId": "xiaoqing_displeasure",
+          "requiresBondId": "bond.xiaoqing"
         }
       ],
       "successText": "666你还以为又要剧情杀了，竟然真能选",

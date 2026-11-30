@@ -1,4 +1,4 @@
-import { activeAutoSuccessBond, debuffBlocking } from './collection';
+import { activeAutoSuccessBond, debuffBlocking, debuffJudgePenalty } from './collection';
 import { readTarget, targetLabel } from './state';
 import type {
   EventOption,
@@ -17,7 +17,14 @@ import type {
 export function defaultLuckFallback(target: string): boolean {
   if (target.startsWith('asset:')) return false;
   if (target.startsWith('market:')) return false;
+  // 幸运判定本身不能用幸运补差额
+  if (target === 'luck') return false;
   return true;
+}
+
+/** 判定类目标：作弊卡可以跳过；其余（金币/道具/行情）是硬门槛，谁也迈不过去 */
+export function isJudgeableTarget(target: string): boolean {
+  return target.startsWith('stat:') || target === 'luck' || target === 'spiritSight';
 }
 
 export function resolveLuckFallback(req: Requirement): boolean {
@@ -37,13 +44,13 @@ export function describeRequirementFailure(failures: RequirementCheck[]): string
   if (first.target === 'asset:coins') {
     return `金币不足：需要 ${first.value}，当前 ${first.actual}`;
   }
-  // 道具/羁绊这类没有统一中文名的，直接把目标当标签
+  // 道具/羁绊这类没有统一中文名的，给个通称
   const raw = first.target;
   const label = raw.startsWith('item:')
     ? '道具'
     : raw.startsWith('bond:')
       ? '羁绊'
-      : raw;
+      : targetLabel(first.target);
   return `${label}不满足：需要 ${first.op} ${first.value}，当前 ${first.actual}`;
 }
 
@@ -96,7 +103,8 @@ export function checkRequirement(
   tempBonus?: TempBonusMap,
 ): RequirementCheck {
   const raw = readTarget(state, req.target);
-  const bonus = tempBonusFor(req.target, tempBonus);
+  // 羁绊/道具被动（正）与 debuff 判定惩罚（负）都算进「临时加成」
+  const bonus = tempBonusFor(req.target, tempBonus) + debuffJudgePenalty(state, req.target);
   const actual = raw + bonus;
   // debuff 的 autoFail：该维度参与判定时必定失败，且不能用幸运抵扣
   const blocker = debuffBlocking(state, req.target);
@@ -182,8 +190,9 @@ export function judgeOption(
     .filter((o) => !o.ok && !o.luckFallback)
     .flatMap((o) => o.unit.checks);
 
-  // debuff 封锁属于「判定」，作弊卡照样能跳；金币/道具这类硬门槛则不行
-  const gateFailures = hardFailures.filter((check) => !check.blocked);
+  // 作弊卡只能跳「判定类」（六维 / 幸运 / 灵视，含 debuff 封锁）；
+  // 金币、道具、行情这类硬门槛谁也迈不过去
+  const gateFailures = hardFailures.filter((check) => !isJudgeableTarget(check.target));
 
   if (opts.useCheat) {
     if (gateFailures.length > 0) {

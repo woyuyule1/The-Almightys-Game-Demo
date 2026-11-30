@@ -35,6 +35,11 @@
           "type": "setFlag",
           "key": "sold.28",
           "value": true
+        },
+        {
+          "type": "addDebuff",
+          "debuffId": "xiaoqing_displeasure",
+          "requiresBondId": "bond.xiaoqing"
         }
       ],
       "successText": "你如约来到酒店，小丽给了你一个地址，你发现竟然就是十几年前求签的寺庙，不屑道：「逗我呢？你不会想告诉我他出家了吧」，小丽摆了摆手：「那里有你想见的人」，还没等你细想，小丽便将你按倒在了床上",

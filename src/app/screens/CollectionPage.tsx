@@ -231,6 +231,8 @@ export function CollectionPage({
   onBuyItem,
   onUpgradeItem,
   onUnlockItem,
+  notifyOn,
+  onToggleNotify,
 }: {
   view: GameView;
   expandedId: string | null;
@@ -241,6 +243,8 @@ export function CollectionPage({
   onBuyItem: (itemId: string) => void;
   onUpgradeItem: (itemId: string) => void;
   onUnlockItem: (itemId: string) => void;
+  notifyOn: boolean;
+  onToggleNotify: () => void;
 }) {
   return (
     <div className="page-block">
@@ -248,6 +252,15 @@ export function CollectionPage({
         <h3>藏品</h3>
         <span className="badge muted">{view.items.length} 种</span>
       </div>
+
+      <button
+        className={`notify-toggle${notifyOn ? ' on' : ''}`}
+        onClick={onToggleNotify}
+        title="关掉后新开档也默认不提醒"
+      >
+        <span className="notify-dot" />
+        获得新藏品后提醒我
+      </button>
 
       {message ? <div className="item-message">{message}</div> : null}
 

@@ -23,6 +23,8 @@ export function GameScreen({
   onUpgradeItem,
   onUnlockItem,
   onToggleBond,
+  notify,
+  onToggleNotify,
 }: {
   view: GameView;
   tab: GameTab;
@@ -41,6 +43,8 @@ export function GameScreen({
   onUpgradeItem: (itemId: string) => void;
   onUnlockItem: (itemId: string) => void;
   onToggleBond: (uid: string) => void;
+  notify: { bond: boolean; item: boolean };
+  onToggleNotify: (kind: 'bond' | 'item') => void;
 }) {
   const cheat = view.cards.cheat;
   const rewind = view.cards.rewind;
@@ -99,7 +103,7 @@ export function GameScreen({
               <span className="info">
                 <span className="t">回溯卡 ×{rewind.count}</span>
                 <span className="s">
-                  {rewind.usable ? "可在结算弹窗中使用" : rewind.reason}
+                  {rewind.usable ? "可在结算时使用" : rewind.reason}
                 </span>
               </span>
             </button>
@@ -132,11 +136,6 @@ export function GameScreen({
             cheatActive={cheatActive}
             onSelect={onSelect}
           />
-
-          <div className="menu-foot">
-            本年度事件来源：
-            {view.event?.placeholder ? "内容未配置（占位）" : "content/ 配置"}
-          </div>
         </>
       ) : null}
 
@@ -147,6 +146,8 @@ export function GameScreen({
             view={view}
             message={bondMessage}
             onToggleBond={onToggleBond}
+            notifyOn={notify.bond}
+            onToggleNotify={() => onToggleNotify('bond')}
           />
         </>
       ) : null}
@@ -163,7 +164,9 @@ export function GameScreen({
             onSellItem={onSellItem}
             onBuyItem={onBuyItem}
             onUpgradeItem={onUpgradeItem}
-          onUnlockItem={onUnlockItem}
+            onUnlockItem={onUnlockItem}
+            notifyOn={notify.item}
+            onToggleNotify={() => onToggleNotify('item')}
           />
         </>
       ) : null}

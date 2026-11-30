@@ -6,6 +6,7 @@ const ACHIEVEMENT_KEY = 'life-engine:achievements:v1';
 const ACHIEVEMENT_CLAIM_KEY = 'life-engine:achievement-claims:v1';
 const TALENT_POINTS_KEY = 'life-engine:talent-points:v1';
 const TALENT_ACTIVE_KEY = 'life-engine:active-talents:v1';
+const NOTIFY_KEY = 'life-engine:notify:v1';
 
 export function loadSaveRaw(): string | null {
   try {
@@ -149,6 +150,39 @@ export function loadActiveTalents(): string[] {
 export function saveActiveTalents(ids: string[]): void {
   try {
     localStorage.setItem(TALENT_ACTIVE_KEY, JSON.stringify([...new Set(ids)]));
+  } catch {
+    /* ignore */
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 新羁绊 / 新藏品的提醒开关（全局设置，跟存档无关）                     */
+/* ------------------------------------------------------------------ */
+
+export interface NotifySettings {
+  bond: boolean;
+  item: boolean;
+}
+
+const DEFAULT_NOTIFY: NotifySettings = { bond: true, item: true };
+
+export function loadNotifySettings(): NotifySettings {
+  try {
+    const raw = localStorage.getItem(NOTIFY_KEY);
+    if (!raw) return { ...DEFAULT_NOTIFY };
+    const parsed = JSON.parse(raw) as Partial<NotifySettings>;
+    return {
+      bond: parsed.bond !== false,
+      item: parsed.item !== false,
+    };
+  } catch {
+    return { ...DEFAULT_NOTIFY };
+  }
+}
+
+export function saveNotifySettings(settings: NotifySettings): void {
+  try {
+    localStorage.setItem(NOTIFY_KEY, JSON.stringify(settings));
   } catch {
     /* ignore */
   }

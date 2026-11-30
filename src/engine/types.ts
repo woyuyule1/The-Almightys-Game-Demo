@@ -60,8 +60,19 @@ export type ValueTarget =
   | 'rewindCount'
   | 'worldLineId';
 
-/** 可被读取的任意目标（条件里还允许 flag） */
-export type AnyTarget = ValueTarget | `flag:${string}`;
+/** 成就专用的条件目标 */
+export type AchievementTarget =
+  | `item:${string}`
+  | `bond:${string}`
+  | `ending:${string}`
+  | `event:${string}`
+  | `difficulty:${string}`
+  | `endingType:${string}`
+  | 'difficultyRank'
+  | 'endingGood';
+
+/** 可被读取的任意目标（条件里还允许 flag / 成就目标） */
+export type AnyTarget = ValueTarget | `flag:${string}` | AchievementTarget;
 
 /**
  * 选项判定要求。只允许数值目标。
@@ -119,7 +130,13 @@ export type Effect =
   /** 移除羁绊 */
   | { type: 'removeBond'; bondId: string }
   /** 施加 debuff，durationYears 省略时用模板默认值 */
-  | { type: 'addDebuff'; debuffId: string; durationYears?: number }
+  | {
+      type: 'addDebuff';
+      debuffId: string;
+      durationYears?: number;
+      /** 只有身上有这个羁绊时才会中招 */
+      requiresBondId?: string;
+    }
   | { type: 'removeDebuff'; debuffId: string }
   /** 治愈一切疾病：清空全部 debuff */
   | { type: 'cureAll' }
@@ -632,7 +649,19 @@ export type DebuffRule =
   /** 需要该数值的判定必定失败（作弊卡仍可跳过） */
   | { type: 'autoFail'; target: `stat:${StatKey}` }
   /** 每年开始时扣生命上限（不低于 0） */
-  | { type: 'maxHealthPerYear'; delta: number };
+  | { type: 'maxHealthPerYear'; delta: number }
+  /** 该数值参与判定时按层数扣（只影响判定，不改面板数值） */
+  | { type: 'judgePenalty'; target: `stat:${StatKey}`; perLayer: number };
+
+/** 可叠加的 debuff：重复获得不是刷新，而是加一层 */
+export interface DebuffStacks {
+  /** 每一层的持续年数，长度即最大层数 */
+  durations: number[];
+  /** 每一层的描述 */
+  descriptions: string[];
+  /** 超过最大层数时直接触发的结局 */
+  overflowEndingId: string;
+}
 
 export interface DebuffTemplate {
   id: string;
@@ -641,6 +670,8 @@ export interface DebuffTemplate {
   /** 默认持续年数（选项可用 durationYears 覆盖） */
   defaultDurationYears: number;
   rules: DebuffRule[];
+  /** 写了就是可叠加的：重复获得加层，超出层数跳结局 */
+  stacks?: DebuffStacks;
   _meta?: Record<string, unknown>;
 }
 
@@ -653,6 +684,8 @@ export interface DebuffInstance {
   /** 失效年份（不含），yearIndex >= 该值时不再生效 */
   expiresAtYear: number;
   rules: DebuffRule[];
+  /** 当前层数（可叠加的 debuff 才有意义，缺省 1） */
+  layer?: number;
 }
 
 /* ------------------------------------------------------------------ */

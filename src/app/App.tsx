@@ -15,8 +15,9 @@ import { GameScreen } from './screens/GameScreen';
 import { MainMenu } from './screens/MainMenu';
 import { NameEntry } from './screens/NameEntry';
 import { RulesScreen } from './screens/RulesScreen';
-import { newlyUnlocked } from './achievementToasts';
+import { mergeAchievementStore, newlyUnlocked } from './achievementToasts';
 import { endingTalentPoints } from './settlement';
+import type { NotifySettings } from './storage';
 import { TalentScreen } from './screens/TalentScreen';
 import { activateTalent, deactivateTalent, resetTalents, talentList, talentSlotsOf } from './talents';
 import { achievementReward } from '../engine/achievements';
@@ -28,7 +29,9 @@ import {
   loadAchievements,
   loadActiveTalents,
   loadClaimedRewards,
+  loadNotifySettings,
   loadTalentPoints,
+  saveNotifySettings,
   saveActiveTalents,
   saveClaimedRewards,
   saveTalentPoints,
@@ -57,7 +60,16 @@ export default function App() {
   // 教学关：独立的一局，不写入正式存档
   const [tutorial, setTutorial] = useState(false);
   // 成就解锁提示：{key, name, quality}
-  const [toasts, setToasts] = useState<{ key: number; name: string; quality: AchievementQuality }[]>([]);
+  const [toasts, setToasts] = useState<
+    {
+      key: number;
+      kind: 'achievement' | 'bond' | 'item';
+      name: string;
+      quality?: AchievementQuality;
+      count?: number;
+    }[]
+  >([]);
+  const [notify, setNotify] = useState<NotifySettings>(() => loadNotifySettings());
   // 天赋：累计点数 / 已激活 / 已领取的成就奖励
   const [talentPoints, setTalentPoints] = useState<number>(() => loadTalentPoints());
   const [activeTalents, setActiveTalents] = useState<string[]>(() => loadActiveTalents());
@@ -100,13 +112,40 @@ export default function App() {
           const def = defs.find((item) => item.id === id);
           return {
             key: Date.now() + Math.random(),
+            kind: 'achievement' as const,
             name: def?.name ?? id,
             quality: def?.quality ?? 'rare',
           };
         }),
       ]);
     }
-    saveAchievements(next.achievements ?? []);
+    // 新羁绊 / 新藏品：只在这一局第一次拿到时提醒
+    const gained: { key: number; kind: 'bond' | 'item'; name: string; count?: number }[] = [];
+    if (notify.bond) {
+      const before = new Set((state?.bonds ?? []).map((bond) => bond.bondId));
+      for (const bond of next.bonds ?? []) {
+        if (!before.has(bond.bondId)) {
+          gained.push({ key: Date.now() + Math.random(), kind: 'bond', name: bond.name });
+        }
+      }
+    }
+    if (notify.item) {
+      const before = new Map((state?.items ?? []).map((item) => [item.itemId, item.count]));
+      for (const item of next.items ?? []) {
+        if (!before.has(item.itemId)) {
+          const called = (pack.items ?? []).find((def) => def.id === item.itemId)?.name ?? item.itemId;
+          gained.push({
+            key: Date.now() + Math.random(),
+            kind: 'item',
+            name: called,
+            count: item.count > 1 ? item.count : undefined,
+          });
+        }
+      }
+    }
+    if (gained.length > 0) setToasts((list) => [...list, ...gained]);
+    // 只增不减：教学关或新开局的空列表绝不能把攒下的成就冲掉
+    saveAchievements(mergeAchievementStore(loadAchievements(), next.achievements ?? []));
     setState(next);
     setCheatActive(false);
     if (persist) {
@@ -140,7 +179,7 @@ export default function App() {
       worldLineId: -1,
     });
     setTutorial(true);
-    setState(next);
+    setState(mergeAchievements(next));
     setCheatActive(false);
     setTab('story');
     setExpandedItemId(null);
@@ -306,6 +345,12 @@ export default function App() {
     setActiveTalents(result.active);
     saveActiveTalents(result.active);
     setTalentMessage(null);
+  };
+
+  const handleToggleNotify = (kind: 'bond' | 'item') => {
+    const next = { ...notify, [kind]: !notify[kind] };
+    setNotify(next);
+    saveNotifySettings(next);
   };
 
   const handleResetTalents = () => {
@@ -480,6 +525,8 @@ export default function App() {
           onUnlockItem={handleUnlockItem}
           bondMessage={bondMessage}
           onToggleBond={handleToggleBond}
+          notify={notify}
+          onToggleNotify={handleToggleNotify}
         />
       ) : null}
 
@@ -501,13 +548,36 @@ export default function App() {
           {toasts.map((toast) => (
             <div
               key={toast.key}
-              className={`ach-toast q-${toast.quality}`}
+              className={`ach-toast${toast.quality ? ` q-${toast.quality}` : ' q-rare'}${
+                toast.kind === 'achievement' ? '' : ' pickup'
+              }`}
               onClick={() => setToasts((list) => list.filter((item) => item.key !== toast.key))}
             >
-              <span className="ach-toast-title">你已达成[</span>
-              <span className={`ach-toast-name q-${toast.quality}`}>{toast.name}</span>
-              <span className="ach-toast-title">]</span>
-              <span className={`badge q-${toast.quality}`}>{qualityLabel(toast.quality)}</span>
+              {toast.kind === 'achievement' ? (
+                <>
+                  <span className="ach-toast-title">你已达成[</span>
+                  <span className={`ach-toast-name q-${toast.quality}`}>{toast.name}</span>
+                  <span className="ach-toast-title">]</span>
+                  <span className={`badge q-${toast.quality}`}>{qualityLabel(toast.quality ?? 'rare')}</span>
+                </>
+              ) : (
+                <>
+                  <span className="ach-toast-title">{toast.kind === 'bond' ? '获得新羁绊[' : '获得新藏品['}</span>
+                  <span className="ach-toast-name">{toast.name}</span>
+                  <span className="ach-toast-title">]</span>
+                  {toast.count && toast.count > 1 ? <span className="ach-toast-count">×{toast.count}</span> : null}
+                  <button
+                    className="btn toast-go"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setTab(toast.kind === 'bond' ? 'bonds' : 'collection');
+                      setToasts((list) => list.filter((item) => item.key !== toast.key));
+                    }}
+                  >
+                    去查看
+                  </button>
+                </>
+              )}
             </div>
           ))}
         </div>

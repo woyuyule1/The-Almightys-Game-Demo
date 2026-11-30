@@ -1049,6 +1049,28 @@ export function validateDebuffTemplates(raw: unknown, path: string): Issue[] {
     if (!isNumber(debuff.defaultDurationYears) || (debuff.defaultDurationYears as number) < 1) {
       issues.push(issue('error', `${p}.defaultDurationYears`, 'debuff.duration', 'defaultDurationYears 必须是 >=1 的数字'));
     }
+    if (debuff.stacks !== undefined) {
+      const stacks = debuff.stacks;
+      if (!isRecord(stacks)) {
+        issues.push(issue('error', `${p}.stacks`, 'debuff.stacks', 'stacks 必须是对象'));
+      } else {
+        const durations = stacks.durations;
+        const descriptions = stacks.descriptions;
+        if (!Array.isArray(durations) || durations.length === 0 || !durations.every(isNumber)) {
+          issues.push(issue('error', `${p}.stacks.durations`, 'debuff.stacksDuration', 'durations 必须是数字数组'));
+        }
+        if (!Array.isArray(descriptions) || descriptions.length !== (Array.isArray(durations) ? durations.length : 0)) {
+          issues.push(
+            issue('error', `${p}.stacks.descriptions`, 'debuff.stacksDesc', 'descriptions 数量要和 durations 一致'),
+          );
+        }
+        if (typeof stacks.overflowEndingId !== 'string' || stacks.overflowEndingId === '') {
+          issues.push(
+            issue('error', `${p}.stacks.overflowEndingId`, 'debuff.stacksEnding', 'stacks 缺少 overflowEndingId'),
+          );
+        }
+      }
+    }
     if (!Array.isArray(debuff.rules)) {
       issues.push(issue('error', `${p}.rules`, 'debuff.rules', 'rules 必须是数组'));
     } else {
@@ -1059,13 +1081,17 @@ export function validateDebuffTemplates(raw: unknown, path: string): Issue[] {
         }
         const autoFail = rule.type === 'autoFail' && isStatKey(String(rule.target).slice(5));
         const drain = rule.type === 'maxHealthPerYear' && isNumber(rule.delta);
-        if (!autoFail && !drain) {
+        const penalty =
+          rule.type === 'judgePenalty' &&
+          isStatKey(String(rule.target).slice(5)) &&
+          isNumber(rule.perLayer);
+        if (!autoFail && !drain && !penalty) {
           issues.push(
             issue(
               'error',
               `${p}.rules[${k}]`,
               'debuff.rule',
-              '支持 { "type": "autoFail", "target": "stat:<key>" } 或 { "type": "maxHealthPerYear", "delta": -20 }',
+              '支持 autoFail / maxHealthPerYear / judgePenalty 三种规则',
             ),
           );
         }

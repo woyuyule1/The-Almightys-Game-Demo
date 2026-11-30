@@ -291,6 +291,26 @@
 - 条件目标除了既有那些，额外支持 `bond:<id>`、`ending:<id>`、`event:<id>`。
 - 成就页总数 = 定义条数；未解锁的名字和描述都是 `？？？`。
 
+## 可叠加的 debuff
+
+```json
+{
+  "id": "xiaoqing_displeasure", "name": "小青的不满",
+  "rules": [{ "type": "judgePenalty", "target": "stat:eq", "perLayer": -10 }],
+  "stacks": {
+    "durations": [5, 99],
+    "descriptions": ["…第一层…", "…第二层…"],
+    "overflowEndingId": "eternal_love"
+  }
+}
+```
+
+- 有 `stacks` 的 debuff：重复获得**加一层**而不是刷新；层数超过 `durations.length` 直接跳 `overflowEndingId`。
+- 已过期的那条不算数，再次获得仍从第 1 层开始。
+- `judgePenalty` 只扣**判定时的数值**，面板显示不变；`perLayer` 会乘当前层数。
+- `cureAll`（万灵药）一次清空，含多层。
+- 效果里写 `requiresBondId` 则只有身上有该羁绊才会中招。
+
 ## 天赋（`talents.json`）
 
 ```json

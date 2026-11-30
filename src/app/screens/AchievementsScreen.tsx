@@ -71,7 +71,7 @@ export function AchievementsScreen({
             <p className="ach-desc">{item.description || '——'}</p>
             {item.unlocked ? (
               <div className="ach-foot">
-                {item.claimed ? null : <span className="ach-reward">天赋点+{item.reward}</span>}
+                <span className="ach-reward">天赋点+{item.reward}</span>
                 <button
                   className={`btn btn-sm ${item.claimed ? 'btn-ghost' : 'btn-primary'}`}
                   onClick={() => onClaim(item.id)}

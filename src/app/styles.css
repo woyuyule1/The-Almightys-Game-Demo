@@ -1701,6 +1701,8 @@ button {
   border-color: #e6e4ee;
 }
 .ach-main { display: flex; align-items: center; gap: 8px; }
+/* 名称在左、品质标识靠右 */
+.ach-main .badge { margin-left: auto; }
 .ach-name {
   font-weight: 700;
   font-size: 14.5px;
@@ -1769,6 +1771,11 @@ button {
   color: #6b6880;
 }
 .talent-cost.gain { color: #2f8f5b; }
+/* 卡片里的原因说明：左对齐，别跟按钮挤一行 */
+.ach-card .small-reason {
+  text-align: left;
+  margin-top: 2px;
+}
 .talent-foot .btn,
 .talent-bar .btn,
 .ach-foot .btn {
@@ -1839,15 +1846,15 @@ button {
 }
 .diff-list {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
 }
 .diff-card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  padding: 10px 12px;
+  align-items: center;
+  gap: 2px;
+  padding: 9px 4px;
   border-radius: 14px;
   border: 1px solid var(--line, #e6e4ee);
   background: #fff;
@@ -1858,9 +1865,17 @@ button {
   box-shadow: 0 0 0 1px #7c3aed inset;
   background: #f7f3ff;
 }
-.diff-name { font-size: 13.5px; font-weight: 700; color: #1b1a22; }
-.diff-desc { font-size: 11.5px; color: #6b6880; }
-.diff-meta { font-size: 11px; color: #98939f; }
+.diff-name { font-size: 12.5px; font-weight: 700; color: #1b1a22; white-space: nowrap; }
+.diff-meta { font-size: 11px; color: #98939f; white-space: nowrap; }
+.diff-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #8a8699;
+}
+.diff-legend-tag { color: #6b6880; }
 .diff-hint {
   margin-top: 8px;
   font-size: 11.5px;
@@ -1901,3 +1916,66 @@ button {
   transition: transform 0.18s ease;
 }
 .q-switch.on .q-switch-knob { transform: translateX(17px); }
+
+/* 新羁绊 / 新藏品提示 */
+.ach-toast.pickup { border-color: #cfc8e6; }
+.ach-toast-count {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #6b6880;
+}
+.toast-go {
+  width: auto;
+  flex: 0 0 auto;
+  margin-left: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  letter-spacing: 0;
+  border-radius: 9px;
+  background: #7c3aed;
+  color: #fff;
+}
+
+/* 分页里的提醒开关 */
+.notify-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  padding: 6px 11px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  border: 1px solid #e6e4ee;
+  background: #f7f6fb;
+  font-size: 12px;
+  color: #6b6880;
+}
+.notify-toggle .notify-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c9c5d6;
+}
+.notify-toggle.on {
+  border-color: #cfe3d8;
+  background: #f2faf5;
+  color: #2f8f5b;
+}
+.notify-toggle.on .notify-dot { background: #2f8f5b; }
+
+/* 取名页：把「随机」收到预览行，省一屏高度 */
+.preview-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.preview-row .full { flex: 1; }
+.random-btn {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid #e6e4ee;
+  background: #f7f6fb;
+  font-size: 12px;
+  color: #6b6880;
+}

@@ -1,5 +1,5 @@
 import { evalCondition } from './events';
-import type { AchievementDef, ContentPack, GameState } from './types';
+import type { AchievementDef, Condition, ContentPack, GameState } from './types';
 
 /** 已解锁的成就（兼容旧存档：字段可能不存在） */
 export function unlockedAchievements(state: GameState): string[] {
@@ -8,6 +8,19 @@ export function unlockedAchievements(state: GameState): string[] {
 
 export function isAchievementUnlocked(state: GameState, id: string): boolean {
   return unlockedAchievements(state).includes(id);
+}
+
+/**
+ * 默认难度门槛：除「有手就行」「逆天而行」这类自带难度条件的成就外，
+ * 其余成就都要求至少凡人难度（轻松档不结算任何成就）。
+ */
+const DEFAULT_MIN_DIFFICULTY_RANK = 2;
+
+function hasOwnDifficultyCondition(conditions: Condition[]): boolean {
+  return conditions.some((cond) => {
+    const target = String(cond.target);
+    return target.startsWith('difficulty:') || target === 'difficultyRank';
+  });
 }
 
 /**
@@ -24,6 +37,10 @@ export function checkAchievements(state: GameState, content: ContentPack): Achie
     if (state.achievements.includes(def.id)) continue;
     const conditions = def.condition ?? [];
     if (conditions.length === 0) continue;
+    if (!hasOwnDifficultyCondition(conditions)) {
+      const rank = state.difficulty?.rank ?? DEFAULT_MIN_DIFFICULTY_RANK;
+      if (rank < DEFAULT_MIN_DIFFICULTY_RANK) continue;
+    }
     if (!conditions.every((cond) => evalCondition(state, cond))) continue;
     state.achievements.push(def.id);
     unlocked.push(def);
